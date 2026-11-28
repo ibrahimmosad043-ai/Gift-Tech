@@ -368,7 +368,7 @@ function pform(pre,p,pw){const s=k=>FD.find(x=>x[0]===k),v=k=>p[k];
 function rd(pre){const o={};FD.forEach(f=>{const e=$('#'+pre+f[0]);if(e)o[f[0]]=e.value.trim()});if(!['engaged','married'].includes(o.ms))o.mdate='';return o}
 function bindMs(pre){const m=$('#'+pre+'ms');if(m)m.onchange=()=>{$('#'+pre+'mw').hidden=!['engaged','married'].includes(m.value)}}
 async function hp(e,p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(e+'|'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){return btoa(unescape(encodeURIComponent(e+'|'+p)))}}
-const SUPABASE_URL='PASTE_YOUR_SUPABASE_URL',SUPABASE_ANON_KEY='PASTE_YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL='https://pmychzqheiwthiiymhmi.supabase.co',SUPABASE_ANON_KEY='sb_publishable_WaBAwWAszXbt8mHp6hhsHQ_ArwBjyHy';
 // بيانات الدعم (اختياري): رقم واتساب بصيغة دولية بدون + (مثال 201001234567) و/أو إيميل. لو الاتنين فاضيين، الرابط بيتخفى.
 const SUPPORT_WHATSAPP='',SUPPORT_EMAIL='';
 (function(){const a=$('#sup');if(!a)return;if(SUPPORT_WHATSAPP){a.href='https://wa.me/'+SUPPORT_WHATSAPP.replace(/\D/g,'');a.target='_blank';a.rel='noopener';a.hidden=false}else if(SUPPORT_EMAIL){a.href='mailto:'+SUPPORT_EMAIL;a.hidden=false}})();
