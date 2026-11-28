@@ -1,0 +1,31 @@
+-- بيانات تجريبية (اختياري): متاجر ومنتجات وهمية عشان تشوف الموقع شغال. شغّله بعد schema.sql.
+-- لمسحها بعدين: delete from public.stores where sample = true;
+do $$ declare sid uuid; begin
+  insert into public.stores (name,category_id,city,area,address,sample) values ('بوتيك لمسة','clothes','القاهرة','الزمالك','شارع 26 يوليو',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'فستان سهرة',2600,'clothes');
+  insert into public.products (store_id,name,price,category_id) values (sid,'إيشارب حرير',500,'clothes');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('دار الشنط','bags','الجيزة','المهندسين','شارع جامعة الدول العربية',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'شنطة ميني جلد',1500,'bags');
+  insert into public.products (store_id,name,price,category_id) values (sid,'محفظة جلد كروت',900,'bags');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('خطوة','shoes','القاهرة','مدينة نصر','شارع عباس العقاد',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'حذاء كعب',2400,'shoes');
+  insert into public.products (store_id,name,price,category_id) values (sid,'كوتشي كاجوال',1900,'shoes');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('نقاء للعناية','skincare','القاهرة','المعادي','شارع 9',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'روتين عناية متكامل',1050,'skincare');
+  insert into public.products (store_id,name,price,category_id) values (sid,'بوكس عناية بالبشرة فاخر',1250,'skincare');
+  insert into public.products (store_id,name,price,category_id) values (sid,'بوكس سبا ودلع',850,'skincare');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('زمن للساعات','watches','الجيزة','الدقي','شارع التحرير',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'ساعة يد كلاسيك',2800,'watches');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('حلوى الذهب','gtbox','القاهرة','مصر الجديدة','شارع الحجاز',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'شوكولاتة مع كارت بخط اليد',750,'gtbox');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('بتلة للورد','gtbox','الجيزة','الشيخ زايد','الحي السادس',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'بوكس ورد وردي مع كارت',900,'gtbox');
+  insert into public.products (store_id,name,price,category_id) values (sid,'بوكس ورد ودبدوب ومج باسمها',1450,'gtbox');
+  insert into public.products (store_id,name,price,category_id) values (sid,'بوكس الحرير والبرفان والشوكولاتة',1900,'gtbox');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('عطر','perfume','القاهرة','الزمالك','شارع أبو الفدا',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'برفان نسائي فواكه وفانيليا',1800,'perfume');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('بريق','jewelry','الجيزة','الهرم','شارع الهرم',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'طقم مجوهرات ذهبي وفضي',1300,'jewelry');
+  insert into public.stores (name,category_id,city,area,address,sample) values ('هدايا الأعمال','gtbox','القاهرة','التجمع الخامس','التجمع الخامس',true) returning id into sid;
+  insert into public.products (store_id,name,price,category_id) values (sid,'بوكس الأعمال الأسود',2200,'gtbox');
+end $$;
