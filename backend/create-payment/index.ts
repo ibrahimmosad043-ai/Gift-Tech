@@ -56,6 +56,9 @@ Deno.serve(async (req) => {
     if (Number(o.wrap_fee) > 0) {
       items.push({ name: "Gift wrapping", amount: Math.round(Number(o.wrap_fee) * 100), description: String(o.wrap_en ?? "wrap"), quantity: 1 });
     }
+    if (Number(o.delivery_fee) > 0) {
+      items.push({ name: "Delivery", amount: Math.round(Number(o.delivery_fee) * 100), description: String(o.delivery_zone ?? "delivery"), quantity: 1 });
+    }
     const amount = items.reduce((s: number, i: any) => s + i.amount, 0);
     if (!items.length || amount !== Math.round(Number(o.total) * 100)) return json({ error: "amount mismatch" }, 500);
 

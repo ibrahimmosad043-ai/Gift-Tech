@@ -22,6 +22,12 @@ Deno.serve(async (req) => {
     const { data: { user } } = await db.auth.getUser(jwt);
     if (!user) return json({ error: "login required" }, 401);
 
+    // حد يومي لكل عميل (5 ترشيحات) عشان محدش يستهلك رصيد Anthropic
+    const DAILY_LIMIT = Number(Deno.env.get("AI_DAILY_LIMIT") ?? "5");
+    const { data: allowed, error: qerr } = await db.rpc("take_ai_quota", { p_user: user.id, p_limit: DAILY_LIMIT });
+    if (qerr) { console.error("quota error", qerr); return json({ error: "server error" }, 500); }
+    if (!allowed) return json({ error: "daily limit reached", limit: DAILY_LIMIT }, 429);
+
     const a = await req.json(); // { who, occasion, budget, style, likes, types }
     const max = Number(a.budget) > 0 ? Number(a.budget) : 1e9;
 

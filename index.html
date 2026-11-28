@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gift Tech</title>
+<title>Gift Tech – هدايا فاخرة</title>
+<meta name="description" content="Gift Tech: هدايا فاخرة من أفضل المتاجر في القاهرة والجيزة، بنجمعها ونغلفها ونوصلها لحد بابك. Luxury gifts from top stores in Cairo and Giza, wrapped and delivered.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Gift Tech – تهادوا تحابوا">
+<meta property="og:description" content="هدايا فاخرة من أفضل المتاجر في القاهرة والجيزة، متغلفة وموصلة لحد بابك.">
+<meta name="twitter:card" content="summary"><meta name="theme-color" content="#0a0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a09'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' font-family='serif' fill='%23c9a96a'%3EG%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a09;--panel:#14120f;--ink:#f3ece0;--mut:#a39a8a;--gold:#c9a96a;--gold2:#e8d3a2;--line:#2c261c;--ongold:#14100a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -106,6 +112,9 @@ a.btn{display:inline-block;text-decoration:none}
 .lk{display:flex;gap:8px}.lk input{margin:0}
 @media(max-width:820px){.acc,.two{grid-template-columns:1fr}.links{order:5;flex-basis:100%;overflow-x:auto;white-space:nowrap;padding-bottom:8px;gap:18px;margin:0}.logo{margin-inline-end:auto}.nav{gap:10px 12px}.hero,.soon{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.arch{max-width:340px;margin:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.steps{display:flex;gap:4px;margin:10px 0}.steps i{flex:1;height:4px;background:var(--line)}.steps i.on{background:var(--gold)}
+footer a{color:var(--gold2);margin:0 6px;text-decoration:underline}
+#pLegal p{line-height:1.9;max-width:760px}
 </style>
 </head>
 <body>
@@ -185,9 +194,9 @@ a.btn{display:inline-block;text-decoration:none}
 <a class="btn" href="#join"><span class="ar">سجّل متجرك</span><span class="en">Register your store</span></a>
 <form id="vform" hidden><select id="vt"></select><p id="vok"></p></form>
 </section>
-<section class="pg off" id="pStores"></section><section class="pg off" id="pBox"></section><section class="pg off" id="pSup"></section><section class="pg off" id="pPortal"></section><section class="pg off" id="pJoin"></section>
+<section class="pg off" id="pStores"></section><section class="pg off" id="pBox"></section><section class="pg off" id="pSup"></section><section class="pg off" id="pPortal"></section><section class="pg off" id="pJoin"></section><section class="pg off" id="pLegal"></section>
 </main>
-<footer><div class="wrap"><span class="ar">Gift Tech · القاهرة والجيزة. نسخة تجريبية: الطلبات لا تُرسل لأي خادم بعد.</span><span class="en">Gift Tech · Cairo and Giza. Demo version: orders are not sent to any server yet.</span></div></footer>
+<footer><div class="wrap"><span class="ar">Gift Tech · القاهرة والجيزة</span><span class="en">Gift Tech · Cairo and Giza</span> · <a href="#privacy"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy</span></a> · <a href="#terms"><span class="ar">الشروط والأحكام</span><span class="en">Terms</span></a> · <a href="#refund"><span class="ar">الإلغاء والاسترجاع</span><span class="en">Refunds</span></a> · <a id="sup" href="#" hidden><span class="ar">الدعم</span><span class="en">Support</span></a></div></footer>
 
 <div class="drawer c" id="auth"><div class="panel" role="dialog" aria-labelledby="atitle">
 <div class="row"><h2 id="atitle" style="margin:0;font-size:1.7rem"></h2><button id="closeAuth" aria-label="Close">✕</button></div>
@@ -204,10 +213,11 @@ a.btn{display:inline-block;text-decoration:none}
 <div class="row"><h2 style="margin:0;font-size:1.5rem"><span class="ar">سلتك</span><span class="en">Your cart</span></h2><button id="closeCart"><span class="ar">إغلاق</span><span class="en">Close</span></button></div>
 <div id="items"></div>
 <p class="note"><span class="ar">كل المنتجات من كل المتاجر بتتجمع في بوكس Gift Tech واحد، وإحنا اللي بنغلفه ونوصله.</span><span class="en">Products from every store are gathered into one Gift Tech Box. We wrap it and deliver it.</span></p>
-<div class="row"><b><span class="ar">الإجمالي</span><span class="en">Total</span></b><b id="tot"></b></div>
+<div class="row"><b><span class="ar">الإجمالي</span><span class="en">Total</span></b><b id="tot"></b></div><p class="note" id="brk"></p>
 <div style="margin-top:16px">
 <label for="cn"><span class="ar">الاسم</span><span class="en">Name</span></label><input id="cn">
 <label for="ca"><span class="ar">عنوان التوصيل</span><span class="en">Delivery address</span></label><input id="ca">
+<label for="cz"><span class="ar">منطقة التوصيل</span><span class="en">Delivery area</span></label><select id="cz"></select>
 <label for="cd"><span class="ar">تاريخ التسليم</span><span class="en">Delivery date</span></label><input id="cd" type="date">
 <label for="cs"><span class="ar">ميعاد التسليم</span><span class="en">Delivery time</span></label><select id="cs"></select>
 <label for="cw"><span class="ar">التغليف</span><span class="en">Wrapping</span></label><select id="cw"></select>
@@ -274,7 +284,7 @@ function card(x,why){const d=document.createElement('div');d.className='p';
 d.innerHTML=`<div class="im"><img src="${imgOf(x)}" alt="${g(x.n)}"></div><b>${g(x.n)}</b><small>${L==='ar'?x.c:C[x.c]}</small>${why?`<span class="why">${why}</span>`:''}<span class="price">${fmt(x.p)}</span><button>${L==='ar'?'أضف للسلة':'Add to cart'}</button>`;
 d.querySelector('button').onclick=()=>{cart.push(x);draw()};return d}
 function results(scroll){const max=+A.bud||99999,t=$('#free').value.trim().toLowerCase().split(/[\s,،]+/).filter(Boolean),
- stores=gs('gt_stores').filter(x=>x.status!=='off'),ids=new Set(stores.map(x=>x.id)),cats=gs('gt_cats'),
+ stores=gs('gt_stores').filter(x=>x.status==='on'),ids=new Set(stores.map(x=>x.id)),cats=gs('gt_cats'),
  prods=gs('gt_products').filter(p=>ids.has(p.store)&&p.avail!==false&&p.p<=max);
  const sc=prods.map(p=>{const ca=CA[p.cat],c=cats.find(z=>z.id===p.cat),cl=((c?c.ar+' '+c.en:'')+' '+p.n).toLowerCase(),hit=t.some(z=>z.length>1&&cl.includes(z));
   if(PREF.size&&!PREF.has(p.cat)&&!hit)return null;let s=ca?0:1,w=[];
@@ -295,28 +305,31 @@ b.onclick=async()=>{const lb=x=>x?g(x):'',box=$('#rgrid'),sub=$('#rsub');
  $('#results').hidden=false;box.innerHTML='';sub.textContent=g(['Claude بيختارلك...','Claude is choosing...']);
  try{if(!SB||!cur())throw{code:'login'};await loadAll();
   const{data,error}=await SB.functions.invoke('recommend-gifts',{body:{who:lb(A.whoL),occasion:lb(A.occL),budget:+A.bud||0,style:A.sty,likes:$('#free').value,types:[...PREF]}});
-  if(error)throw error;const stores=gs('gt_stores').filter(x=>x.status!=='off'),
+  if(error)throw error;const stores=gs('gt_stores').filter(x=>x.status==='on'),
   rows=(data.picks||[]).map(k=>{const pr=gs('gt_products').find(x=>x.id===k.id);return pr&&{pr,st:stores.find(s=>s.id===pr.store),why:String(k.why||'')}}).filter(x=>x&&x.st);if(!rows.length)throw{code:'empty'};
   const gr=document.createElement('div');gr.className='grid';rows.forEach(x=>gr.appendChild(pcard(x.pr,x.st,true,'✨ '+esc(x.why))));
   const n=new Set(rows.map(x=>x.st.id)).size,add=document.createElement('button');add.className='btn';add.style.marginTop='16px';add.textContent=g(['أضف كل الترشيحات لبوكسي','Add all picks to my box']);
   add.onclick=()=>{rows.forEach(x=>{const sz=(x.pr.sz||[])[0],cl=(x.pr.cl||[])[0];addP(x.pr,x.st,[sz&&g(['مقاس','Size'])+' '+sz,cl&&g(['لون','Color'])+' '+cl].filter(Boolean).join(' · '))});add.textContent=g(['تمت إضافة '+rows.length+' (اتحدد أول مقاس ولون، راجعهم في البوكس)','Added '+rows.length+' (first size and color selected, please review in your box)'])};
   sub.textContent=g(['اختيارات Claude من '+n+' متاجر، وكل متجر هيجهز منتجاته لينا','Claude picks from '+n+' stores; each store prepares its items for us']);box.append(gr,add);$('#results').scrollIntoView({behavior:'smooth'})
- }catch(e){results(false);sub.textContent=e&&e.code==='login'?g(['سجّل دخولك الأول عشان Claude يرشحلك. دي الترشيحات العادية.','Sign in first so Claude can recommend. Showing standard picks.']):g(['تعذر ترشيح Claude دلوقتي. دي الترشيحات العادية.','Claude is unavailable right now. Showing standard picks.'])}}})();
+ }catch(e){results(false);sub.textContent=e&&e.code==='login'?g(['سجّل دخولك الأول عشان Claude يرشحلك. دي الترشيحات العادية.','Sign in first so Claude can recommend. Showing standard picks.']):e&&e.context&&e.context.status===429?g(['خلصت ترشيحات Claude النهارده (5 في اليوم). دي الترشيحات العادية، وتقدر تجرب تاني بكره.','You have used today\'s 5 Claude recommendations. Showing standard picks; try again tomorrow.']):g(['تعذر ترشيح Claude دلوقتي. دي الترشيحات العادية.','Claude is unavailable right now. Showing standard picks.'])}}})();
 function tones(){const tn=$('#tones');tn.innerHTML='';T.forEach((t,i)=>{const c=document.createElement('button');c.className='chip'+(i===tone?' sel':'');c.textContent=L==='ar'?t[0]:t[1];c.onclick=()=>{tone=i;tones()};tn.appendChild(c)});$('#msg').textContent=L==='ar'?T[tone][2]:T[tone][3]}
 function cats(){const cs=$('#cats');cs.innerHTML='';[['*','الكل','All'],...Object.keys(C).map(k=>[k,k,C[k]])].forEach(([k,a,e])=>{const b=document.createElement('button');b.className='chip'+(k===cat?' sel':'');b.textContent=L==='ar'?a:e;b.onclick=()=>{cat=k;cats();shop()};cs.appendChild(b)})}
 function shop(){const gr=$('#grid');gr.innerHTML='';P.filter(x=>cat==='*'||x.c===cat).forEach(x=>gr.appendChild(card(x)))}
 function selects(){const w=$('#cw'),v=$('#cw').value||'0';w.innerHTML=WR.map(r=>`<option value="${r[0]}">${L==='ar'?r[1]:r[2]}</option>`).join('');w.value=v;
-const t=$('#vt'),tv=t.selectedIndex<0?0:t.selectedIndex;t.innerHTML=V.map(r=>`<option>${L==='ar'?r[0]:r[1]}</option>`).join('');t.selectedIndex=tv}
+const t=$('#vt'),tv=t.selectedIndex<0?0:t.selectedIndex;t.innerHTML=V.map(r=>`<option>${L==='ar'?r[0]:r[1]}</option>`).join('');t.selectedIndex=tv;zsel()}
 function draw(){$('#cnt').textContent=cart.length;const bo=$('#bo');if(bo)bo.textContent=g(['افتح بوكسي','Open my box'])+' ('+cart.length+')';const it=$('#items');it.innerHTML=cart.length?'':`<p>${L==='ar'?'السلة فاضية.':'Your cart is empty.'}</p>`;
 cart.forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<img src="${imgOf(x)}" alt=""><span style="flex:1">${g(x.n)}<br><small>${x.sn?esc(x.sn)+' · ':''}${x.opt?esc(x.opt)+' · ':''}${fmt(x.p)}</small></span><button>${L==='ar'?'حذف':'Remove'}</button>`;r.querySelector('button').onclick=()=>{cart.splice(i,1);draw()};it.appendChild(r)});
-$('#tot').textContent=fmt(cart.reduce((s,x)=>s+x.p,0)+(cart.length?+$('#cw').value:0))}
+const sub=cart.reduce((s,x)=>s+x.p,0),wf=cart.length?+$('#cw').value:0,df=cart.length?zfee():0;$('#tot').textContent=fmt(sub+wf+df);const bk=$('#brk');if(bk)bk.textContent=cart.length?g(['المنتجات '+fmt(sub)+' + التغليف '+fmt(wf)+' + التوصيل '+(df?fmt(df):'(اختار المنطقة)'),'Items '+fmt(sub)+' + wrapping '+fmt(wf)+' + delivery '+(df?fmt(df):'(choose your area)')]):''}
+function zsel(){const z=$('#cz');if(!z)return;const v=z.value;z.innerHTML=`<option value="">${g(['اختار منطقتك','Choose your area'])}</option>`+gs('gt_zones').map(x=>`<option value="${esc(x.id)}">${esc(g([x.ar,x.en]))} — ${fmt(x.fee)}</option>`).join('');z.value=v}
+const zfee=()=>{const x=gs('gt_zones').find(z=>z.id===$('#cz').value);return x?x.fee:0};
+const zname=id=>{const z=gs('gt_zones').find(x=>x.id===id);return z?g([z.ar,z.en]):id};
 function setL(l){L=l;const d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
 document.title=l==='ar'?'Gift Tech – هدايا فاخرة':'Gift Tech – Luxury Gifting';$('#lang').textContent=l==='ar'?'EN':'عربي';
 document.querySelectorAll('img[data-alt]').forEach(i=>i.alt=i.dataset.alt.split('|')[l==='ar'?0:1]);
 wiz();tones();selects();dlvInit();draw();authUI();acct();route(true);if(!$('#results').hidden)results(false)}
 document.querySelectorAll('img[data-i]').forEach(i=>i.src=IMG[i.dataset.i]);
 $('#lang').onclick=()=>setL(L==='ar'?'en':'ar');
-$('#cw').onchange=draw;$('#openCart').onclick=()=>{$('#drawer').classList.add('on');draw();const u=cur();if(u&&u.p){if(!$('#cn').value)$('#cn').value=u.p.name||'';if(!$('#ca').value)$('#ca').value=[u.p.addr,u.p.city].filter(Boolean).join('، ')}};
+$('#cw').onchange=draw;$('#cz').onchange=draw;$('#openCart').onclick=()=>{$('#drawer').classList.add('on');draw();const u=cur();if(u&&u.p){if(!$('#cn').value)$('#cn').value=u.p.name||'';if(!$('#ca').value)$('#ca').value=[u.p.addr,u.p.city].filter(Boolean).join('، ')}};
 $('#closeCart').onclick=()=>$('#drawer').classList.remove('on');$('#drawer').onclick=e=>{if(e.target.id==='drawer')e.currentTarget.classList.remove('on')};
 let pendCode=null;
 $('#order').onclick=async()=>{const o=$('#ook'),ar=L==='ar';
@@ -324,11 +337,13 @@ if(pendCode){o.textContent=g(['جاري فتح صفحة الدفع...','Opening 
 if(!cart.length){o.textContent=ar?'ضيف منتج للبوكس الأول.':'Add an item to your box first.';return}
 if(!$('#cn').value||!$('#ca').value||!$('#cd').value){o.textContent=ar?'اكتب الاسم وعنوان وتاريخ التسليم.':'Enter your name, delivery address and date.';return}
 if(!SB){o.textContent=noDb();return}const u=cur();
-const{data,error}=await SB.rpc('place_order',{p_name:$('#cn').value.trim(),p_addr:$('#ca').value.trim(),p_phone:u&&u.p?u.p.phone||'':'',p_email:u?u.e:'',p_date:$('#cd').value,p_slot:$('#cs').value,p_wrap:$('#cw').value,p_msg:$('#cc').value.trim(),p_items:cart.filter(x=>x.pid).map(x=>({id:x.pid,opt:x.opt||''}))});
+if(!u){$('#drawer').classList.remove('on');$('#auth').classList.add('on');return}
+if(!$('#cz').value){o.textContent=ar?'اختار منطقة التوصيل.':'Choose your delivery area.';return}
+const{data,error}=await SB.rpc('place_order',{p_name:$('#cn').value.trim(),p_addr:$('#ca').value.trim(),p_phone:u&&u.p?u.p.phone||'':'',p_email:u?u.e:'',p_date:$('#cd').value,p_slot:$('#cs').value,p_wrap:$('#cw').value,p_msg:$('#cc').value.trim(),p_items:cart.filter(x=>x.pid).map(x=>({id:x.pid,opt:x.opt||''})),p_zone:$('#cz').value});
 if(error){o.textContent=(ar?'تعذر إرسال الطلب: ':'Could not place the order: ')+error.message;return}
 pendCode=data;cart=[];draw();o.textContent=g(['جاري تحويلك لصفحة الدفع الآمنة...','Redirecting you to the secure payment page...']);
 if(!await payFor(data)){lss('gt_pay',data);o.textContent=g(['تم تسجيل طلبك رقم '+data+' لكن تعذر فتح صفحة الدفع. اضغط تأكيد الطلب للمحاولة تاني.','Order '+data+' was saved but the payment page could not open. Press Place order to try again.'])}};
-$('#vform').onsubmit=e=>{e.preventDefault();$('#vok').textContent=L==='ar'?'وصلنا طلبك (تجريبي). هنتواصل معاك على الواتساب.':'Request received (demo). We will contact you on WhatsApp.';e.target.reset()};
+$('#vform').onsubmit=e=>{e.preventDefault();$('#vok').textContent=L==='ar'?'وصلنا طلبك. هنتواصل معاك على الواتساب.':'Request received. We will contact you on WhatsApp.';e.target.reset()};
 
 const OT=[['bd','عيد ميلاد','Birthday','bd'],['an','ذكرى خطوبة أو زواج','Engagement or wedding anniversary','an'],['val','فالنتاين','Valentine\'s Day','val'],['grad','تخرج أو نجاح','Graduation or success','succ'],['hol','عيد أو مناسبة دينية','Holiday or religious occasion','none'],['other','مناسبة أخرى','Another occasion','none']];
 const FD=[['name','الاسم الكامل','Full name','text'],['dob','تاريخ الميلاد','Date of birth','date'],
@@ -354,6 +369,9 @@ function rd(pre){const o={};FD.forEach(f=>{const e=$('#'+pre+f[0]);if(e)o[f[0]]=
 function bindMs(pre){const m=$('#'+pre+'ms');if(m)m.onchange=()=>{$('#'+pre+'mw').hidden=!['engaged','married'].includes(m.value)}}
 async function hp(e,p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(e+'|'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){return btoa(unescape(encodeURIComponent(e+'|'+p)))}}
 const SUPABASE_URL='PASTE_YOUR_SUPABASE_URL',SUPABASE_ANON_KEY='PASTE_YOUR_SUPABASE_ANON_KEY';
+// بيانات الدعم (اختياري): رقم واتساب بصيغة دولية بدون + (مثال 201001234567) و/أو إيميل. لو الاتنين فاضيين، الرابط بيتخفى.
+const SUPPORT_WHATSAPP='',SUPPORT_EMAIL='';
+(function(){const a=$('#sup');if(!a)return;if(SUPPORT_WHATSAPP){a.href='https://wa.me/'+SUPPORT_WHATSAPP.replace(/\D/g,'');a.target='_blank';a.rel='noopener';a.hidden=false}else if(SUPPORT_EMAIL){a.href='mailto:'+SUPPORT_EMAIL;a.hidden=false}})();
 let SB=null;try{if(!SUPABASE_URL.startsWith('PASTE'))SB=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){}
 const noDb=()=>g(['الموقع لسه مش متربط بقاعدة البيانات. افتح index.html وحط بيانات Supabase (شوف SETUP.md).','The site is not connected to the database yet. Open index.html and add your Supabase details (see SETUP.md).']);
 let S=null;const cur=()=>S;
@@ -364,13 +382,16 @@ const toO=r=>({id:r.id,auto:r.is_auto,p:r.person_name||'',r:r.relation||'gf',t:r
 const mapC=r=>({id:r.id,ar:r.name_ar,en:r.name_en||r.name_ar});
 const mapS=r=>({desc:r.description||'',logo:r.logo_url||'',id:r.id,owner:r.owner,name:r.name,cat:r.category_id,city:r.city,area:r.area,addr:r.address,phone:r.phone||'',email:r.email||'',status:r.status,comm:r.commission!=null?+r.commission:15,sample:r.sample});
 const mapP=r=>({id:r.id,store:r.store_id,n:r.name,p:+r.price,cat:r.category_id,img:r.image_url||'',avail:r.available,desc:r.description||'',col:r.collection||'',sz:r.sizes||[],cl:r.colors||[]});
-const mapO=r=>({pay:r.payment_status,id:r.id,code:r.code,at:new Date(r.created_at).getTime(),status:r.status,hist:(r.order_events||[]).map(e=>({s:e.status,at:new Date(e.at).getTime()})),del:{d:r.deliver_date,slot:r.slot},client:{name:r.client_name,addr:r.address,email:r.client_email||'',phone:r.client_phone||''},wrap:[r.wrap_ar||'',r.wrap_en||''],wf:+r.wrap_fee,msg:r.card_msg||'',total:+r.total,items:(r.order_items||[]).map(i=>({n:i.name,p:+i.price,sn:i.store_name,sid:i.store_id||'',cat:i.category_id||'',opt:i.options||'',cm:+i.commission_pct}))});
+const mapO=r=>({pay:r.payment_status,id:r.id,code:r.code,at:new Date(r.created_at).getTime(),status:r.status,hist:(r.order_events||[]).map(e=>({s:e.status,at:new Date(e.at).getTime()})),del:{d:r.deliver_date,slot:r.slot},dzone:r.delivery_zone||'',dfee:+r.delivery_fee||0,client:{name:r.client_name,addr:r.address,email:r.client_email||'',phone:r.client_phone||''},wrap:[r.wrap_ar||'',r.wrap_en||''],wf:+r.wrap_fee,msg:r.card_msg||'',total:+r.total,items:(r.order_items||[]).map(i=>({n:i.name,p:+i.price,sn:i.store_name,sid:i.store_id||'',cat:i.category_id||'',opt:i.options||'',cm:+i.commission_pct}))});
 async function loadAll(){if(!SB)return;
- const[c,s,p]=await Promise.all([SB.from('categories').select('*').order('created_at'),SB.from('stores').select('*').order('created_at'),SB.from('products').select('*').order('created_at')]);
- DB.gt_cats=(c.data||[]).map(mapC);DB.gt_stores=(s.data||[]).map(mapS);DB.gt_products=(p.data||[]).map(mapP);
+ const[c,s,p,z]=await Promise.all([SB.from('categories').select('*').order('created_at'),SB.from('stores').select('*').order('created_at'),SB.from('products').select('*').order('created_at'),SB.from('delivery_zones').select('*').order('sort')]);
+ DB.gt_cats=(c.data||[]).map(mapC);DB.gt_stores=(s.data||[]).map(mapS);DB.gt_products=(p.data||[]).map(mapP);DB.gt_zones=(z.data||[]).map(r=>({id:r.id,ar:r.name_ar,en:r.name_en,fee:+r.fee}));
  if(role()==='admin'){const[o,t]=await Promise.all([SB.from('orders').select('*,order_items(*),order_events(*)').order('created_at',{ascending:false}),SB.from('settlements').select('*')]);
   DB.gt_orders=(o.data||[]).map(mapO);const m={};(t.data||[]).forEach(x=>{m[x.store_id]=(m[x.store_id]||0)+ +x.amount});DB.gt_settle=m}
- else{DB.gt_orders=[];DB.gt_settle={}}}
+ else if(role()==='client'){const o=await SB.from('orders').select('*,order_items(*),order_events(*)').eq('user_id',S.id).order('created_at',{ascending:false});DB.gt_orders=(o.data||[]).map(mapO);DB.gt_settle={}}
+ else{DB.gt_orders=[];DB.gt_settle={}}
+ if(role()==='store'){const r=await SB.rpc('store_orders');DB.gt_sorders=r.data||[]}else DB.gt_sorders=[];
+ selects();draw()}
 const api={
  async syncAuto(uid,p){await SB.from('occasions').delete().eq('user_id',uid).eq('is_auto',true);
   if(p.mdate)await SB.from('occasions').insert({user_id:uid,person_name:'',relation:'gf',occasion_type:'an',occasion_date:p.mdate,repeats:true,remind_days_before:7,is_auto:true})},
@@ -426,6 +447,17 @@ function nxt(o){const[y,m,d]=o.d.split('-').map(Number),t=T0();let x=new Date(y,
 const ocName=o=>o.auto?g(['شريك حياتك','Your partner']):o.p;
 const left=n=>n<0?g(['عدّت','Passed']):n===0?g(['النهارده','Today']):n===1?g(['بكره','Tomorrow']):L==='ar'?`بعد ${n} يوم`:`In ${n} days`;
 function pick(o){const t=OT.find(x=>x[0]===o.t),r=W.who.find(x=>x[0]===o.r);A.occ=t[3];A.occL=[t[1],t[2]];if(r){A.who=r[0];A.whoL=[r[1],r[2]]}wiz();step(2);$('#finder').scrollIntoView({behavior:'smooth'})}
+function myOrders(){const b=$('#myo');if(!b)return;const os=role()==='client'?gs('gt_orders'):[];
+ if(!os.length){b.innerHTML=`<p class="note">${g(['لسه معندكش طلبات.','No orders yet.'])}</p>`;return}
+ b.innerHTML='';const idx=OS.filter(x=>x[0]!=='cancelled').map(x=>x[0]);
+ os.forEach(o=>{const d=document.createElement('div');d.className='ord';const st=OS.find(x=>x[0]===o.status),sl=o.del&&SL.find(x=>x[0]===o.del.slot),unpaid=o.pay&&o.pay!=='paid',cx=o.status==='cancelled',at=idx.indexOf(o.status);
+  d.innerHTML=`<div class="row" style="border:0"><b>#${esc(o.code)}</b>${cx?' <span class="tag warn">'+g(['ملغي','Cancelled'])+'</span>':unpaid?' <span class="tag warn">'+g(['بانتظار الدفع','Awaiting payment'])+'</span>':' <span class="tag">'+g(['مدفوع','Paid'])+'</span>'}<span>${st&&!cx&&!unpaid?esc(g([st[1],st[2]])):''}</span></div>
+  <div class="steps">${idx.map((k,i)=>`<i class="${!cx&&!unpaid&&i<=at?'on':''}"></i>`).join('')}</div>
+  <small>${esc(new Date(o.at).toLocaleDateString(L==='ar'?'ar-EG':'en-GB'))}${o.del&&o.del.d?' · '+g(['التسليم','Delivery'])+': '+esc(o.del.d)+(sl?' '+g([sl[1],sl[2]]):''):''}${o.dzone?' · '+esc(zname(o.dzone)):''}</small>
+  <p style="margin:8px 0">${o.items.map(i=>esc(i.n)+(i.opt?' — '+esc(i.opt):'')).join('<br>')}</p>
+  <b class="price">${fmt(o.total)}</b>`;
+  if(unpaid&&!cx){const bt=document.createElement('button');bt.className='btn';bt.style.marginInlineStart='12px';bt.textContent=g(['ادفع دلوقتي','Pay now']);bt.onclick=async()=>{bt.disabled=true;await payFor(o.code);bt.disabled=false};d.appendChild(bt)}
+  b.appendChild(d)})}
 function acct(){const u=cur(),s=$('#account'),st=$('#strip');if(!u||(u.role||'client')!=='client'){s.hidden=true;s.innerHTML='';st.hidden=true;return}
  const p=u.p,first=(p.name||'').split(' ')[0];s.hidden=false;
  const list=(u.oc||[]).map(o=>({o,...nxt(o)})).sort((a,b)=>(a.n<0)-(b.n<0)||a.n-b.n);
@@ -444,12 +476,13 @@ function acct(){const u=cur(),s=$('#account'),st=$('#strip');if(!u||(u.role||'cl
  <label class="ck"><input id="orp" type="checkbox" checked>${g(['تتكرر كل سنة','Repeats every year'])}</label>
  <button class="btn">${g(['إضافة المناسبة','Add occasion'])}</button><p class="err" id="oerr" role="alert"></p></form></div>
  <div><h3>${g(['بياناتك','Your details'])}</h3><form id="pf">${pform('p',p)}<p class="ok" id="pok" role="status"></p><button class="btn">${g(['حفظ التعديلات','Save changes'])}</button> <button type="button" class="btn alt" id="lo">${g(['تسجيل الخروج','Sign out'])}</button></form>
- <p class="note" style="margin-top:14px">${g(['التذكير بيوصلك على الإيميل قبل المناسبة بالمدة اللي حددتها، وبيظهر كمان هنا. الـ SMS والواتساب هنضيفهم قريبًا.','Reminders are emailed before each occasion by the lead time you set, and also appear here. SMS and WhatsApp are coming soon.'])}</p></div></div>`;
+ <p class="note" style="margin-top:14px">${g(['التذكير بيوصلك على الإيميل قبل المناسبة بالمدة اللي حددتها، وبيظهر كمان هنا. الـ SMS والواتساب هنضيفهم قريبًا.','Reminders are emailed before each occasion by the lead time you set, and also appear here. SMS and WhatsApp are coming soon.'])}</p></div></div>
+ <h3 style="margin-top:34px">${g(['طلباتي','My orders'])}</h3><div id="myo"></div>`;
  const box=$('#ocl');list.forEach(r=>{const o=r.o,t=OT.find(x=>x[0]===o.t),d=document.createElement('div');d.className='ocr'+(r.n<0?' past':'');
   d.innerHTML=`<div><b>${esc(ocName(o))}</b> <small>${esc(g([t[1],t[2]]))} · ${r.x.toLocaleDateString(loc,{day:'numeric',month:'long',year:o.rep?undefined:'numeric'})}${o.n?' · '+esc(o.n):''}</small><span class="d">${left(r.n)}</span></div><div class="a">${r.n>=0?`<button data-a="p">${g(['اختار هدية','Pick a gift'])}</button>`:''}<button data-a="x">${g(['حذف','Remove'])}</button></div>`;
   d.querySelector('[data-a=x]').onclick=async()=>{await api.delOc(o);await load();acct()};
   const pb=d.querySelector('[data-a=p]');if(pb)pb.onclick=()=>pick(o);box.appendChild(d)});
- bindMs('p');$('#pemail').readOnly=true;
+ bindMs('p');$('#pemail').readOnly=true;myOrders();if(SB&&!acct.f){acct.f=1;loadAll().then(()=>{acct.f=0;myOrders()})}
  $('#ocf').onsubmit=async e=>{e.preventDefault();const w=cur(),o={id:String(Date.now()),p:$('#op').value.trim(),r:$('#orl').value,t:$('#ot').value,d:$('#od').value,rep:$('#orp').checked?1:0,n:$('#on').value.trim(),lead:+$('#ol').value};
   if(!o.p||!o.d){$('#oerr').textContent=g(['اكتب اسم الشخص والتاريخ.','Enter the person\'s name and the date.']);return}
   await api.addOc(o);await load();acct()};
@@ -492,7 +525,7 @@ async function importCsv(file,stt){const rows=parseCsv((await file.text()).repla
  if(list.length)await bulkAdd(list,stt.id);return{n:list.length,bad}}
 const adr=x=>esc([x.addr,x.area,x.city].filter(Boolean).join('، '));
 let lastvs=null,scol='*',vs=null,scat='*',bcat='*',st2='s',supc='*';
-function pgStores(){const s=$('#pStores'),stores=gs('gt_stores').filter(x=>x.status!=='off'),prods=gs('gt_products').filter(p=>p.avail!==false),st=vs&&stores.find(x=>x.id===vs);
+function pgStores(){const s=$('#pStores'),stores=gs('gt_stores').filter(x=>x.status==='on'),prods=gs('gt_products').filter(p=>p.avail!==false),st=vs&&stores.find(x=>x.id===vs);
  if(st){const all=prods.filter(p=>p.store===st.id),cols=[...new Set(all.map(p=>p.col).filter(Boolean))];if(lastvs!==st.id){scol='*';lastvs=st.id}
   s.innerHTML=`<button class="back" id="bk">${g(['← كل المتاجر','← All stores'])}</button><div class="cover"><div class="lg">${st.logo?`<img src="${st.logo}" alt="">`:esc(st.name[0])}</div><div><h2 style="margin:0">${esc(st.name)}</h2><span class="tag">${esc(catLbl(st.cat))}</span><p class="sub" style="margin:6px 0 0">${adr(st)}${st.phone?' · '+esc(st.phone):''}</p>${st.desc?`<p style="margin:6px 0 0">${esc(st.desc)}</p>`:''}</div></div>
   <div style="margin:16px 0"><input id="ssq" placeholder="${g(['ابحث في منتجات المتجر','Search this store'])}" aria-label="search"></div><div class="chips" id="scol"></div><div class="grid" id="sgrid"></div>`;
@@ -501,13 +534,13 @@ function pgStores(){const s=$('#pStores'),stores=gs('gt_stores').filter(x=>x.sta
    if(!l.length)gr.innerHTML=`<p class="note">${g(['مفيش منتجات مطابقة.','No matching products.'])}</p>`;l.forEach(p=>gr.appendChild(pcard(p,st,false)))};
   const ch=()=>{const e=$('#scol');e.hidden=!cols.length;chipRow('#scol',[['*',g(['كل المنتجات','All products'])],...cols.map(c=>[c,c])],scol,id=>{scol=id;ch();dr()})};
   ch();dr();$('#ssq').oninput=dr;return}
- s.innerHTML=`<h2>${g(['المتاجر','Stores'])}</h2><p class="sub">${g(['متاجر في القاهرة والجيزة. اختار متجر، شوف منتجاته وأسعاره، وضيف اللي يعجبك لبوكس Gift Tech.','Stores in Cairo and Giza. Pick a store, see its products and prices, and add what you like to your Gift Tech Box.'])}</p><div class="chips" id="sch"></div><div class="sg" id="sg"></div><p class="note" style="margin-top:18px">${g(['المتاجر والمنتجات الظاهرة هنا بيانات تجريبية.','Stores and products shown here are sample data.'])}</p><p><a class="btn alt" href="#join">${g(['عندك متجر؟ سجّله','Own a store? Register it'])}</a></p>`;
+ s.innerHTML=`<h2>${g(['المتاجر','Stores'])}</h2><p class="sub">${g(['متاجر في القاهرة والجيزة. اختار متجر، شوف منتجاته وأسعاره، وضيف اللي يعجبك لبوكس Gift Tech.','Stores in Cairo and Giza. Pick a store, see its products and prices, and add what you like to your Gift Tech Box.'])}</p><div class="chips" id="sch"></div><div class="sg" id="sg"></div>${stores.some(x=>x.sample)?`<p class="note" style="margin-top:18px">${g(['بعض المتاجر والمنتجات الظاهرة هنا بيانات تجريبية.','Some stores and products shown here are sample data.'])}</p>`:''}<p><a class="btn alt" href="#join">${g(['عندك متجر؟ سجّله','Own a store? Register it'])}</a></p>`;
  const cs=[...new Set(stores.map(x=>x.cat))];
  chipRow('#sch',[['*',g(['الكل','All'])],...cs.map(c=>[c,catLbl(c)])],scat,id=>{scat=id;pgStores()});
  const sg=$('#sg');stores.filter(x=>scat==='*'||x.cat===scat).forEach(x=>{const pr=prods.filter(p=>p.store===x.id),pi=pr.find(p=>imgOf(p)),d=document.createElement('div');d.className='sc';
   d.innerHTML=`<div class="im">${pi?`<img src="${imgOf(pi)}" alt="">`:`<div class="ph">${esc(x.name[0])}</div>`}</div><div class="b"><b style="font-family:Amiri,serif;font-size:1.25rem;font-weight:400">${esc(x.name)}</b><span class="tag" style="align-self:flex-start">${esc(catLbl(x.cat))}</span><small>${adr(x)}</small><small>${pr.length} ${g(['منتج','products'])}</small><button class="btn alt" style="margin-top:auto">${g(['شوف المنتجات','View products'])}</button></div>`;
   d.querySelector('button').onclick=()=>{vs=x.id;pgStores();scrollTo(0,0)};sg.appendChild(d)})}
-function pgBox(){const s=$('#pBox'),stores=gs('gt_stores').filter(x=>x.status!=='off'),ids=new Set(stores.map(x=>x.id)),prods=gs('gt_products').filter(p=>ids.has(p.store)&&p.avail!==false);
+function pgBox(){const s=$('#pBox'),stores=gs('gt_stores').filter(x=>x.status==='on'),ids=new Set(stores.map(x=>x.id)),prods=gs('gt_products').filter(p=>ids.has(p.store)&&p.avail!==false);
  s.innerHTML=`<h2>Gift Tech Box</h2><p class="sub">${g(['اختار من كل المتاجر في مكان واحد. أي منتج تختاره بييجي لـ Gift Tech، وإحنا اللي بنجمعه ونغلفه كهدية واحدة ونوصله.','Choose from every store in one place. Whatever you pick comes to Gift Tech: we collect it, wrap it as one gift and deliver it.'])}</p><div class="chips" id="bch"></div><div class="grid" id="bg"></div><p style="margin-top:22px"><button class="btn" id="bo">${g(['افتح بوكسي','Open my box'])} (${cart.length})</button></p>`;
  const cs=gs('gt_cats').filter(c=>prods.some(p=>p.cat===c.id));
  chipRow('#bch',[['*',g(['الكل','All'])],...cs.map(c=>[c.id,g([c.ar,c.en])])],bcat,id=>{bcat=id;pgBox()});
@@ -529,7 +562,7 @@ const ageH=o=>Math.max(0,(Date.now()-o.at)/36e5);
 const ageL=o=>{const h=ageH(o);return h<1?g(['من أقل من ساعة','under 1 hour ago']):h<48?(L==='ar'?`من ${Math.floor(h)} ساعة`:`${Math.floor(h)} h ago`):(L==='ar'?`من ${Math.floor(h/24)} يوم`:`${Math.floor(h/24)} d ago`)};
 async function setStatus(id,s){await SB.from('orders').update({status:s}).eq('id',id);await loadAll()}
 function agg(os,stores){const r={n:0,sales:0,rev:0,sup:{},cat:{},day:{}};
- os.forEach(o=>{if(o.status==='cancelled'||(o.pay&&o.pay!=='paid'))return;r.n++;r.sales+=o.total;r.rev+=(o.wf||0);const k=ymd(new Date(o.at));r.day[k]=(r.day[k]||0)+o.total;
+ os.forEach(o=>{if(o.status==='cancelled'||(o.pay&&o.pay!=='paid'))return;r.n++;r.sales+=o.total;r.rev+=(o.wf||0)+(o.dfee||0);const k=ymd(new Date(o.at));r.day[k]=(r.day[k]||0)+o.total;
   o.items.forEach(i=>{const st=stores.find(z=>z.id===i.sid),c=i.cm!=null?i.cm:(st?comm(st):100),cm=i.p*c/100,key=i.sid||'gt';r.rev+=cm;
    const s=r.sup[key]=r.sup[key]||{name:i.sn,sales:0,comm:0,owed:0,n:0};s.sales+=i.p;s.comm+=cm;s.owed+=i.p-cm;s.n++;
    const ck=i.cat||'—';r.cat[ck]=(r.cat[ck]||0)+i.p})});return r}
@@ -540,7 +573,7 @@ function ordCard(o,stores,refresh){const by={};o.items.forEach(i=>{const k=i.sid
  <small>${esc(new Date(o.at).toLocaleString(L==='ar'?'ar-EG':'en-GB'))} · ${ageL(o)}${o.del?' · '+g(['التسليم','Delivery'])+': '+esc(o.del.d)+(sl?' '+g([sl[1],sl[2]]):''):''}</small>
  <p style="margin:8px 0"><b>${esc(o.client.name)}</b> · ${esc(o.client.addr)}${o.client.phone?' · '+esc(o.client.phone):''}</p>
  ${Object.values(by).map(z=>{const st=stores.find(q=>q.id===z.sid);return `<p style="margin:6px 0"><span class="tag">${g(['اجمع من','Collect from'])}</span> <b>${esc(z.sn)}</b>${st?' <small>'+adr(st)+'</small>':''}<br>${z.l.map(i=>esc(i.n)+(i.opt?' — '+esc(i.opt):'')+' ('+fmt(i.p)+')').join('<br>')}</p>`}).join('')}
- <p style="margin:8px 0"><small>${g(['التغليف','Wrapping'])}: ${esc(g(o.wrap))}${o.msg?' · '+g(['الكارت','Card'])+': “'+esc(o.msg)+'”':''}</small></p><b class="price">${fmt(o.total)}</b>${o.pay&&o.pay!=='paid'?`<button class="btn alt" data-a="mp" style="padding:4px 14px;margin-inline-start:12px">${g(['تسجيل الدفع يدويًا','Mark as paid'])}</button>`:''}`;
+ <p style="margin:8px 0"><small>${g(['التوصيل','Delivery fee'])}: ${fmt(o.dfee||0)}${o.dzone?' ('+esc(zname(o.dzone))+')':''} · ${g(['التغليف','Wrapping'])}: ${esc(g(o.wrap))}${o.msg?' · '+g(['الكارت','Card'])+': “'+esc(o.msg)+'”':''}</small></p><b class="price">${fmt(o.total)}</b>${o.pay&&o.pay!=='paid'?`<button class="btn alt" data-a="mp" style="padding:4px 14px;margin-inline-start:12px">${g(['تسجيل الدفع يدويًا','Mark as paid'])}</button>`:''}`;
  const mp=d.querySelector('[data-a=mp]');if(mp)mp.onclick=async()=>{await markPaid(o.id);refresh()};
  d.querySelector('select').onchange=async e=>{await setStatus(o.id,e.target.value);refresh()};return d}
 function pgSup(){const s=$('#pSup');
@@ -572,40 +605,54 @@ function supTime(){const b=$('#sb'),stores=gs('gt_stores'),od=gs('gt_orders').fi
   li.forEach(o=>{const sl=o.del&&SL.find(x=>x[0]===o.del.slot),idx=OS.findIndex(x=>x[0]===o.status),nx=OS[idx+1]&&OS[idx+1][0]!=='cancelled'?OS[idx+1]:null,d=document.createElement('div');d.className='ocr';
    d.innerHTML=`<div><b>#${esc(o.code||o.id)}</b> <span class="tag">${osl(o.status)}</span>${o.status==='new'&&ageH(o)>2?' <span class="tag warn">'+g(['جديد من أكتر من ساعتين','New for over 2 hours'])+'</span>':''}<small>${o.del?esc(o.del.d)+(sl?' · '+g([sl[1],sl[2]]):''):''} · ${esc(o.client.name)} · ${esc(o.client.addr)}</small><small>${o.items.length} ${g(['قطعة','items'])} · ${ageL(o)}</small></div><div class="a">${nx?`<button>${g(['→ ','→ '])}${g([nx[1],nx[2]])}</button>`:''}</div>`;
    const bt=d.querySelector('button');if(bt)bt.onclick=async()=>{await setStatus(o.id,nx[0]);supTime()};b.appendChild(d)})})}
+function zoneRows(){const b=$('#zrows');if(!b)return;b.innerHTML='';gs('gt_zones').forEach(z=>{const d=document.createElement('div');d.className='ocr';d.innerHTML=`<div><b>${esc(g([z.ar,z.en]))}</b></div><div class="a"><input type="number" min="0" max="500" value="${z.fee}" dir="ltr" style="width:90px;margin:0" aria-label="fee"> ${g(['جنيه','EGP'])}</div>`;d.querySelector('input').onchange=async e=>{const v=Math.min(500,Math.max(0,+e.target.value||0));await SB.from('delivery_zones').update({fee:v}).eq('id',z.id);await loadAll();zoneRows()};b.appendChild(d)})}
 function supList(){const b=$('#sb'),stores=gs('gt_stores'),prods=gs('gt_products'),cats=gs('gt_cats'),link=location.href.split('#')[0]+'#join',
  ad=agg(gs('gt_orders').filter(o=>o.status==='delivered'),stores),se=DB.gt_settle||{};
- b.innerHTML=`<div class="box2"><label for="jl">${g(['رابط تسجيل المتاجر (ابعته لأي متجر)','Store sign-up link (send it to any store)'])}</label><div class="lk"><input id="jl" readonly dir="ltr" value="${esc(link)}"><button class="btn" id="cp">${g(['نسخ','Copy'])}</button></div></div><p style="margin:16px 0 0"><a class="btn" href="#portal">${g(['إدارة منتجات Gift Tech Box','Manage Gift Tech Box products'])}</a></p><div class="chips" id="sch2" style="margin-top:18px"></div><div id="srows"></div><h3 style="margin-top:28px;font-size:1.4rem">${g(['إضافة قسم','Add a category'])}</h3><form id="cf" class="lk"><input id="cna" placeholder="${g(['اسم القسم بالعربي','Category name (Arabic)'])}" required><input id="cne" placeholder="${g(['بالإنجليزي (اختياري)','English (optional)'])}"><button class="btn">${g(['إضافة','Add'])}</button></form>`;
- chipRow('#sch2',[['*',g(['كل الأقسام','All categories'])],...cats.map(c=>[c.id,g([c.ar,c.en])])],supc,id=>{supc=id;supList()});
- const rows=$('#srows'),list=stores.filter(x=>supc==='*'||x.cat===supc);
+ b.innerHTML=`<div class="box2"><label for="jl">${g(['رابط تسجيل المتاجر (ابعته لأي متجر)','Store sign-up link (send it to any store)'])}</label><div class="lk"><input id="jl" readonly dir="ltr" value="${esc(link)}"><button class="btn" id="cp">${g(['نسخ','Copy'])}</button></div></div><p style="margin:16px 0 0"><a class="btn" href="#portal">${g(['إدارة منتجات Gift Tech Box','Manage Gift Tech Box products'])}</a></p><div class="chips" id="sch2" style="margin-top:18px"></div><div id="srows"></div><h3 style="margin-top:28px;font-size:1.4rem">${g(['إضافة قسم','Add a category'])}</h3><form id="cf" class="lk"><input id="cna" placeholder="${g(['اسم القسم بالعربي','Category name (Arabic)'])}" required><input id="cne" placeholder="${g(['بالإنجليزي (اختياري)','English (optional)'])}"><button class="btn">${g(['إضافة','Add'])}</button></form><h3 style="margin-top:28px;font-size:1.4rem">${g(['رسوم التوصيل حسب المنطقة','Delivery fees by area'])}</h3><div id="zrows"></div>`;
+ zoneRows();chipRow('#sch2',[['*',g(['كل الأقسام','All categories'])],...cats.map(c=>[c.id,g([c.ar,c.en])])],supc,id=>{supc=id;supList()});
+ const rows=$('#srows'),list=stores.filter(x=>supc==='*'||x.cat===supc).sort((a,b)=>(b.status==='pending')-(a.status==='pending'));
  if(!list.length)rows.innerHTML=`<p class="note">${g(['مفيش موردين في القسم ده لسه.','No suppliers in this category yet.'])}</p>`;
  list.forEach(x=>{const k=prods.filter(p=>p.store===x.id).length,s=ad.sup[x.id],bal=Math.round((s?s.owed:0)-(se[x.id]||0)),d=document.createElement('div');d.className='ocr';
-  d.innerHTML=`<div><b>${esc(x.name)}</b> <span class="tag">${esc(catLbl(x.cat))}</span>${x.status==='off'?' <span class="tag">'+g(['موقوف','Suspended'])+'</span>':''}<small>${adr(x)}</small><small>${esc([x.phone,x.email].filter(Boolean).join(' · ')||'—')} · ${k} ${g(['منتج','products'])}${x.sample?' · '+g(['بيانات تجريبية','sample data']):''}</small><small>${g(['مبيعات مسلّمة','Delivered sales'])}: ${fmt(Math.round(s?s.sales:0))} · ${g(['مستحق للمورد','Owed to supplier'])}: <b class="price">${fmt(bal)}</b></small></div><div class="a" style="flex-wrap:wrap;justify-content:flex-end"><label style="font-size:.8rem">${g(['عمولتنا %','Our commission %'])}<input type="number" min="0" max="100" value="${comm(x)}" dir="ltr" style="width:70px;margin:0 6px"></label><button data-a="v">${g(['عرض','View'])}</button><button data-a="t">${x.status==='off'?g(['تفعيل','Activate']):g(['إيقاف','Suspend'])}</button>${bal>0?`<button data-a="p">${g(['تسجيل دفع المستحق','Mark as paid'])}</button>`:''}</div>`;
+  d.innerHTML=`<div><b>${esc(x.name)}</b> <span class="tag">${esc(catLbl(x.cat))}</span>${x.status==='pending'?' <span class="tag warn">'+g(['بانتظار الموافقة','Pending approval'])+'</span>':''}${x.status==='off'?' <span class="tag">'+g(['موقوف','Suspended'])+'</span>':''}<small>${adr(x)}</small><small>${esc([x.phone,x.email].filter(Boolean).join(' · ')||'—')} · ${k} ${g(['منتج','products'])}${x.sample?' · '+g(['بيانات تجريبية','sample data']):''}</small><small>${g(['مبيعات مسلّمة','Delivered sales'])}: ${fmt(Math.round(s?s.sales:0))} · ${g(['مستحق للمورد','Owed to supplier'])}: <b class="price">${fmt(bal)}</b></small></div><div class="a" style="flex-wrap:wrap;justify-content:flex-end"><label style="font-size:.8rem">${g(['عمولتنا %','Our commission %'])}<input type="number" min="0" max="100" value="${comm(x)}" dir="ltr" style="width:70px;margin:0 6px"></label><button data-a="v">${g(['عرض','View'])}</button><button data-a="t">${x.status==='pending'?g(['موافقة وتفعيل','Approve']):x.status==='off'?g(['تفعيل','Activate']):g(['إيقاف','Suspend'])}</button>${bal>0?`<button data-a="p">${g(['تسجيل دفع المستحق','Mark as paid'])}</button>`:''}</div>`;
   d.querySelector('input').onchange=async e=>{await SB.from('stores').update({commission:Math.min(100,Math.max(0,+e.target.value||0))}).eq('id',x.id);await loadAll();supList()};
   d.querySelector('[data-a=v]').onclick=()=>{vs=x.id;location.hash='#stores'};
-  d.querySelector('[data-a=t]').onclick=async()=>{await SB.from('stores').update({status:x.status==='off'?'on':'off'}).eq('id',x.id);await loadAll();supList()};
+  d.querySelector('[data-a=t]').onclick=async()=>{await SB.from('stores').update({status:x.status==='on'?'off':'on'}).eq('id',x.id);await loadAll();supList()};
   const pb=d.querySelector('[data-a=p]');if(pb)pb.onclick=async()=>{await SB.from('settlements').insert({store_id:x.id,amount:bal});await loadAll();supList()};rows.appendChild(d)});
  $('#cp').onclick=()=>{const i=$('#jl');i.select();try{navigator.clipboard.writeText(i.value)}catch(e){}$('#cp').textContent=g(['تم النسخ','Copied'])};
  $('#cf').onsubmit=async e=>{e.preventDefault();const ar=$('#cna').value.trim(),en=$('#cne').value.trim()||ar;if(!ar)return;await SB.from('categories').insert({id:'c'+Date.now(),name_ar:ar,name_en:en});await loadAll();supList()}}
+function sOrders(){const b=$('#sord');if(!b||role()!=='store')return;const rows=gs('gt_sorders');
+ b.innerHTML=`<h3 style="margin-top:22px">${g(['طلبات للتجهيز','Orders to prepare'])}</h3>`;
+ if(!rows.length){b.innerHTML+=`<p class="note">${g(['مفيش طلبات مدفوعة لسه. أول ما يتدفع طلب فيه منتجاتك هيظهر هنا.','No paid orders yet. Once an order with your products is paid, it appears here.'])}</p>`;return}
+ const by={};rows.forEach(r=>(by[r.code]=by[r.code]||{r,l:[]}).l.push(r));
+ Object.values(by).forEach(({r,l})=>{const d=document.createElement('div');d.className='ord',st=OS.find(x=>x[0]===r.order_status),sl=SL.find(x=>x[0]===r.slot);
+  d.innerHTML=`<div class="row" style="border:0"><b>#${esc(r.code)}</b>${r.order_status==='new'?' <span class="tag warn">'+g(['جديد','New'])+'</span>':''}<span>${st?esc(g([st[1],st[2]])):''}</span></div><small>${g(['موعد تسليم العميل','Customer delivery'])}: ${esc(r.deliver_date||'')}${sl?' '+esc(g([sl[1],sl[2]])):''}</small><p style="margin:8px 0">${l.map(i=>esc(i.item)+(i.options?' — '+esc(i.options):'')+' ('+fmt(+i.price)+')').join('<br>')}</p>`;b.appendChild(d)})}
+function editProd(d,p){const old=d.querySelector('.ef');if(old){old.remove();return}
+ d.style.flexWrap='wrap';const f=document.createElement('form');f.className='ef';f.style.cssText='width:100%;padding-top:10px';
+ f.innerHTML=`<div class="two"><div><label>${g(['اسم المنتج','Product name'])}</label><input name="n" value="${esc(p.n)}" required></div><div><label>${g(['السعر (جنيه)','Price (EGP)'])}</label><input name="p" type="number" min="1" value="${p.p}" required dir="ltr"></div></div><label>${g(['القسم داخل متجرك','Section in your store'])}</label><input name="col" value="${esc(p.col||'')}"><label>${g(['الوصف','Description'])}</label><input name="d" value="${esc(p.desc||'')}"><div class="two"><div><label>${g(['المقاسات (افصل بفاصلة)','Sizes (comma-separated)'])}</label><input name="z" value="${esc((p.sz||[]).join(', '))}"></div><div><label>${g(['الألوان (افصل بفاصلة)','Colors (comma-separated)'])}</label><input name="k" value="${esc((p.cl||[]).join(', '))}"></div></div><label>${g(['صورة جديدة (اختياري)','New photo (optional)'])}</label><input name="i" type="file" accept="image/*"><p class="err" role="alert"></p><button class="btn">${g(['حفظ التعديل','Save changes'])}</button> <button type="button" class="btn alt" data-c="1">${g(['إلغاء','Cancel'])}</button>`;
+ d.appendChild(f);f.querySelector('[data-c]').onclick=()=>f.remove();
+ f.onsubmit=async e=>{e.preventDefault();const fm=f.elements,patch={name:fm.n.value.trim(),price:+fm.p.value,collection:fm.col.value.trim()||null,description:fm.d.value.trim()||null,sizes:csv(fm.z.value),colors:csv(fm.k.value)};
+  const file=fm.i.files[0];if(file){const blob=await rzb(file);if(blob){const path=S.id+'/'+Date.now()+'.jpg',up=await SB.storage.from('product-images').upload(path,blob,{contentType:'image/jpeg'});if(!up.error)patch.image_url=SB.storage.from('product-images').getPublicUrl(path).data.publicUrl}}
+  const{error}=await SB.from('products').update(patch).eq('id',p.id);if(error){f.querySelector('.err').textContent=error.message;return}await loadAll();pgPortal()}}
 function pgPortal(){const s=$('#pPortal');
  if(role()!=='store'&&role()!=='admin'){s.innerHTML=`<div class="lock"><h2>${g(['لوحة المتجر','Store dashboard'])}</h2><p>${g(['سجّل دخولك بحساب المتجر، أو سجّل متجرك لأول مرة.','Sign in with your store account, or register your store for the first time.'])}</p><button class="btn" id="si">${g(['تسجيل الدخول','Sign in'])}</button> <a class="btn alt" href="#join">${g(['سجّل متجرك','Register your store'])}</a></div>`;askIn('si');return}
  const stt=myStore();if(!stt){s.innerHTML='';return}const prods=gs('gt_products').filter(p=>p.store===stt.id);
- s.innerHTML=`<h2>${esc(stt.name)}</h2><p class="sub">${g(['لوحة متجرك: عدّل بياناتك وضيف منتجاتك وأسعارها. اللي تضيفه بيظهر للعملاء فورًا.','Your store dashboard: edit your details and add products and prices. What you add appears to clients right away.'])}</p>
+ s.innerHTML=`<h2>${esc(stt.name)}</h2><p class="sub">${stt.status==='pending'?g(['متجرك تحت المراجعة. هيظهر للعملاء بعد موافقة Gift Tech، وتقدر تجهّز منتجاتك من دلوقتي.','Your store is under review. It will appear to clients once Gift Tech approves it; you can prepare your products now.']):(stt.status==='off'&&role()==='store')?g(['متجرك موقوف حاليًا. تواصل معانا لتفعيله.','Your store is currently suspended. Contact us to reactivate it.']):g(['لوحة متجرك: عدّل بياناتك وضيف منتجاتك وأسعارها. اللي تضيفه بيظهر للعملاء فورًا.','Your store dashboard: edit your details and add products and prices. What you add appears to clients right away.'])}</p><div id="sord"></div>
  <div class="acc"><div><h3>${g(['منتجاتك','Your products'])}</h3><div id="pl"></div><h3 style="margin-top:26px">${g(['إضافة منتج','Add a product'])}</h3>
  <form id="pf2"><div class="two"><div>${lb('pn','اسم المنتج','Product name')}<input id="pn" required></div><div>${lb('pp','السعر (جنيه)','Price (EGP)')}<input id="pp" type="number" min="1" required dir="ltr"></div></div>${lb('pcol','القسم داخل متجرك (مثال: فساتين)','Section in your store (e.g. Dresses)')}<input id="pcol" list="pcols"><datalist id="pcols">${[...new Set(prods.map(p=>p.col).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>${lb('pd','وصف المنتج (اختياري)','Description (optional)')}<input id="pd"><div class="two"><div>${lb('pz','المقاسات (افصل بفاصلة)','Sizes (comma-separated)')}<input id="pz" placeholder="S, M, L"></div><div>${lb('pk','الألوان (افصل بفاصلة)','Colors (comma-separated)')}<input id="pk" placeholder="${g(['أسود, بيج','Black, Beige'])}"></div></div>${lb('pi','صورة المنتج (اختياري)','Product photo (optional)')}<input id="pi" type="file" accept="image/*"><p class="err" id="pe" role="alert"></p><button class="btn">${g(['إضافة المنتج','Add product'])}</button></form><h3 style="margin-top:26px">${g(['استيراد منتجات من ملف CSV','Import products from a CSV file'])}</h3><p class="note" dir="ltr">name,price,category,collection,sizes,colors,description,image_url</p><p class="note">${g(['المقاسات والألوان افصل بينهم بـ | (مثال: S|M|L). القسم ممكن يكون اسم أي قسم موجود. image_url رابط صورة (اختياري).','Separate sizes and colors with | (e.g. S|M|L). Category can be any existing category name. image_url is an optional picture link.'])}</p><input id="csvf" type="file" accept=".csv,text/csv"><p class="ok" id="csvo" role="status"></p></div>
  <div><h3>${g(['بيانات المتجر','Store details'])}</h3><form id="sf">${lb('sn','اسم المتجر','Store name')}<input id="sn" value="${esc(stt.name)}" required>${lb('sc2','نوع المنتجات','Product type')}${catSel('sc2',stt.cat)}${lb('sy','المحافظة','Governorate')}<select id="sy">${['القاهرة','الجيزة'].map(c=>`<option value="${c}"${stt.city===c?' selected':''}>${g([c,c==='القاهرة'?'Cairo':'Giza'])}</option>`).join('')}</select>${lb('sa','المنطقة','Area')}<input id="sa" value="${esc(stt.area)}" required>${lb('sd','العنوان بالتفصيل','Full address')}<input id="sd" value="${esc(stt.addr)}" required>${lb('sdc','نبذة عن المتجر','About the store')}<input id="sdc" value="${esc(stt.desc||'')}">${lb('slg','شعار المتجر (اختياري)','Store logo (optional)')}<input id="slg" type="file" accept="image/*">${lb('stp','رقم التليفون','Phone')}<input id="stp" type="tel" dir="ltr" value="${esc(stt.phone)}"><p class="ok" id="sok" role="status"></p><button class="btn">${g(['حفظ','Save'])}</button> <button type="button" class="btn alt" id="lo2">${g(['تسجيل الخروج','Sign out'])}</button></form></div></div>`;
  bindCat('sc2');$('#csvf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=await importCsv(f,stt);await (typeof loadAll==='function'?loadAll():0);if(r.n){pgPortal();$('#csvo').textContent=g(['تم استيراد '+r.n+' منتج'+(r.bad?' (وتخطينا '+r.bad+' صف ناقص)':''),r.n+' products imported'+(r.bad?' ('+r.bad+' incomplete rows skipped)':'')])}else $('#csvo').textContent=g(['مفيش صفوف صالحة. اتأكد من العناوين والسعر.','No valid rows. Check the headers and prices.'])};$('#lo2').onclick=signOut;
  const pl=$('#pl');if(!prods.length)pl.innerHTML=`<p class="note">${g(['لسه مضفتش منتجات.','No products yet.'])}</p>`;
  prods.forEach(p=>{const d=document.createElement('div');d.className='ocr',im=imgOf(p);
-  d.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><div style="width:48px;height:58px;overflow:hidden;background:var(--panel);flex:none">${im?`<img src="${im}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<div class="ph" style="font-size:1.4rem">${esc((p.n||'?')[0])}</div>`}</div><div><b>${esc(p.n)}</b><small>${esc(catLbl(p.cat))}${p.col?' · '+esc(p.col):''}${p.sz&&p.sz.length?' · '+p.sz.length+' '+g(['مقاس','sizes']):''}${p.avail===false?' · '+g(['غير متاح','Unavailable']):''}</small></div></div><div class="a"><input type="number" value="${p.p}" min="1" dir="ltr" style="width:90px;margin:0" aria-label="price"><button data-a="a">${p.avail===false?g(['إتاحة','Enable']):g(['إيقاف','Disable'])}</button><button data-a="x">${g(['حذف','Remove'])}</button></div>`;
+  d.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><div style="width:48px;height:58px;overflow:hidden;background:var(--panel);flex:none">${im?`<img src="${im}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<div class="ph" style="font-size:1.4rem">${esc((p.n||'?')[0])}</div>`}</div><div><b>${esc(p.n)}</b><small>${esc(catLbl(p.cat))}${p.col?' · '+esc(p.col):''}${p.sz&&p.sz.length?' · '+p.sz.length+' '+g(['مقاس','sizes']):''}${p.avail===false?' · '+g(['غير متاح','Unavailable']):''}</small></div></div><div class="a"><input type="number" value="${p.p}" min="1" dir="ltr" style="width:90px;margin:0" aria-label="price"><button data-a="e">${g(['تعديل','Edit'])}</button><button data-a="a">${p.avail===false?g(['إتاحة','Enable']):g(['إيقاف','Disable'])}</button><button data-a="x">${g(['حذف','Remove'])}</button></div>`;
   const upd=async patch=>{await SB.from('products').update(patch).eq('id',p.id);await loadAll();pgPortal()};
   d.querySelector('input').onchange=e=>upd({price:+e.target.value||p.p});d.querySelector('[data-a=a]').onclick=()=>upd({available:p.avail===false});
-  d.querySelector('[data-a=x]').onclick=async()=>{await SB.from('products').delete().eq('id',p.id);await loadAll();pgPortal()};pl.appendChild(d)});
+  d.querySelector('[data-a=x]').onclick=async()=>{await SB.from('products').delete().eq('id',p.id);await loadAll();pgPortal()};d.querySelector('[data-a=e]').onclick=()=>editProd(d,p);pl.appendChild(d)});sOrders();
  $('#pf2').onsubmit=async e=>{e.preventDefault();const cat=stt.cat;
   const f=$('#pi').files[0];let url=null;if(f){const blob=await rzb(f);if(blob){const path=S.id+'/'+Date.now()+'.jpg',up=await SB.storage.from('product-images').upload(path,blob,{contentType:'image/jpeg'});if(!up.error)url=SB.storage.from('product-images').getPublicUrl(path).data.publicUrl}}
   const{error}=await SB.from('products').insert({store_id:stt.id,name:$('#pn').value.trim(),price:+$('#pp').value,category_id:cat,image_url:url,collection:$('#pcol').value.trim()||null,description:$('#pd').value.trim()||null,sizes:csv($('#pz').value),colors:csv($('#pk').value),available:true});if(error){$('#pe').textContent=error.message;return}await loadAll();pgPortal()};
  $('#sf').onsubmit=async e=>{e.preventDefault();const cat=await resolveCat('sc2');if(!cat)return;await SB.from('products').update({category_id:cat}).eq('store_id',stt.id);let logo=null;const lf=$('#slg').files[0];if(lf){const blob=await rzb(lf);if(blob){const path=S.id+'/logo-'+Date.now()+'.jpg',up=await SB.storage.from('product-images').upload(path,blob,{contentType:'image/jpeg'});if(!up.error)logo=SB.storage.from('product-images').getPublicUrl(path).data.publicUrl}}const patch={description:$('#sdc').value.trim()||null,name:$('#sn').value.trim(),category_id:cat,city:$('#sy').value,area:$('#sa').value.trim(),address:$('#sd').value.trim(),phone:$('#stp').value.trim()};if(logo)patch.logo_url=logo;const{error}=await SB.from('stores').update(patch).eq('id',stt.id);await loadAll();pgPortal();$('#sok').textContent=error?error.message:g(['تم الحفظ.','Saved.'])}}
 function pgJoin(){const s=$('#pJoin');
- s.innerHTML=`<h2>${g(['سجّل متجرك في Gift Tech','Register your store on Gift Tech'])}</h2><p class="sub">${g(['سجّل بيانات متجرك مرة واحدة، وضيف منتجاتك وأسعارها، وهتظهر للعملاء فورًا. إحنا اللي بنتولى التغليف والتوصيل.','Register once, add your products and prices, and they appear to clients right away. We handle wrapping and delivery.'])}</p>
+ s.innerHTML=`<h2>${g(['سجّل متجرك في Gift Tech','Register your store on Gift Tech'])}</h2><p class="sub">${g(['سجّل بيانات متجرك مرة واحدة، وضيف منتجاتك وأسعارها، وبعد ما نراجع متجرك ونوافق عليه هتظهر للعملاء. إحنا اللي بنتولى التغليف والتوصيل.','Register once, add your products and prices, and they appear to clients once we review and approve your store. We handle wrapping and delivery.'])}</p>
  <form id="jf" style="max-width:660px"><div class="two"><div>${lb('jn','اسم المتجر','Store name')}<input id="jn" required></div><div>${lb('jo','اسم المسؤول','Contact person')}<input id="jo" required></div><div>${lb('je','الإيميل','Email')}<input id="je" type="email" dir="ltr" required></div><div>${lb('jp','كلمة المرور','Password')}<input id="jp" type="password" minlength="6" dir="ltr" required></div><div>${lb('jt','رقم التليفون','Phone')}<input id="jt" type="tel" dir="ltr" required></div><div>${lb('jc','نوع المنتجات (القسم)','Product type (category)')}${catSel('jc','clothes')}</div><div>${lb('jy','المحافظة','Governorate')}<select id="jy"><option value="القاهرة">${g(['القاهرة','Cairo'])}</option><option value="الجيزة">${g(['الجيزة','Giza'])}</option></select></div><div>${lb('ja','المنطقة','Area')}<input id="ja" required></div></div>${lb('jd','عنوان المتجر بالتفصيل','Full store address')}<input id="jd" required><p class="err" id="jerr" role="alert"></p><button class="btn">${g(['إنشاء حساب المتجر','Create store account'])}</button></form>`;bindCat('jc');
  $('#jf').onsubmit=async e=>{e.preventDefault();if(!SB){$('#jerr').textContent=noDb();return}
  const cv=$('#jc').value,cn=$('#jcn').value.trim();if(cv==='__new'&&!cn){$('#jerr').textContent=g(['اكتب اسم القسم الجديد.','Enter the new category name.']);return}
@@ -616,16 +663,39 @@ function pgJoin(){const s=$('#pJoin');
  await load();await loadAll();authUI();acct();location.hash='#portal';route()}}
 function updateNav(){const r=role();document.querySelectorAll('.nv-admin').forEach(e=>e.classList.toggle('off',r!=='admin'));document.querySelectorAll('.nv-store').forEach(e=>e.classList.toggle('off',r!=='store'))}
 async function markPaid(id){await SB.from('orders').update({payment_status:'paid',paid_at:new Date().toISOString()}).eq('id',id);await loadAll()}
-const PG={stores:'pStores',box:'pBox',suppliers:'pSup',portal:'pPortal',join:'pJoin'},PF={stores:pgStores,box:pgBox,suppliers:pgSup,portal:pgPortal,join:pgJoin};
+const LEGAL={
+privacy:{t:['سياسة الخصوصية','Privacy Policy'],p:[
+{h:['البيانات اللي بنجمعها','Data we collect'],b:['الاسم، الإيميل، رقم التليفون، عنوان التوصيل، تاريخ الميلاد، النوع، الحالة الاجتماعية وتاريخ الخطوبة أو الزواج (لو أدخلتهم)، المناسبات اللي بتسجلها، وتفاصيل طلباتك.','Name, email, phone number, delivery address, date of birth, gender, marital status and engagement or wedding date (if you enter them), the occasions you save, and your order details.']},
+{h:['بنستخدمها في إيه','How we use it'],b:['لتنفيذ وتوصيل طلباتك، وتذكيرك بمناسباتك على الإيميل، وترشيح هدايا مناسبة ليك، وتحسين الخدمة.','To fulfil and deliver your orders, email you reminders before your occasions, recommend suitable gifts, and improve the service.']},
+{h:['مين بيشوف بياناتك','Who sees your data'],b:['المتاجر الشريكة بتشوف المنتجات المطلوبة منها ومواعيد الاستلام بس، من غير اسمك أو عنوانك أو تليفونك. بوابة الدفع Paymob بتعالج الدفع، وإحنا مبنخزنش بيانات الكارت. لو استخدمت ترشيح Claude، بنبعت لمزود الذكاء الاصطناعي بيانات عامة (النوع، السن التقريبي، الحالة الاجتماعية، المدينة) مع اختياراتك وأي كلام بتكتبه في خانة الاهتمامات، من غير اسمك أو تليفونك أو عنوانك. إيميلات التذكير بتتبعت عن طريق مزود خدمة البريد.','Partner stores only see the products requested from them and the pickup timing, not your name, address or phone. Payments are processed by Paymob; we do not store card details. If you use the Claude recommendation, we send the AI provider general data (gender, approximate age, marital status, city) with your choices and anything you type in the interests box, but not your name, phone or address. Reminder emails are sent through an email service provider.']},
+{h:['الحماية والاحتفاظ','Security and retention'],b:['بياناتك محمية بقواعد صلاحيات على مستوى قاعدة البيانات، وبنحتفظ بيها طول ما حسابك موجود. تقدر تطلب حذفها في أي وقت.','Your data is protected by access rules at the database level and kept while your account exists. You can ask us to delete it at any time.']},
+{h:['حقوقك','Your rights'],b:['من حقك تطّلع على بياناتك وتعدلها أو تحذفها أو تسحب موافقتك، وفق قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020. تواصل معانا من رابط الدعم في أسفل الموقع.','You may access, correct or delete your data and withdraw your consent, under Egypt\'s Personal Data Protection Law No. 151 of 2020. Contact us through the support link at the bottom of the site.']},
+{h:['تخزين المتصفح','Browser storage'],b:['بنستخدم تخزين المتصفح لتسجيل الدخول ولمتابعة عملية الدفع بس.','We use browser storage only for sign-in and to follow up on payment.']}]},
+terms:{t:['الشروط والأحكام','Terms and Conditions'],p:[
+{h:['عن الخدمة','The service'],b:['Gift Tech منصة بتجمع هدايا من متاجر شريكة في بوكس واحد، ونغلفه ونوصله داخل القاهرة والجيزة.','Gift Tech gathers gifts from partner stores into one box, wraps it and delivers it within Cairo and Giza.']},
+{h:['الطلب والأسعار','Orders and prices'],b:['الأسعار بالجنيه المصري. السعر النهائي (المنتجات + التغليف + رسوم التوصيل حسب المنطقة) بيظهر قبل الدفع، والطلب بيتأكد بعد نجاح الدفع.','Prices are in Egyptian pounds. The final price (items + wrapping + delivery fee by area) is shown before payment, and the order is confirmed once payment succeeds.']},
+{h:['الدفع','Payment'],b:['الدفع إلكتروني فقط بالكارت أو المحفظة الإلكترونية عن طريق Paymob.','Payment is online only, by card or e-wallet through Paymob.']},
+{h:['التوصيل','Delivery'],b:['بنوصل في الميعاد اللي بتختاره (صباحًا أو ظهرًا أو مساءً) داخل مناطق التوصيل المتاحة. أي تأخير بسبب بيانات غير صحيحة أو عدم الرد على المندوب مش مسؤوليتنا.','We deliver in the slot you choose (morning, afternoon or evening) within the available delivery areas. We are not responsible for delays caused by incorrect details or no answer to the courier.']},
+{h:['توفر المنتجات','Availability'],b:['المنتجات من متاجر شريكة. لو منتج مبقاش متاح هنتواصل معاك لبديل أو نرد قيمته.','Products come from partner stores. If an item becomes unavailable, we will contact you for a replacement or refund its price.']},
+{h:['حسابك','Your account'],b:['إنت مسؤول عن صحة بياناتك وسرية كلمة المرور.','You are responsible for the accuracy of your details and for keeping your password secret.']},
+{h:['التعديل والقانون','Changes and governing law'],b:['ممكن نحدّث الشروط دي، والتحديث بيسري من تاريخ نشره. بتخضع للقانون المصري.','We may update these terms; updates apply from the date they are published. They are governed by Egyptian law.']}]},
+refund:{t:['الإلغاء والاسترجاع','Cancellation and Refunds'],p:[
+{h:['الإلغاء قبل التجميع','Cancelling before collection'],b:['تقدر تلغي طلبك قبل ما نبدأ تجميعه من المتاجر (حالة "جديد")، وبترجع قيمته كاملة.','You can cancel before we start collecting from the stores (status "New") and get a full refund.']},
+{h:['بعد التجميع','After collection'],b:['بعد ما نبدأ التجميع أو التغليف، الطلب بيتجهز مخصوص ليك فمفيش إلغاء، إلا لو في مشكلة من ناحيتنا.','Once collection or wrapping starts, the order is prepared specially for you and cannot be cancelled, unless the problem is on our side.']},
+{h:['منتج تالف أو غلط','Damaged or wrong item'],b:['بلّغنا خلال 24 ساعة من الاستلام مع صورة، وهنستبدل المنتج أو نرد قيمته.','Tell us within 24 hours of delivery with a photo, and we will replace the item or refund its price.']},
+{h:['طريقة الرد','How refunds are paid'],b:['بنرد المبلغ على نفس وسيلة الدفع، وبياخد من 7 إلى 14 يوم عمل حسب البنك أو المحفظة.','Refunds go back to the original payment method and take 7 to 14 business days depending on your bank or wallet.']},
+{h:['التواصل','Contact'],b:['اتواصل معانا من رابط الدعم في أسفل الموقع وقولنا رقم الطلب.','Contact us through the support link at the bottom of the site and mention your order number.']}]}};
+function pgLegal(k){const s=$('#pLegal'),d=LEGAL[k];s.innerHTML=`<h2>${g(d.t)}</h2>`+d.p.map(x=>`<h3 style="font-size:1.2rem;margin:22px 0 6px">${g(x.h)}</h3><p>${g(x.b)}</p>`).join('')+`<p class="note" style="margin-top:26px">${g(['آخر تحديث: نوفمبر 2026','Last updated: November 2026'])}</p><p><a class="btn alt" href="#">${g(['الرجوع للرئيسية','Back to home'])}</a></p>`}
+const PG={stores:'pStores',box:'pBox',suppliers:'pSup',portal:'pPortal',join:'pJoin',privacy:'pLegal',terms:'pLegal',refund:'pLegal'},PF={stores:pgStores,box:pgBox,suppliers:pgSup,portal:pgPortal,join:pgJoin,privacy:()=>pgLegal('privacy'),terms:()=>pgLegal('terms'),refund:()=>pgLegal('refund')};
 function route(keep){const h=location.hash.slice(1),pid=PG[h];
  document.querySelectorAll('main>.hero,main>section:not(.pg)').forEach(e=>e.classList.toggle('off',!!pid));
  document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('off',e.id!==pid));
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+h));
- if(pid){PF[h]();if(!keep)scrollTo(0,0);if(!keep&&['stores','box','suppliers'].includes(h))loadAll().then(()=>{if(location.hash.slice(1)===h)PF[h]()})}else if(h&&!keep){const el=document.getElementById(h);if(el&&!el.hidden)el.scrollIntoView({behavior:'smooth'})}}
+ if(pid){PF[h]();if(!keep)scrollTo(0,0);if(!keep&&['stores','box','suppliers','portal'].includes(h))loadAll().then(()=>{if(location.hash.slice(1)===h)PF[h]()})}else if(h&&!keep){const el=document.getElementById(h);if(el&&!el.hidden)el.scrollIntoView({behavior:'smooth'})}}
 setL('ar');
 addEventListener('hashchange',()=>route());
 if(!SB){$('#cfg').hidden=false;$('#cfg').textContent=noDb()}
-load().then(loadAll).then(()=>{authUI();acct();route(true);payReturn();if(!cur()&&!PG[location.hash.slice(1)]&&SB)$('#auth').classList.add('on')});
+load().then(loadAll).then(()=>{authUI();acct();route(true);payReturn()});
 </script>
 </body>
 </html>
