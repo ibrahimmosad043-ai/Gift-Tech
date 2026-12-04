@@ -6,7 +6,7 @@
 <title>TADAA – هدايا فاخرة</title>
 <meta name="description" content="TADAA: هدايا فاخرة من أفضل المتاجر في القاهرة والجيزة، بنجمعها ونغلفها ونوصلها لحد بابك. Luxury gifts from top stores in Cairo and Giza, wrapped and delivered.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="TADAA – تهادوا تحابوا">
+<meta property="og:title" content="TADAA – Make them say TADAA">
 <meta property="og:description" content="هدايا فاخرة من أفضل المتاجر في القاهرة والجيزة، متغلفة وموصلة لحد بابك.">
 <meta name="twitter:card" content="summary"><meta name="theme-color" content="#0a0a09"><meta property="og:site_name" content="TADAA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a09'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' font-family='serif' fill='%23c9a96a'%3ET%3C/text%3E%3C/svg%3E">
@@ -163,6 +163,14 @@ html[lang=en] .burst .ar,html[lang=ar] .burst .en{display:none!important}
 .opt,.chip{transition:border-color .2s,background .2s,transform .15s}.opt:hover,.chip:hover{transform:translateY(-2px)}
 .links a{transition:color .2s,opacity .2s}.links a:hover{color:var(--gold2);opacity:1}
 @supports (animation-timeline:view()){section{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+
+.mts{direction:ltr;display:flex;align-items:center;gap:14px;color:var(--gold2);text-transform:uppercase;font-weight:700;font-size:clamp(.85rem,2.4vw,1.15rem);margin-bottom:2px}
+html[lang=ar] .mts{justify-content:flex-end}
+.mts i{display:block;height:1px;width:clamp(28px,7vw,64px);background:var(--goldgrad);background-size:200% 100%;transform-origin:left;animation:grow 1s .1s ease both,shine 5s linear infinite}
+.mts i:last-child{transform-origin:right}
+.mts span{letter-spacing:.3em;margin-inline-end:-.3em;animation:track 1.4s .2s cubic-bezier(.2,.8,.2,1) both;background:var(--goldgrad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@keyframes track{from{opacity:0;letter-spacing:.9em}to{opacity:1;letter-spacing:.3em}}
+@media(prefers-reduced-motion:reduce){.mts span,.mts i{animation:none!important;opacity:1!important}}
 @media(max-width:820px){h1.tadaa,html[lang=en] h1.tadaa{font-size:clamp(4rem,21vw,6.5rem)}.arch{max-width:340px;margin:10px auto 0}.burst{width:74px;height:74px;font-size:1.1rem;inset-inline-start:-8px;top:20px}.btn{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.tw .l,.tw .bang,.eyebrow,.hero h2.s,.hero p,.hero .btn,.arch,.hero .rule{opacity:1!important}.sp{opacity:0}}
 </style>
@@ -188,7 +196,7 @@ html[lang=en] .burst .ar,html[lang=ar] .burst .en{display:none!important}
 <main class="wrap">
 <div class="hero">
 <div>
-<div class="eyebrow"><span class="ar">تهادوا تحابوا</span><span class="en">Gift one another, and you will love one another</span></div>
+<div class="mts" aria-label="Make them say TADAA"><i></i><span aria-hidden="true">Make them say</span><i></i></div>
 <h1 class="tadaa" aria-label="TADAA"><span aria-hidden="true" class="tw"><b class="l" style="--i:0">T</b><b class="l" style="--i:1">A</b><b class="l" style="--i:2">D</b><b class="l" style="--i:3">A</b><b class="l" style="--i:4">A</b><i class="bang">!</i><u class="sp s1">✦</u><u class="sp s2">✦</u><u class="sp s3">✦</u><u class="sp s4">✦</u></span></h1>
 <div class="rule"></div>
 <h2 class="s"><span class="ar">هدية تليق بيها، من غير ما تحتار.</span><span class="en">The right gift, without the guesswork.</span></h2>
