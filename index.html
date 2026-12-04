@@ -189,7 +189,7 @@ html[lang=ar] .mts{justify-content:flex-end}
 <a href="#wrap"><span class="ar">التغليف</span><span class="en">Wrapping</span></a>
 <a href="#join"><span class="ar">سجّل متجرك</span><span class="en">Register your store</span></a>
 <a href="#portal" class="nv-store off"><span class="ar">متجري</span><span class="en">My store</span></a>
-<a href="#hub" class="nv-hub off"><span class="ar">الـ Hub</span><span class="en">Hub</span></a>
+<a href="#hub" class="nv-hub off"><span class="ar">مركز التجميع</span><span class="en">Hub</span></a>
 <a href="#suppliers" class="nv-admin off"><span class="ar">لوحة الإدارة</span><span class="en">Management</span></a>
 </nav>
 <button class="lang" id="authBtn"></button>
@@ -736,8 +736,8 @@ function pgJoin(){const s=$('#pJoin');
  await load();await loadAll();authUI();acct();location.hash='#portal';route()}}
 
 function pgHub(){const s=$('#pHub');
- if(!DB.hub){s.innerHTML=`<div class="lock"><h2>${g(['الـ Hub','Hub'])}</h2><p>${g(['الصفحة دي لفريق التجميع والتغليف بس. سجّل دخولك بحساب مفعّل.','This page is for the packing team only. Sign in with an authorised account.'])}</p><button class="btn" id="si">${g(['تسجيل الدخول','Sign in'])}</button></div>`;askIn('si');return}
- s.innerHTML=`<h2>${g(['الـ Hub: التجميع والتغليف','Hub: collection & packing'])}</h2><p class="sub">${g(['امسح كود الجزء (أو اكتبه) أول ما يوصل من المتجر. لما كل أجزاء الطلب توصل بيبقى جاهز للتغليف.','Scan (or type) a part code when it arrives from the store. When every part of an order has arrived, it becomes ready to pack.'])}</p>
+ if(!DB.hub){s.innerHTML=`<div class="lock"><h2>${g(['مركز التجميع','Hub'])}</h2><p>${g(['الصفحة دي لفريق التجميع والتغليف بس. سجّل دخولك بحساب مفعّل.','This page is for the packing team only. Sign in with an authorised account.'])}</p><button class="btn" id="si">${g(['تسجيل الدخول','Sign in'])}</button></div>`;askIn('si');return}
+ s.innerHTML=`<h2>${g(['مركز التجميع والتغليف','Hub: collection & packing'])}</h2><p class="sub">${g(['امسح كود الجزء (أو اكتبه) أول ما يوصل من المتجر. لما كل أجزاء الطلب توصل بيبقى جاهز للتغليف.','Scan (or type) a part code when it arrives from the store. When every part of an order has arrived, it becomes ready to pack.'])}</p>
  <form id="hsf" class="lk"><input id="hsc" dir="ltr" placeholder="TD-104-A" required autocomplete="off"><button class="btn">${g(['تسجيل الوصول','Check in'])}</button></form><p class="ok" id="hsm" role="status"></p>
  <h3 style="margin-top:24px">${g(['تنبيهات التأخير','Delay alerts'])}</h3><div id="hsla"></div>
  <h3 style="margin-top:24px">${g(['الطلبات الجارية','Active orders'])}</h3><div id="hq"></div>
