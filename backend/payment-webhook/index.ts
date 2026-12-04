@@ -50,13 +50,13 @@ async function notifyStores(orderId: string) {
   }
   for (const g of by.values()) {
     const rows = g.list.map((i) => `<li>${esc(i.name)}${i.options ? " — " + esc(i.options) : ""} (${esc(i.price)} جنيه)</li>`).join("");
-    const html = `<div dir="rtl" style="font-family:Tahoma,sans-serif"><h3>طلب جديد مدفوع من Gift Tech: #${esc(o.code)}</h3>
+    const html = `<div dir="rtl" style="font-family:Tahoma,sans-serif"><h3>طلب جديد مدفوع من TADAA: #${esc(o.code)}</h3>
       <p>المنتجات المطلوبة من ${esc(g.name)}:</p><ul>${rows}</ul>
       <p>ميعاد تسليم العميل: ${esc(o.deliver_date)} ${esc(SLOTS[o.slot] ?? "")}. هنتواصل معاك لتحديد ميعاد الاستلام.</p></div>`;
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM_EMAIL, to: g.email, subject: `طلب جديد #${o.code} من Gift Tech`, html }),
+      body: JSON.stringify({ from: FROM_EMAIL, to: g.email, subject: `طلب جديد #${o.code} من TADAA`, html }),
     });
     if (!res.ok) console.error("resend error", res.status, await res.text());
   }

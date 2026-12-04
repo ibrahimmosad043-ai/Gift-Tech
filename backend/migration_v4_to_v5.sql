@@ -1,15 +1,15 @@
 -- ترقية من الإصدار 4 للإصدار 5 (شغّله مرة واحدة في SQL Editor لو كنت شغّلت schema.sql قبل كده)
--- 1) قسم Gift Tech Box بدل أقسام البوكسات القديمة، 2) الأدمن بس هو اللي يضيف أقسام.
+-- 1) قسم TADAA Box بدل أقسام البوكسات القديمة، 2) الأدمن بس هو اللي يضيف أقسام.
 
-insert into public.categories (id, name_ar, name_en) values ('gtbox','Gift Tech Box','Gift Tech Box')
+insert into public.categories (id, name_ar, name_en) values ('gtbox','TADAA Box','TADAA Box')
 on conflict (id) do nothing;
 
--- متجر Gift Tech Box (بتديره إنت من لوحة الإدارة > إدارة منتجات Gift Tech Box)
+-- متجر TADAA Box (بتديره إنت من لوحة الإدارة > إدارة منتجات TADAA Box)
 insert into public.stores (name, category_id, city, description, commission, status)
-select 'Gift Tech Box', 'gtbox', 'القاهرة', 'بوكسات Gift Tech الجاهزة من تجميعنا وتغليفنا.', 100, 'on'
+select 'TADAA Box', 'gtbox', 'القاهرة', 'بوكسات TADAA الجاهزة من تجميعنا وتغليفنا.', 100, 'on'
 where not exists (select 1 from public.stores where category_id = 'gtbox');
 
--- ننقل أي متجر أو منتج كان في أقسام البوكسات القديمة لقسم Gift Tech Box
+-- ننقل أي متجر أو منتج كان في أقسام البوكسات القديمة لقسم TADAA Box
 update public.stores   set category_id = 'gtbox' where category_id in ('choco','flowers','combo','val');
 update public.products set category_id = 'gtbox' where category_id in ('choco','flowers','combo','val');
 delete from public.categories where id in ('choco','flowers','combo','val');

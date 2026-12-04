@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gift Tech | تهادوا تحابوا</title>
+<title>TADAA | تهادوا تحابوا</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -110,11 +110,11 @@ a.btn{display:inline-block;text-decoration:none}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="logo" href="#" onclick="event.preventDefault();location.hash='';route();scrollTo(0,0)">GIFT TECH</a>
+<header><div class="wrap nav"><a class="logo" href="#" onclick="event.preventDefault();location.hash='';route();scrollTo(0,0)">TADAA</a>
 <nav class="links">
 <a href="#finder"><span class="ar">اختار معانا</span><span class="en">Choose with us</span></a>
 <a href="#stores"><span class="ar">المتاجر</span><span class="en">Stores</span></a>
-<a href="#box"><span class="ar">Gift Tech Box</span><span class="en">Gift Tech Box</span></a>
+<a href="#box"><span class="ar">TADAA Box</span><span class="en">TADAA Box</span></a>
 <a href="#wrap"><span class="ar">التغليف</span><span class="en">Wrapping</span></a>
 <a href="#join"><span class="ar">سجّل متجرك</span><span class="en">Register your store</span></a>
 <a href="#portal" class="nv-store off"><span class="ar">متجري</span><span class="en">My store</span></a>
@@ -187,7 +187,7 @@ a.btn{display:inline-block;text-decoration:none}
 </section>
 <section class="pg off" id="pStores"></section><section class="pg off" id="pBox"></section><section class="pg off" id="pSup"></section><section class="pg off" id="pPortal"></section><section class="pg off" id="pJoin"></section>
 </main>
-<footer><div class="wrap"><span class="ar">Gift Tech · القاهرة والجيزة. نسخة تجريبية: الطلبات لا تُرسل لأي خادم بعد.</span><span class="en">Gift Tech · Cairo and Giza. Demo version: orders are not sent to any server yet.</span></div></footer>
+<footer><div class="wrap"><span class="ar">TADAA · القاهرة والجيزة. نسخة تجريبية: الطلبات لا تُرسل لأي خادم بعد.</span><span class="en">TADAA · Cairo and Giza. Demo version: orders are not sent to any server yet.</span></div></footer>
 
 <div class="drawer c" id="auth"><div class="panel" role="dialog" aria-labelledby="atitle">
 <div class="row"><h2 id="atitle" style="margin:0;font-size:1.7rem"></h2><button id="closeAuth" aria-label="Close">✕</button></div>
@@ -203,7 +203,7 @@ a.btn{display:inline-block;text-decoration:none}
 <div class="drawer" id="drawer"><div class="panel" role="dialog" aria-label="Cart">
 <div class="row"><h2 style="margin:0;font-size:1.5rem"><span class="ar">سلتك</span><span class="en">Your cart</span></h2><button id="closeCart"><span class="ar">إغلاق</span><span class="en">Close</span></button></div>
 <div id="items"></div>
-<p class="note"><span class="ar">كل المنتجات من كل المتاجر بتتجمع في بوكس Gift Tech واحد، وإحنا اللي بنغلفه ونوصله.</span><span class="en">Products from every store are gathered into one Gift Tech Box. We wrap it and deliver it.</span></p>
+<p class="note"><span class="ar">كل المنتجات من كل المتاجر بتتجمع في بوكس TADAA واحد، وإحنا اللي بنغلفه ونوصله.</span><span class="en">Products from every store are gathered into one TADAA Box. We wrap it and deliver it.</span></p>
 <div class="row"><b><span class="ar">الإجمالي</span><span class="en">Total</span></b><b id="tot"></b></div>
 <div style="margin-top:16px">
 <label for="cn"><span class="ar">الاسم</span><span class="en">Name</span></label><input id="cn">
@@ -310,7 +310,7 @@ function draw(){$('#cnt').textContent=cart.length;const bo=$('#bo');if(bo)bo.tex
 cart.forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<img src="${imgOf(x)}" alt=""><span style="flex:1">${g(x.n)}<br><small>${x.sn?esc(x.sn)+' · ':''}${x.opt?esc(x.opt)+' · ':''}${fmt(x.p)}</small></span><button>${L==='ar'?'حذف':'Remove'}</button>`;r.querySelector('button').onclick=()=>{cart.splice(i,1);draw()};it.appendChild(r)});
 $('#tot').textContent=fmt(cart.reduce((s,x)=>s+x.p,0)+(cart.length?+$('#cw').value:0))}
 function setL(l){L=l;const d=document.documentElement;d.lang=l;d.dir=l==='ar'?'rtl':'ltr';
-document.title=l==='ar'?'Gift Tech – هدايا فاخرة':'Gift Tech – Luxury Gifting';$('#lang').textContent=l==='ar'?'EN':'عربي';
+document.title=l==='ar'?'TADAA – هدايا فاخرة':'TADAA – Luxury Gifting';$('#lang').textContent=l==='ar'?'EN':'عربي';
 document.querySelectorAll('img[data-alt]').forEach(i=>i.alt=i.dataset.alt.split('|')[l==='ar'?0:1]);
 wiz();tones();selects();dlvInit();draw();authUI();acct();route(true);if(!$('#results').hidden)results(false)}
 document.querySelectorAll('img[data-i]').forEach(i=>i.src=IMG[i.dataset.i]);
@@ -320,7 +320,7 @@ $('#closeCart').onclick=()=>$('#drawer').classList.remove('on');$('#drawer').onc
 $('#order').onclick=()=>{const o=$('#ook'),ar=L==='ar';if(!cart.length){o.textContent=ar?'ضيف منتج للبوكس الأول.':'Add an item to your box first.';return}
 if(!$('#cn').value||!$('#ca').value||!$('#cd').value){o.textContent=ar?'اكتب الاسم وعنوان وتاريخ التسليم.':'Enter your name, delivery address and date.';return}
 const u=cur(),wr=WR.find(r=>r[0]===$('#cw').value),wf=+$('#cw').value,now=Date.now(),tot=cart.reduce((s,x)=>s+x.p,0)+wf,
-ord={id:'GT'+String(now).slice(-6),at:now,status:'new',pay:'unpaid',hist:[{s:'new',at:now}],del:{d:$('#cd').value,slot:$('#cs').value},client:{name:$('#cn').value.trim(),addr:$('#ca').value.trim(),email:u?u.e:'',phone:u&&u.p?u.p.phone||'':''},wrap:wr?[wr[1],wr[2]]:['',''],wf,msg:$('#cc').value.trim(),items:cart.map(x=>({n:g(x.n),p:x.p,sn:x.sn||'Gift Tech',sid:x.sid||'',cat:x.c||'',opt:x.opt||''})),total:tot};
+ord={id:'GT'+String(now).slice(-6),at:now,status:'new',pay:'unpaid',hist:[{s:'new',at:now}],del:{d:$('#cd').value,slot:$('#cs').value},client:{name:$('#cn').value.trim(),addr:$('#ca').value.trim(),email:u?u.e:'',phone:u&&u.p?u.p.phone||'':''},wrap:wr?[wr[1],wr[2]]:['',''],wf,msg:$('#cc').value.trim(),items:cart.map(x=>({n:g(x.n),p:x.p,sn:x.sn||'TADAA',sid:x.sid||'',cat:x.c||'',opt:x.opt||''})),total:tot};
 const a=gs('gt_orders');a.push(ord);ST.s('gt_orders',a);o.textContent='';payDemo(ord);cart=[];draw()};
 $('#vform').onsubmit=e=>{e.preventDefault();$('#vok').textContent=L==='ar'?'وصلنا طلبك (تجريبي). هنتواصل معاك على الواتساب.':'Request received (demo). We will contact you on WhatsApp.';e.target.reset()};
 
@@ -425,7 +425,7 @@ const SP=[['lamsa','فستان سهرة',2600,'clothes',''],['lamsa','إيشار
   if(p.cat==='watches'){p.cl=['فضي','دهبي'];p.col='ساعات كلاسيك'}});
  S2.forEach(s=>{if(s.id==='lamsa')s.desc='أزياء نسائية عصرية ومناسبة للمناسبات.';if(s.id==='daralshonat')s.desc='شنط ومحافظ جلد بتصميمات متنوعة.'});
  ST.s('gt_products',P);ST.s('gt_stores',S2);ST.s('gt_seed2',1)})();
-(function(){if(ST.g('gt_gtb'))return;const BX=['choco','flowers','combo','val'],C=gs('gt_cats').filter(c=>!BX.includes(c.id)),S=gs('gt_stores'),P=gs('gt_products');if(!C.some(c=>c.id==='gtbox'))C.push({id:'gtbox',ar:'Gift Tech Box',en:'Gift Tech Box'});S.forEach(s=>{if(BX.includes(s.cat))s.cat='gtbox'});P.forEach(p=>{if(BX.includes(p.cat))p.cat='gtbox'});if(!S.some(s=>s.id==='gtbox'))S.push({id:'gtbox',owner:'admin@gifttech.demo',name:'Gift Tech Box',cat:'gtbox',area:'',city:'القاهرة',addr:'',phone:'',email:'admin@gifttech.demo',status:'on',sample:0,comm:100,desc:'بوكسات Gift Tech الجاهزة من تجميعنا وتغليفنا.'});ST.s('gt_cats',C);ST.s('gt_stores',S);ST.s('gt_products',P);ST.s('gt_gtb',1)})();
+(function(){if(ST.g('gt_gtb'))return;const BX=['choco','flowers','combo','val'],C=gs('gt_cats').filter(c=>!BX.includes(c.id)),S=gs('gt_stores'),P=gs('gt_products');if(!C.some(c=>c.id==='gtbox'))C.push({id:'gtbox',ar:'TADAA Box',en:'TADAA Box'});S.forEach(s=>{if(BX.includes(s.cat))s.cat='gtbox'});P.forEach(p=>{if(BX.includes(p.cat))p.cat='gtbox'});if(!S.some(s=>s.id==='gtbox'))S.push({id:'gtbox',owner:'admin@gifttech.demo',name:'TADAA Box',cat:'gtbox',area:'',city:'القاهرة',addr:'',phone:'',email:'admin@gifttech.demo',status:'on',sample:0,comm:100,desc:'بوكسات TADAA الجاهزة من تجميعنا وتغليفنا.'});ST.s('gt_cats',C);ST.s('gt_stores',S);ST.s('gt_products',P);ST.s('gt_gtb',1)})();
 const catLbl=id=>{const c=gs('gt_cats').find(x=>x.id===id);return c?g([c.ar,c.en]):id};
 const myStore=()=>{const u=cur();return u?gs('gt_stores').find(x=>x.owner===u.e):null};
 const catSel=(id,v)=>`<select id="${id}">${gs('gt_cats').filter(c=>c.id!=='gtbox'||c.id===v||role()==='admin').map(c=>`<option value="${c.id}"${c.id===v?' selected':''}>${esc(g([c.ar,c.en]))}</option>`).join('')}</select><input id="${id}n" placeholder="${g(['اسم القسم الجديد','New category name'])}" hidden>`;
@@ -435,13 +435,13 @@ function rz(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=
 function chipRow(sel,items,v,fn){const e=$(sel);e.innerHTML='';items.forEach(([id,l])=>{const b=document.createElement('button');b.className='chip'+(id===v?' sel':'');b.textContent=l;b.onclick=()=>fn(id);e.appendChild(b)})}
 function addP(pr,st,opt){cart.push({n:[pr.n,pr.n],p:pr.p,c:pr.cat,img:pr.img,ik:pr.ik,sn:st.name,sid:st.id,opt:opt||''});draw()}
 const hasOpt=p=>(p.sz&&p.sz.length)||(p.cl&&p.cl.length);
-function pcard(pr,st,showStore,why){const d=document.createElement('div');d.className='p';const im=imgOf(pr),opt=hasOpt(pr),lab=opt?g(['اختار المقاس أو اللون','Choose options']):g(['أضف لبوكس Gift Tech','Add to Gift Tech Box']);
+function pcard(pr,st,showStore,why){const d=document.createElement('div');d.className='p';const im=imgOf(pr),opt=hasOpt(pr),lab=opt?g(['اختار المقاس أو اللون','Choose options']):g(['أضف لبوكس TADAA','Add to TADAA Box']);
  d.innerHTML=`<div class="im" style="cursor:pointer">${im?`<img src="${im}" alt="${esc(pr.n)}">`:`<div class="ph">${esc((pr.n||'?')[0])}</div>`}</div><b style="cursor:pointer">${esc(pr.n)}</b><small>${esc(catLbl(pr.cat))}${pr.col?' · '+esc(pr.col):''}${showStore?' · '+esc(st.name):''}</small>${why?`<span class="why">${why}</span>`:''}<span class="price">${fmt(pr.p)}</span><button>${lab}</button>`;
  const b=d.querySelector('button'),open=()=>openProd(pr,st);d.querySelector('.im').onclick=open;d.querySelector('b').onclick=open;
  b.onclick=()=>{if(opt){open();return}addP(pr,st,'');b.textContent=g(['تمت الإضافة ✓','Added ✓']);setTimeout(()=>b.textContent=lab,1200)};return d}
 const pickRow=(sel,arr,cb)=>{let v='';const dr=()=>chipRow(sel,arr.map(x=>[x,x]),v,id=>{v=id;cb(v);dr()});dr()};
 function openProd(pr,st){const m=$('#pmod'),b=$('#pmb'),im=imgOf(pr);let sz='',cl='';const hs=pr.sz&&pr.sz.length,hc=pr.cl&&pr.cl.length;
- b.innerHTML=`<div class="row" style="border:0"><h2 style="margin:0;font-size:1.5rem">${esc(pr.n)}</h2><button id="pmx" aria-label="Close">✕</button></div>${im?`<img src="${im}" alt="${esc(pr.n)}" style="width:100%;max-height:340px;object-fit:cover;margin:8px 0">`:''}<p class="sub" style="margin:0 0 8px">${esc(st.name)}${pr.col?' · '+esc(pr.col):''}</p>${pr.desc?`<p>${esc(pr.desc)}</p>`:''}${hs?`<label>${g(['المقاس','Size'])}</label><div class="chips" id="pmsz"></div>`:''}${hc?`<label>${g(['اللون','Color'])}</label><div class="chips" id="pmcl"></div>`:''}<p class="price" style="font-size:1.3rem">${fmt(pr.p)}</p><p class="err" id="pmerr" role="alert"></p><button class="btn" id="pma" style="width:100%">${g(['أضف لبوكس Gift Tech','Add to Gift Tech Box'])}</button>`;
+ b.innerHTML=`<div class="row" style="border:0"><h2 style="margin:0;font-size:1.5rem">${esc(pr.n)}</h2><button id="pmx" aria-label="Close">✕</button></div>${im?`<img src="${im}" alt="${esc(pr.n)}" style="width:100%;max-height:340px;object-fit:cover;margin:8px 0">`:''}<p class="sub" style="margin:0 0 8px">${esc(st.name)}${pr.col?' · '+esc(pr.col):''}</p>${pr.desc?`<p>${esc(pr.desc)}</p>`:''}${hs?`<label>${g(['المقاس','Size'])}</label><div class="chips" id="pmsz"></div>`:''}${hc?`<label>${g(['اللون','Color'])}</label><div class="chips" id="pmcl"></div>`:''}<p class="price" style="font-size:1.3rem">${fmt(pr.p)}</p><p class="err" id="pmerr" role="alert"></p><button class="btn" id="pma" style="width:100%">${g(['أضف لبوكس TADAA','Add to TADAA Box'])}</button>`;
  if(hs)pickRow('#pmsz',pr.sz,v=>sz=v);if(hc)pickRow('#pmcl',pr.cl,v=>cl=v);
  $('#pmx').onclick=()=>m.classList.remove('on');
  $('#pma').onclick=()=>{if((hs&&!sz)||(hc&&!cl)){$('#pmerr').textContent=g(['اختار '+[hs&&!sz?'المقاس':'',hc&&!cl?'اللون':''].filter(Boolean).join(' و'),'Please choose '+[hs&&!sz?'a size':'',hc&&!cl?'a color':''].filter(Boolean).join(' and ')]);return}
@@ -467,14 +467,14 @@ function pgStores(){const s=$('#pStores'),stores=gs('gt_stores').filter(x=>x.sta
    if(!l.length)gr.innerHTML=`<p class="note">${g(['مفيش منتجات مطابقة.','No matching products.'])}</p>`;l.forEach(p=>gr.appendChild(pcard(p,st,false)))};
   const ch=()=>{const e=$('#scol');e.hidden=!cols.length;chipRow('#scol',[['*',g(['كل المنتجات','All products'])],...cols.map(c=>[c,c])],scol,id=>{scol=id;ch();dr()})};
   ch();dr();$('#ssq').oninput=dr;return}
- s.innerHTML=`<h2>${g(['المتاجر','Stores'])}</h2><p class="sub">${g(['متاجر في القاهرة والجيزة. اختار متجر، شوف منتجاته وأسعاره، وضيف اللي يعجبك لبوكس Gift Tech.','Stores in Cairo and Giza. Pick a store, see its products and prices, and add what you like to your Gift Tech Box.'])}</p><div class="chips" id="sch"></div><div class="sg" id="sg"></div><p class="note" style="margin-top:18px">${g(['المتاجر والمنتجات الظاهرة هنا بيانات تجريبية.','Stores and products shown here are sample data.'])}</p><p><a class="btn alt" href="#join">${g(['عندك متجر؟ سجّله','Own a store? Register it'])}</a></p>`;
+ s.innerHTML=`<h2>${g(['المتاجر','Stores'])}</h2><p class="sub">${g(['متاجر في القاهرة والجيزة. اختار متجر، شوف منتجاته وأسعاره، وضيف اللي يعجبك لبوكس TADAA.','Stores in Cairo and Giza. Pick a store, see its products and prices, and add what you like to your TADAA Box.'])}</p><div class="chips" id="sch"></div><div class="sg" id="sg"></div><p class="note" style="margin-top:18px">${g(['المتاجر والمنتجات الظاهرة هنا بيانات تجريبية.','Stores and products shown here are sample data.'])}</p><p><a class="btn alt" href="#join">${g(['عندك متجر؟ سجّله','Own a store? Register it'])}</a></p>`;
  const cs=[...new Set(stores.map(x=>x.cat))];
  chipRow('#sch',[['*',g(['الكل','All'])],...cs.map(c=>[c,catLbl(c)])],scat,id=>{scat=id;pgStores()});
  const sg=$('#sg');stores.filter(x=>scat==='*'||x.cat===scat).forEach(x=>{const pr=prods.filter(p=>p.store===x.id),pi=pr.find(p=>imgOf(p)),d=document.createElement('div');d.className='sc';
   d.innerHTML=`<div class="im">${pi?`<img src="${imgOf(pi)}" alt="">`:`<div class="ph">${esc(x.name[0])}</div>`}</div><div class="b"><b style="font-family:Amiri,serif;font-size:1.25rem;font-weight:400">${esc(x.name)}</b><span class="tag" style="align-self:flex-start">${esc(catLbl(x.cat))}</span><small>${adr(x)}</small><small>${pr.length} ${g(['منتج','products'])}</small><button class="btn alt" style="margin-top:auto">${g(['شوف المنتجات','View products'])}</button></div>`;
   d.querySelector('button').onclick=()=>{vs=x.id;pgStores();scrollTo(0,0)};sg.appendChild(d)})}
 function pgBox(){const s=$('#pBox'),stores=gs('gt_stores').filter(x=>x.status!=='off'),ids=new Set(stores.map(x=>x.id)),prods=gs('gt_products').filter(p=>ids.has(p.store)&&p.avail!==false);
- s.innerHTML=`<h2>Gift Tech Box</h2><p class="sub">${g(['اختار من كل المتاجر في مكان واحد. أي منتج تختاره بييجي لـ Gift Tech، وإحنا اللي بنجمعه ونغلفه كهدية واحدة ونوصله.','Choose from every store in one place. Whatever you pick comes to Gift Tech: we collect it, wrap it as one gift and deliver it.'])}</p><div class="chips" id="bch"></div><div class="grid" id="bg"></div><p style="margin-top:22px"><button class="btn" id="bo">${g(['افتح بوكسي','Open my box'])} (${cart.length})</button></p>`;
+ s.innerHTML=`<h2>TADAA Box</h2><p class="sub">${g(['اختار من كل المتاجر في مكان واحد. أي منتج تختاره بييجي لـ TADAA، وإحنا اللي بنجمعه ونغلفه كهدية واحدة ونوصله.','Choose from every store in one place. Whatever you pick comes to TADAA: we collect it, wrap it as one gift and deliver it.'])}</p><div class="chips" id="bch"></div><div class="grid" id="bg"></div><p style="margin-top:22px"><button class="btn" id="bo">${g(['افتح بوكسي','Open my box'])} (${cart.length})</button></p>`;
  const cs=gs('gt_cats').filter(c=>prods.some(p=>p.cat===c.id));
  chipRow('#bch',[['*',g(['الكل','All'])],...cs.map(c=>[c.id,g([c.ar,c.en])])],bcat,id=>{bcat=id;pgBox()});
  const gr=$('#bg');prods.filter(p=>bcat==='*'||p.cat===bcat).forEach(p=>gr.appendChild(pcard(p,stores.find(x=>x.id===p.store),true)));
@@ -520,7 +520,7 @@ function supOv(){const b=$('#sb'),stores=gs('gt_stores'),all=gs('gt_orders'),os=
  kp=(l,v)=>`<div class="kp"><small>${l}</small><b>${v}</b></div>`,days=[];
  for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(ymd(d))}const mx=Math.max(1,...days.map(k=>ag.day[k]||0));
  const top=Object.values(a.sup).sort((x,y)=>y.sales-x.sales).slice(0,5),tc=Object.entries(a.cat).sort((x,y)=>y[1]-x[1]).slice(0,5);
- b.innerHTML=`<div class="chips" id="pr"></div><div class="kps">${kp(g(['المبيعات','Sales']),fmt(Math.round(a.sales)))}${kp(g(['عدد الطلبات','Orders']),a.n)}${kp(g(['متوسط الطلب','Average order']),a.n?fmt(Math.round(a.sales/a.n)):'—')}${kp(g(['إيراد Gift Tech','Gift Tech revenue']),fmt(Math.round(a.rev)))}${kp(g(['طلبات مفتوحة','Open orders']),open.length)}${kp(g(['متأخرة عن ميعادها','Past delivery date']),`<span class="${late.length?'warn':''}">${late.length}</span>`)}${kp(g(['متوسط وقت التنفيذ','Avg. fulfillment time']),avg==null?'—':(L==='ar'?Math.round(avg)+' ساعة':Math.round(avg)+' h'))}</div>
+ b.innerHTML=`<div class="chips" id="pr"></div><div class="kps">${kp(g(['المبيعات','Sales']),fmt(Math.round(a.sales)))}${kp(g(['عدد الطلبات','Orders']),a.n)}${kp(g(['متوسط الطلب','Average order']),a.n?fmt(Math.round(a.sales/a.n)):'—')}${kp(g(['إيراد TADAA','TADAA revenue']),fmt(Math.round(a.rev)))}${kp(g(['طلبات مفتوحة','Open orders']),open.length)}${kp(g(['متأخرة عن ميعادها','Past delivery date']),`<span class="${late.length?'warn':''}">${late.length}</span>`)}${kp(g(['متوسط وقت التنفيذ','Avg. fulfillment time']),avg==null?'—':(L==='ar'?Math.round(avg)+' ساعة':Math.round(avg)+' h'))}</div>
  <h3 style="font-size:1.4rem;margin:22px 0 4px">${g(['مبيعات آخر 14 يوم','Sales, last 14 days'])}</h3><div class="chart">${days.map(k=>`<div class="bar" title="${k}: ${fmt(ag.day[k]||0)}"><i style="height:${Math.round((ag.day[k]||0)/mx*100)}%"></i><span>${k.slice(8)}</span></div>`).join('')}</div>
  <div class="acc"><div><h3>${g(['أعلى الموردين مبيعًا','Top suppliers'])}</h3>${top.length?top.map(x=>`<div class="ocr"><div><b>${esc(x.name)}</b><small>${x.n} ${g(['قطعة','items'])}</small></div><span class="d">${fmt(Math.round(x.sales))}</span></div>`).join(''):`<p class="note">${g(['لسه مفيش مبيعات في الفترة دي.','No sales in this period yet.'])}</p>`}</div>
  <div><h3>${g(['أعلى الأقسام مبيعًا','Top categories'])}</h3>${tc.length?tc.map(([c,v])=>`<div class="ocr"><b>${esc(c==='—'?'—':catLbl(c))}</b><span class="d">${fmt(Math.round(v))}</span></div>`).join(''):`<p class="note">—</p>`}</div></div>`;
@@ -540,7 +540,7 @@ function supTime(){const b=$('#sb'),stores=gs('gt_stores'),od=gs('gt_orders').fi
    const bt=d.querySelector('button');if(bt)bt.onclick=()=>{setStatus(o.id,nx[0]);supTime()};b.appendChild(d)})})}
 function supList(){const b=$('#sb'),stores=gs('gt_stores'),prods=gs('gt_products'),cats=gs('gt_cats'),link=location.href.split('#')[0]+'#join',
  ad=agg(gs('gt_orders').filter(o=>o.status==='delivered'),stores),se=ST.g('gt_settle')||{};
- b.innerHTML=`<div class="box2"><label for="jl">${g(['رابط تسجيل المتاجر (ابعته لأي متجر)','Store sign-up link (send it to any store)'])}</label><div class="lk"><input id="jl" readonly dir="ltr" value="${esc(link)}"><button class="btn" id="cp">${g(['نسخ','Copy'])}</button></div></div><p style="margin:16px 0 0"><a class="btn" href="#portal">${g(['إدارة منتجات Gift Tech Box','Manage Gift Tech Box products'])}</a></p><div class="chips" id="sch2" style="margin-top:18px"></div><div id="srows"></div><h3 style="margin-top:28px;font-size:1.4rem">${g(['إضافة قسم','Add a category'])}</h3><form id="cf" class="lk"><input id="cna" placeholder="${g(['اسم القسم بالعربي','Category name (Arabic)'])}" required><input id="cne" placeholder="${g(['بالإنجليزي (اختياري)','English (optional)'])}"><button class="btn">${g(['إضافة','Add'])}</button></form>`;
+ b.innerHTML=`<div class="box2"><label for="jl">${g(['رابط تسجيل المتاجر (ابعته لأي متجر)','Store sign-up link (send it to any store)'])}</label><div class="lk"><input id="jl" readonly dir="ltr" value="${esc(link)}"><button class="btn" id="cp">${g(['نسخ','Copy'])}</button></div></div><p style="margin:16px 0 0"><a class="btn" href="#portal">${g(['إدارة منتجات TADAA Box','Manage TADAA Box products'])}</a></p><div class="chips" id="sch2" style="margin-top:18px"></div><div id="srows"></div><h3 style="margin-top:28px;font-size:1.4rem">${g(['إضافة قسم','Add a category'])}</h3><form id="cf" class="lk"><input id="cna" placeholder="${g(['اسم القسم بالعربي','Category name (Arabic)'])}" required><input id="cne" placeholder="${g(['بالإنجليزي (اختياري)','English (optional)'])}"><button class="btn">${g(['إضافة','Add'])}</button></form>`;
  chipRow('#sch2',[['*',g(['كل الأقسام','All categories'])],...cats.map(c=>[c.id,g([c.ar,c.en])])],supc,id=>{supc=id;supList()});
  const rows=$('#srows'),list=stores.filter(x=>supc==='*'||x.cat===supc);
  if(!list.length)rows.innerHTML=`<p class="note">${g(['مفيش موردين في القسم ده لسه.','No suppliers in this category yet.'])}</p>`;
@@ -570,7 +570,7 @@ function pgPortal(){const s=$('#pPortal');
   const f=$('#pi').files[0],img=f?await rz(f):'',a=gs('gt_products');a.push({id:'p'+Date.now(),store:stt.id,n:$('#pn').value.trim(),p:+$('#pp').value,cat,img,avail:true,col:$('#pcol').value.trim(),desc:$('#pd').value.trim(),sz:csv($('#pz').value),cl:csv($('#pk').value)});ST.s('gt_products',a);pgPortal()};
  $('#sf').onsubmit=async e=>{e.preventDefault();const cat=resolveCat('sc2');if(!cat)return;ST.s('gt_products',gs('gt_products').map(p=>p.store===stt.id?{...p,cat}:p));const a=gs('gt_stores'),z=a.find(q=>q.id===stt.id);Object.assign(z,{desc:$('#sdc').value.trim(),logo:$('#slg').files[0]?await rz($('#slg').files[0]):z.logo,name:$('#sn').value.trim(),cat,city:$('#sy').value,area:$('#sa').value.trim(),addr:$('#sd').value.trim(),phone:$('#stp').value.trim()});ST.s('gt_stores',a);pgPortal();$('#sok').textContent=g(['تم الحفظ.','Saved.'])}}
 function pgJoin(){const s=$('#pJoin');
- s.innerHTML=`<h2>${g(['سجّل متجرك في Gift Tech','Register your store on Gift Tech'])}</h2><p class="sub">${g(['سجّل بيانات متجرك مرة واحدة، وضيف منتجاتك وأسعارها، وهتظهر للعملاء فورًا. إحنا اللي بنتولى التغليف والتوصيل.','Register once, add your products and prices, and they appear to clients right away. We handle wrapping and delivery.'])}</p>
+ s.innerHTML=`<h2>${g(['سجّل متجرك في TADAA','Register your store on TADAA'])}</h2><p class="sub">${g(['سجّل بيانات متجرك مرة واحدة، وضيف منتجاتك وأسعارها، وهتظهر للعملاء فورًا. إحنا اللي بنتولى التغليف والتوصيل.','Register once, add your products and prices, and they appear to clients right away. We handle wrapping and delivery.'])}</p>
  <form id="jf" style="max-width:660px"><div class="two"><div>${lb('jn','اسم المتجر','Store name')}<input id="jn" required></div><div>${lb('jo','اسم المسؤول','Contact person')}<input id="jo" required></div><div>${lb('je','الإيميل','Email')}<input id="je" type="email" dir="ltr" required></div><div>${lb('jp','كلمة المرور','Password')}<input id="jp" type="password" minlength="6" dir="ltr" required></div><div>${lb('jt','رقم التليفون','Phone')}<input id="jt" type="tel" dir="ltr" required></div><div>${lb('jc','نوع المنتجات (القسم)','Product type (category)')}${catSel('jc','clothes')}</div><div>${lb('jy','المحافظة','Governorate')}<select id="jy"><option value="القاهرة">${g(['القاهرة','Cairo'])}</option><option value="الجيزة">${g(['الجيزة','Giza'])}</option></select></div><div>${lb('ja','المنطقة','Area')}<input id="ja" required></div></div>${lb('jd','عنوان المتجر بالتفصيل','Full store address')}<input id="jd" required><p class="err" id="jerr" role="alert"></p><button class="btn">${g(['إنشاء حساب المتجر','Create store account'])}</button></form>`;bindCat('jc');
  $('#jf').onsubmit=async e=>{e.preventDefault();const em=$('#je').value.trim().toLowerCase(),a=users();if(a[em]){$('#jerr').textContent=g(['الإيميل ده مسجل قبل كده.','This email is already registered.']);return}
   const cat=resolveCat('jc');if(!cat){$('#jerr').textContent=g(['اكتب اسم القسم الجديد.','Enter the new category name.']);return}
@@ -581,7 +581,7 @@ function updateNav(){const r=role();document.querySelectorAll('.nv-admin').forEa
 function payDemo(ord){const m=$('#paymod'),b=$('#paymb');
  b.innerHTML=`<div class="row" style="border:0"><h2 style="margin:0;font-size:1.5rem">${g(['الدفع الإلكتروني','Online payment'])}</h2></div><p class="note">${g(['محاكاة لبوابة الدفع. في النسخة الحقيقية العميل بيتحول لصفحة Paymob الآمنة ويدفع بالكارت أو المحفظة الإلكترونية.','Payment gateway simulation. In the live version the client is sent to the secure Paymob page to pay by card or e-wallet.'])}</p><p>#${esc(ord.id)}</p><p class="price" style="font-size:1.5rem">${fmt(ord.total)}</p><button class="btn" id="pdy" style="width:100%">${g(['ادفع الآن (محاكاة)','Pay now (simulation)'])}</button><button class="btn alt" id="pdn" style="width:100%;margin-top:8px">${g(['إلغاء','Cancel'])}</button>`;
  m.classList.add('on');
- $('#pdy').onclick=()=>{setPay(ord.id,'paid');m.classList.remove('on');$('#ook').textContent=g(['تم الدفع بنجاح. طلبك رقم '+ord.id+'. Gift Tech هتجمع المنتجات وتغلفها وتوصلها.','Payment received. Your order is '+ord.id+'. Gift Tech will collect, wrap and deliver it.'])};
+ $('#pdy').onclick=()=>{setPay(ord.id,'paid');m.classList.remove('on');$('#ook').textContent=g(['تم الدفع بنجاح. طلبك رقم '+ord.id+'. TADAA هتجمع المنتجات وتغلفها وتوصلها.','Payment received. Your order is '+ord.id+'. TADAA will collect, wrap and deliver it.'])};
  $('#pdn').onclick=()=>{m.classList.remove('on');$('#ook').textContent=g(['الطلب رقم '+ord.id+' بانتظار الدفع.','Order '+ord.id+' is awaiting payment.'])}}
 function setPay(id,v){const a=gs('gt_orders'),o=a.find(z=>z.id===id);if(o){o.pay=v;if(v==='paid')o.paid_at=Date.now();ST.s('gt_orders',a)}}
 async function markPaid(id){setPay(id,'paid')}
@@ -593,7 +593,7 @@ function route(keep){const h=location.hash.slice(1),pid=PG[h];
  if(pid){PF[h]();if(!keep)scrollTo(0,0)}else if(h&&!keep){const el=document.getElementById(h);if(el&&!el.hidden)el.scrollIntoView({behavior:'smooth'})}}
 setL('ar');
 addEventListener('hashchange',()=>route());
-(async()=>{const a=users();if(!a['admin@gifttech.demo']){a['admin@gifttech.demo']={p:{name:'Gift Tech Admin',email:'admin@gifttech.demo'},h:await hp('admin@gifttech.demo','admin1234'),oc:[],role:'admin'};ST.s('gt_users',a)}})();
+(async()=>{const a=users();if(!a['admin@gifttech.demo']){a['admin@gifttech.demo']={p:{name:'TADAA Admin',email:'admin@gifttech.demo'},h:await hp('admin@gifttech.demo','admin1234'),oc:[],role:'admin'};ST.s('gt_users',a)}})();
 
 </script>
 </body>

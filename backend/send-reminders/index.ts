@@ -7,7 +7,7 @@ const db = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, // متاح تلقائيًا جوه الـ function
 );
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY")!;
-const FROM_EMAIL = Deno.env.get("FROM_EMAIL")!; // مثال: Gift Tech <hello@yourdomain.com>
+const FROM_EMAIL = Deno.env.get("FROM_EMAIL")!; // مثال: TADAA <hello@yourdomain.com>
 const SITE_URL = Deno.env.get("SITE_URL") ?? "";
 
 const TYPES: Record<string, string> = {
@@ -71,7 +71,7 @@ Deno.serve(async () => {
         html: `<div dir="rtl" style="font-family:Tahoma,sans-serif">
           <p>أهلًا ${esc(p.full_name?.split(" ")[0] ?? "")}،</p>
           <p>${what} <b>${esc(who)}</b> ${when}. لسه فيه وقت تختار هدية تليق بيه.</p>
-          ${SITE_URL ? `<p><a href="${esc(SITE_URL)}">اختار الهدية من Gift Tech</a></p>` : ""}
+          ${SITE_URL ? `<p><a href="${esc(SITE_URL)}">اختار الهدية من TADAA</a></p>` : ""}
           <p>تهادوا تحابوا</p></div>`,
       }),
     });

@@ -1,5 +1,5 @@
 -- =====================================================================
--- Gift Tech: قاعدة البيانات الكاملة (الإصدار 6)
+-- TADAA: قاعدة البيانات الكاملة (الإصدار 6)
 -- الصق الملف ده كله في Supabase > SQL Editor ثم Run (مرة واحدة)
 -- =====================================================================
 
@@ -55,7 +55,7 @@ insert into public.categories (id, name_ar, name_en) values
   ('clothes','ملابس','Clothing'),('bags','شنط','Bags'),('shoes','أحذية','Shoes'),
   ('skincare','عناية بالبشرة','Skincare'),('watches','ساعات','Watches'),
   ('jewelry','إكسسوارات ومجوهرات','Jewelry and accessories'),('perfume','برفانات','Perfumes'),
-  ('gtbox','Gift Tech Box','Gift Tech Box')
+  ('gtbox','TADAA Box','TADAA Box')
 on conflict (id) do nothing;
 
 create table if not exists public.stores (
@@ -271,16 +271,16 @@ create policy "product images upload" on storage.objects for insert to authentic
 create policy "product images delete" on storage.objects for delete to authenticated
   using (bucket_id = 'product-images' and (storage.foldername(name))[1] = auth.uid()::text);
 
--- ---------- 7) متجر Gift Tech Box (بتديره إنت من لوحة الإدارة) ----------
+-- ---------- 7) متجر TADAA Box (بتديره إنت من لوحة الإدارة) ----------
 insert into public.stores (name, category_id, city, description, commission, status)
-select 'Gift Tech Box', 'gtbox', 'القاهرة', 'بوكسات Gift Tech الجاهزة من تجميعنا وتغليفنا.', 100, 'on'
+select 'TADAA Box', 'gtbox', 'القاهرة', 'بوكسات TADAA الجاهزة من تجميعنا وتغليفنا.', 100, 'on'
 where not exists (select 1 from public.stores where category_id = 'gtbox');
 
 
 -- =====================================================================
 -- v6: موافقة المتاجر، رسوم التوصيل، حدود الاستخدام، طلبات المتجر
 -- =====================================================================
--- Gift Tech: ترقية من v5 إلى v6  (شغّله مرة واحدة في Supabase ← SQL Editor)
+-- TADAA: ترقية من v5 إلى v6  (شغّله مرة واحدة في Supabase ← SQL Editor)
 -- اللي بيضيفه:
 --   1) موافقة الأدمن على المتاجر الجديدة (status = 'pending')
 --   2) رسوم التوصيل حسب المنطقة (من 50 لـ 100 جنيه) بتتحسب على السيرفر
