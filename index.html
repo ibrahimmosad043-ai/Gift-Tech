@@ -189,6 +189,7 @@ html[lang=ar] .mts{justify-content:flex-end}
 <a href="#wrap"><span class="ar">التغليف</span><span class="en">Wrapping</span></a>
 <a href="#join"><span class="ar">سجّل متجرك</span><span class="en">Register your store</span></a>
 <a href="#portal" class="nv-store off"><span class="ar">متجري</span><span class="en">My store</span></a>
+<a href="#hub" class="nv-hub off"><span class="ar">الـ Hub</span><span class="en">Hub</span></a>
 <a href="#suppliers" class="nv-admin off"><span class="ar">لوحة الإدارة</span><span class="en">Management</span></a>
 </nav>
 <button class="lang" id="authBtn"></button>
@@ -258,7 +259,7 @@ html[lang=ar] .mts{justify-content:flex-end}
 <a class="btn" href="#join"><span class="ar">سجّل متجرك</span><span class="en">Register your store</span></a>
 <form id="vform" hidden><select id="vt"></select><p id="vok"></p></form>
 </section>
-<section class="pg off" id="pStores"></section><section class="pg off" id="pBox"></section><section class="pg off" id="pSup"></section><section class="pg off" id="pPortal"></section><section class="pg off" id="pJoin"></section><section class="pg off" id="pLegal"></section>
+<section class="pg off" id="pStores"></section><section class="pg off" id="pBox"></section><section class="pg off" id="pSup"></section><section class="pg off" id="pPortal"></section><section class="pg off" id="pJoin"></section><section class="pg off" id="pLegal"></section><section class="pg off" id="pHub"></section><section class="pg off" id="pTrack"></section>
 </main>
 <footer><div class="wrap"><span class="ar">TADAA · القاهرة والجيزة</span><span class="en">TADAA · Cairo and Giza</span> · <a href="#privacy"><span class="ar">سياسة الخصوصية</span><span class="en">Privacy</span></a> · <a href="#terms"><span class="ar">الشروط والأحكام</span><span class="en">Terms</span></a> · <a href="#refund"><span class="ar">الإلغاء والاسترجاع</span><span class="en">Refunds</span></a> · <a id="sup" href="#" hidden><span class="ar">الدعم</span><span class="en">Support</span></a></div></footer>
 
@@ -446,7 +447,7 @@ const toO=r=>({id:r.id,auto:r.is_auto,p:r.person_name||'',r:r.relation||'gf',t:r
 const mapC=r=>({id:r.id,ar:r.name_ar,en:r.name_en||r.name_ar});
 const mapS=r=>({desc:r.description||'',logo:r.logo_url||'',id:r.id,owner:r.owner,name:r.name,cat:r.category_id,city:r.city,area:r.area,addr:r.address,phone:r.phone||'',email:r.email||'',status:r.status,comm:r.commission!=null?+r.commission:15,sample:r.sample});
 const mapP=r=>({id:r.id,store:r.store_id,n:r.name,p:+r.price,cat:r.category_id,img:r.image_url||'',avail:r.available,desc:r.description||'',col:r.collection||'',sz:r.sizes||[],cl:r.colors||[]});
-const mapO=r=>({pay:r.payment_status,id:r.id,code:r.code,at:new Date(r.created_at).getTime(),status:r.status,hist:(r.order_events||[]).map(e=>({s:e.status,at:new Date(e.at).getTime()})),del:{d:r.deliver_date,slot:r.slot},dzone:r.delivery_zone||'',dfee:+r.delivery_fee||0,client:{name:r.client_name,addr:r.address,email:r.client_email||'',phone:r.client_phone||''},wrap:[r.wrap_ar||'',r.wrap_en||''],wf:+r.wrap_fee,msg:r.card_msg||'',total:+r.total,items:(r.order_items||[]).map(i=>({n:i.name,p:+i.price,sn:i.store_name,sid:i.store_id||'',cat:i.category_id||'',opt:i.options||'',cm:+i.commission_pct}))});
+const mapO=r=>({tok:r.track_token||'',pay:r.payment_status,id:r.id,code:r.code,at:new Date(r.created_at).getTime(),status:r.status,hist:(r.order_events||[]).map(e=>({s:e.status,at:new Date(e.at).getTime()})),del:{d:r.deliver_date,slot:r.slot},dzone:r.delivery_zone||'',dfee:+r.delivery_fee||0,client:{name:r.client_name,addr:r.address,email:r.client_email||'',phone:r.client_phone||''},wrap:[r.wrap_ar||'',r.wrap_en||''],wf:+r.wrap_fee,msg:r.card_msg||'',total:+r.total,items:(r.order_items||[]).map(i=>({n:i.name,p:+i.price,sn:i.store_name,sid:i.store_id||'',cat:i.category_id||'',opt:i.options||'',cm:+i.commission_pct}))});
 async function loadAll(){if(!SB)return;
  const[c,s,p,z]=await Promise.all([SB.from('categories').select('*').order('created_at'),SB.from('stores').select('*').order('created_at'),SB.from('products').select('*').order('created_at'),SB.from('delivery_zones').select('*').order('sort')]);
  DB.gt_cats=(c.data||[]).map(mapC);DB.gt_stores=(s.data||[]).map(mapS);DB.gt_products=(p.data||[]).map(mapP);DB.gt_zones=(z.data||[]).map(r=>({id:r.id,ar:r.name_ar,en:r.name_en,fee:+r.fee}));
@@ -454,8 +455,9 @@ async function loadAll(){if(!SB)return;
   DB.gt_orders=(o.data||[]).map(mapO);const m={};(t.data||[]).forEach(x=>{m[x.store_id]=(m[x.store_id]||0)+ +x.amount});DB.gt_settle=m}
  else if(role()==='client'){const o=await SB.from('orders').select('*,order_items(*),order_events(*)').eq('user_id',S.id).order('created_at',{ascending:false});DB.gt_orders=(o.data||[]).map(mapO);DB.gt_settle={}}
  else{DB.gt_orders=[];DB.gt_settle={}}
+ DB.hub=false;if(S&&role()!=='admin'){const h=await SB.rpc('is_hub');DB.hub=h.data===true}else if(role()==='admin')DB.hub=true;
  if(role()==='store'){const r=await SB.rpc('store_orders');DB.gt_sorders=r.data||[]}else DB.gt_sorders=[];
- selects();draw()}
+ selects();draw();if(typeof updateNav==='function')updateNav()}
 const api={
  async syncAuto(uid,p){await SB.from('occasions').delete().eq('user_id',uid).eq('is_auto',true);
   if(p.mdate)await SB.from('occasions').insert({user_id:uid,person_name:'',relation:'gf',occasion_type:'an',occasion_date:p.mdate,repeats:true,remind_days_before:7,is_auto:true})},
@@ -521,7 +523,11 @@ function myOrders(){const b=$('#myo');if(!b)return;const os=role()==='client'?gs
   <p style="margin:8px 0">${o.items.map(i=>esc(i.n)+(i.opt?' — '+esc(i.opt):'')).join('<br>')}</p>
   <b class="price">${fmt(o.total)}</b>`;
   if(unpaid&&!cx){const bt=document.createElement('button');bt.className='btn';bt.style.marginInlineStart='12px';bt.textContent=g(['ادفع دلوقتي','Pay now']);bt.onclick=async()=>{bt.disabled=true;await payFor(o.code);bt.disabled=false};d.appendChild(bt)}
+  if(!unpaid&&!cx&&o.tok){const a=document.createElement('a');a.className='btn alt';a.style.marginInlineStart='12px';a.href='#track-'+o.tok;a.textContent=g(['تتبّع الطلب','Track order']);d.appendChild(a)}
+  if(o.status==='delivered')d.appendChild(reviewBox(o));
   b.appendChild(d)})}
+function reviewBox(o){const w=document.createElement('div');w.style.marginTop='10px';w.innerHTML=`<label for="rv${esc(o.code)}">${g(['قيّم الطلب','Rate this order'])}</label><select id="rv${esc(o.code)}" style="width:auto">${[5,4,3,2,1].map(n=>`<option value="${n}">${'★'.repeat(n)}</option>`).join('')}</select> <input placeholder="${g(['تعليق (اختياري)','Comment (optional)'])}" style="width:min(320px,100%)"> <button class="btn alt">${g(['إرسال','Send'])}</button> <small class="ok" role="status"></small>`;
+ w.querySelector('button').onclick=async()=>{const{error}=await SB.rpc('submit_review',{p_code:o.code,p_rating:+w.querySelector('select').value,p_comment:w.querySelector('input').value});w.querySelector('small').textContent=error?error.message:g(['شكرًا على تقييمك','Thanks for your review'])};return w}
 function acct(){const u=cur(),s=$('#account'),st=$('#strip');if(!u||(u.role||'client')!=='client'){s.hidden=true;s.innerHTML='';st.hidden=true;return}
  const p=u.p,first=(p.name||'').split(' ')[0];s.hidden=false;
  const list=(u.oc||[]).map(o=>({o,...nxt(o)})).sort((a,b)=>(a.n<0)-(b.n<0)||a.n-b.n);
@@ -689,7 +695,10 @@ function sOrders(){const b=$('#sord');if(!b||role()!=='store')return;const rows=
  if(!rows.length){b.innerHTML+=`<p class="note">${g(['مفيش طلبات مدفوعة لسه. أول ما يتدفع طلب فيه منتجاتك هيظهر هنا.','No paid orders yet. Once an order with your products is paid, it appears here.'])}</p>`;return}
  const by={};rows.forEach(r=>(by[r.code]=by[r.code]||{r,l:[]}).l.push(r));
  Object.values(by).forEach(({r,l})=>{const d=document.createElement('div');d.className='ord',st=OS.find(x=>x[0]===r.order_status),sl=SL.find(x=>x[0]===r.slot);
-  d.innerHTML=`<div class="row" style="border:0"><b>#${esc(r.code)}</b>${r.order_status==='new'?' <span class="tag warn">'+g(['جديد','New'])+'</span>':''}<span>${st?esc(g([st[1],st[2]])):''}</span></div><small>${g(['موعد تسليم العميل','Customer delivery'])}: ${esc(r.deliver_date||'')}${sl?' '+esc(g([sl[1],sl[2]])):''}</small><p style="margin:8px 0">${l.map(i=>esc(i.item)+(i.options?' — '+esc(i.options):'')+' ('+fmt(+i.price)+')').join('<br>')}</p>`;b.appendChild(d)})}
+  d.innerHTML=`<div class="row" style="border:0"><b>#${esc(r.sub_code||r.code)}</b>${r.sub_status==='pending'?' <span class="tag warn">'+g(['محتاج تجهيز','To prepare'])+'</span>':r.sub_status==='ready'?' <span class="tag">'+g(['جاهز للاستلام','Ready for pickup'])+'</span>':r.sub_status==='at_hub'?' <span class="tag">'+g(['وصل الـ Hub','At hub'])+'</span>':''}${r.order_status==='new'?' <span class="tag warn">'+g(['جديد','New'])+'</span>':''}<span>${st?esc(g([st[1],st[2]])):''}</span></div><small>${g(['موعد تسليم العميل','Customer delivery'])}: ${esc(r.deliver_date||'')}${sl?' '+esc(g([sl[1],sl[2]])):''}</small><p style="margin:8px 0">${l.map(i=>esc(i.item)+(i.options?' — '+esc(i.options):'')+' ('+fmt(+i.price)+')').join('<br>')}</p>`;
+  if(r.sub_status==='pending'){const bt=document.createElement('button');bt.className='btn';bt.textContent=g(['جاهز للاستلام','Mark ready for pickup']);bt.onclick=async()=>{bt.disabled=true;const{error}=await SB.rpc('store_mark_ready',{p_sub:r.sub_id});if(error){bt.disabled=false;alert(error.message);return}await loadAll();sOrders()};d.appendChild(bt)}
+  if(r.sub_code){const q=document.createElement('p');q.className='note';q.dir='ltr';q.textContent='QR / '+r.sub_code;d.appendChild(q)}
+  b.appendChild(d)})}
 function editProd(d,p){const old=d.querySelector('.ef');if(old){old.remove();return}
  d.style.flexWrap='wrap';const f=document.createElement('form');f.className='ef';f.style.cssText='width:100%;padding-top:10px';
  f.innerHTML=`<div class="two"><div><label>${g(['اسم المنتج','Product name'])}</label><input name="n" value="${esc(p.n)}" required></div><div><label>${g(['السعر (جنيه)','Price (EGP)'])}</label><input name="p" type="number" min="1" value="${p.p}" required dir="ltr"></div></div><label>${g(['القسم داخل متجرك','Section in your store'])}</label><input name="col" value="${esc(p.col||'')}"><label>${g(['الوصف','Description'])}</label><input name="d" value="${esc(p.desc||'')}"><div class="two"><div><label>${g(['المقاسات (افصل بفاصلة)','Sizes (comma-separated)'])}</label><input name="z" value="${esc((p.sz||[]).join(', '))}"></div><div><label>${g(['الألوان (افصل بفاصلة)','Colors (comma-separated)'])}</label><input name="k" value="${esc((p.cl||[]).join(', '))}"></div></div><label>${g(['صورة جديدة (اختياري)','New photo (optional)'])}</label><input name="i" type="file" accept="image/*"><p class="err" role="alert"></p><button class="btn">${g(['حفظ التعديل','Save changes'])}</button> <button type="button" class="btn alt" data-c="1">${g(['إلغاء','Cancel'])}</button>`;
@@ -725,7 +734,32 @@ function pgJoin(){const s=$('#pJoin');
  if(error){$('#jerr').textContent=g(['تعذر إنشاء الحساب: '+error.message,'Could not create the account: '+error.message]);return}
  if(!data.session){$('#jerr').textContent=g(['بعتنالك إيميل تأكيد. افتح اللينك وبعدين سجل دخول، وهيتم إنشاء متجرك أول مرة تدخل.','We sent you a confirmation email. Open the link, then sign in; your store is created on first sign-in.']);return}
  await load();await loadAll();authUI();acct();location.hash='#portal';route()}}
-function updateNav(){const r=role();document.querySelectorAll('.nv-admin').forEach(e=>e.classList.toggle('off',r!=='admin'));document.querySelectorAll('.nv-store').forEach(e=>e.classList.toggle('off',r!=='store'))}
+
+function pgHub(){const s=$('#pHub');
+ if(!DB.hub){s.innerHTML=`<div class="lock"><h2>${g(['الـ Hub','Hub'])}</h2><p>${g(['الصفحة دي لفريق التجميع والتغليف بس. سجّل دخولك بحساب مفعّل.','This page is for the packing team only. Sign in with an authorised account.'])}</p><button class="btn" id="si">${g(['تسجيل الدخول','Sign in'])}</button></div>`;askIn('si');return}
+ s.innerHTML=`<h2>${g(['الـ Hub: التجميع والتغليف','Hub: collection & packing'])}</h2><p class="sub">${g(['امسح كود الجزء (أو اكتبه) أول ما يوصل من المتجر. لما كل أجزاء الطلب توصل بيبقى جاهز للتغليف.','Scan (or type) a part code when it arrives from the store. When every part of an order has arrived, it becomes ready to pack.'])}</p>
+ <form id="hsf" class="lk"><input id="hsc" dir="ltr" placeholder="TD-104-A" required autocomplete="off"><button class="btn">${g(['تسجيل الوصول','Check in'])}</button></form><p class="ok" id="hsm" role="status"></p>
+ <h3 style="margin-top:24px">${g(['تنبيهات التأخير','Delay alerts'])}</h3><div id="hsla"></div>
+ <h3 style="margin-top:24px">${g(['الطلبات الجارية','Active orders'])}</h3><div id="hq"></div>
+ <h3 style="margin-top:24px">${g(['مانيفست المندوب','Courier manifest'])}</h3><div id="hman"></div>`;
+ const draw=async()=>{const[q,a,m]=await Promise.all([SB.rpc('hub_queue'),SB.rpc('sla_alerts'),SB.rpc('courier_manifest')]);
+  const rows=q.data||[],by={};rows.forEach(r=>(by[r.order_code]=by[r.order_code]||{r,l:[]}).l.push(r));
+  const al=a.data||[];$('#hsla').innerHTML=al.length?al.map(x=>`<div class="ocr"><div><b>${esc(x.sub_code)}</b> <span class="tag warn">${esc(x.store_name)}</span><small>${g(['مستني من','Waiting for'])} ${x.hours_waiting}h · ${esc(x.deliver_date||'')}</small></div></div>`).join(''):`<p class="note">${g(['مفيش تأخير.','No delays.'])}</p>`;
+  const hq=$('#hq');hq.innerHTML=Object.keys(by).length?'':`<p class="note">${g(['مفيش طلبات جارية.','No active orders.'])}</p>`;
+  Object.values(by).forEach(({r,l})=>{const d=document.createElement('div');d.className='ord';const st=OS.find(x=>x[0]===r.status),sl=SL.find(x=>x[0]===r.slot);
+   d.innerHTML=`<div class="row" style="border:0"><b>#${esc(r.order_code)}</b><span class="tag">${st?esc(g([st[1],st[2]])):''}</span></div><small>${esc(r.first_name||'')} · ${esc(r.deliver_date||'')}${sl?' '+esc(g([sl[1],sl[2]])):''} · ${esc(g([r.wrap_ar||'',r.wrap_en||'']))}${r.card_msg?' · ✉':''}</small><p style="margin:8px 0">${l.map(x=>`<span dir="ltr">${esc(x.sub_code)}</span> — ${esc(x.store_name)} <span class="tag${x.sub_status==='at_hub'?'':' warn'}">${x.sub_status==='at_hub'?g(['وصل','Arrived']):x.sub_status==='ready'?g(['جاهز عند المتجر','Ready at store']):g(['لسه','Pending'])}</span>`).join('<br>')}</p>`;
+   if(r.status==='pack'){const f=document.createElement('form');f.className='lk';f.innerHTML=`<input placeholder="${g(['رابط صورة الباكج (اختياري)','Package photo URL (optional)'])}" dir="ltr"><button class="btn">${g(['تم التغليف','Packed'])}</button>`;f.onsubmit=async e=>{e.preventDefault();const{error}=await SB.rpc('hub_packed',{p_order:r.order_code,p_photo:f.querySelector('input').value});if(error){alert(error.message);return}draw()};d.appendChild(f)}
+   hq.appendChild(d)});
+  const mm=m.data||[];$('#hman').innerHTML=mm.length?mm.map(x=>`<div class="ocr"><div><b>#${esc(x.code)}</b> ${esc(x.client_name)}<small>${esc(x.address)} · <span dir="ltr">${esc(x.client_phone||'')}</span> · ${fmt(+x.total)}</small></div></div>`).join(''):`<p class="note">${g(['مفيش طلبات جاهزة للشحن.','Nothing ready to ship.'])}</p>`};
+ $('#hsf').onsubmit=async e=>{e.preventDefault();const c=$('#hsc').value.trim();const{data,error}=await SB.rpc('hub_scan',{p_code:c});$('#hsm').textContent=error?error.message:(data==='all'?g(['وصل آخر جزء: الطلب جاهز للتغليف.','Last part arrived: order ready to pack.']):g(['تم تسجيل الوصول.','Checked in.']));if(!error)$('#hsc').value='';draw()};draw()}
+async function pgTrack(tok){const s=$('#pTrack');s.innerHTML=`<h2>${g(['تتبّع طلبك','Track your order'])}</h2><p class="note">…</p>`;
+ if(!SB){s.innerHTML+=noDb();return}const{data}=await SB.rpc('track_order',{p_token:tok}),r=(data||[])[0];
+ if(!r){s.innerHTML=`<h2>${g(['تتبّع طلبك','Track your order'])}</h2><p>${g(['اللينك ده مش صحيح.','This link is not valid.'])}</p>`;return}
+ const idx=OS.filter(x=>x[0]!=='cancelled').map(x=>x[0]),at=idx.indexOf(r.status),st=OS.find(x=>x[0]===r.status),sl=SL.find(x=>x[0]===r.slot);
+ s.innerHTML=`<h2>#${esc(r.code)}</h2><p class="sub">${st?esc(g([st[1],st[2]])):''}</p><div class="steps">${idx.map((k,i)=>`<i class="${i<=at?'on':''}"></i>`).join('')}</div>
+ <p>${g(['موعد التسليم','Delivery'])}: ${esc(r.deliver_date||'')}${sl?' '+esc(g([sl[1],sl[2]])):''}</p>${r.parts_total>1?`<p class="note">${g(['أجزاء الطلب اللي وصلت عندنا','Parts arrived at our hub'])}: ${r.parts_ready}/${r.parts_total}</p>`:''}
+ ${r.packed_photo?`<p><img src="${esc(r.packed_photo)}" alt="" style="max-width:min(320px,100%)"></p>`:''}<p><a class="btn alt" href="#">${g(['الرئيسية','Home'])}</a></p>`}
+function updateNav(){const r=role();document.querySelectorAll('.nv-admin').forEach(e=>e.classList.toggle('off',r!=='admin'));document.querySelectorAll('.nv-store').forEach(e=>e.classList.toggle('off',r!=='store'));document.querySelectorAll('.nv-hub').forEach(e=>e.classList.toggle('off',!DB.hub))}
 async function markPaid(id){await SB.from('orders').update({payment_status:'paid',paid_at:new Date().toISOString()}).eq('id',id);await loadAll()}
 const LEGAL={
 privacy:{t:['سياسة الخصوصية','Privacy Policy'],p:[
@@ -750,12 +784,12 @@ refund:{t:['الإلغاء والاسترجاع','Cancellation and Refunds'],p:[
 {h:['طريقة الرد','How refunds are paid'],b:['بنرد المبلغ على نفس وسيلة الدفع، وبياخد من 7 إلى 14 يوم عمل حسب البنك أو المحفظة.','Refunds go back to the original payment method and take 7 to 14 business days depending on your bank or wallet.']},
 {h:['التواصل','Contact'],b:['اتواصل معانا من رابط الدعم في أسفل الموقع وقولنا رقم الطلب.','Contact us through the support link at the bottom of the site and mention your order number.']}]}};
 function pgLegal(k){const s=$('#pLegal'),d=LEGAL[k];s.innerHTML=`<h2>${g(d.t)}</h2>`+d.p.map(x=>`<h3 style="font-size:1.2rem;margin:22px 0 6px">${g(x.h)}</h3><p>${g(x.b)}</p>`).join('')+`<p class="note" style="margin-top:26px">${g(['آخر تحديث: نوفمبر 2026','Last updated: November 2026'])}</p><p><a class="btn alt" href="#">${g(['الرجوع للرئيسية','Back to home'])}</a></p>`}
-const PG={stores:'pStores',box:'pBox',suppliers:'pSup',portal:'pPortal',join:'pJoin',privacy:'pLegal',terms:'pLegal',refund:'pLegal'},PF={stores:pgStores,box:pgBox,suppliers:pgSup,portal:pgPortal,join:pgJoin,privacy:()=>pgLegal('privacy'),terms:()=>pgLegal('terms'),refund:()=>pgLegal('refund')};
-function route(keep){const h=location.hash.slice(1),pid=PG[h];
+const PG={hub:'pHub',stores:'pStores',box:'pBox',suppliers:'pSup',portal:'pPortal',join:'pJoin',privacy:'pLegal',terms:'pLegal',refund:'pLegal'},PF={hub:pgHub,stores:pgStores,box:pgBox,suppliers:pgSup,portal:pgPortal,join:pgJoin,privacy:()=>pgLegal('privacy'),terms:()=>pgLegal('terms'),refund:()=>pgLegal('refund')};
+function route(keep){const h=location.hash.slice(1),tk=h.startsWith('track-'),pid=tk?'pTrack':PG[h];
  document.querySelectorAll('main>.hero,main>section:not(.pg)').forEach(e=>e.classList.toggle('off',!!pid));
  document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('off',e.id!==pid));
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+h));
- if(pid){PF[h]();if(!keep)scrollTo(0,0);if(!keep&&['stores','box','suppliers','portal'].includes(h))loadAll().then(()=>{if(location.hash.slice(1)===h)PF[h]()})}else if(h&&!keep){const el=document.getElementById(h);if(el&&!el.hidden)el.scrollIntoView({behavior:'smooth'})}}
+ if(pid){if(tk)pgTrack(h.slice(6));else PF[h]();if(!keep)scrollTo(0,0);if(!keep&&['stores','box','suppliers','portal','hub'].includes(h))loadAll().then(()=>{if(location.hash.slice(1)===h)PF[h]()})}else if(h&&!keep){const el=document.getElementById(h);if(el&&!el.hidden)el.scrollIntoView({behavior:'smooth'})}}
 setL('ar');
 addEventListener('hashchange',()=>route());
 if(!SB){$('#cfg').hidden=false;$('#cfg').textContent=noDb()}

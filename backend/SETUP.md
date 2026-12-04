@@ -19,6 +19,8 @@
 | `migration_v5_to_v6.sql` | بس لو كنت شغّلت `schema.sql` قبل كده: موافقة المتاجر، رسوم التوصيل، حدود الاستخدام، طلبات المتجر |
 | `recommend-gifts/index.ts` | ترشيح الهدايا بـ Claude (اختياري) |
 | `send-reminders/index.ts` | إرسال إيميلات التذكير (اختياري) |
+| `migration_v6_to_v7.sql` | الـ Workflow الأوتوماتيك (طلبات فرعية TD-104-A، Hub، تتبّع، تقييم، SLA). شغّله مرة في SQL Editor |
+| `review-requests/`, `sla-alert/`, `sync-stock/` | Edge Functions اختيارية: طلب تقييم بعد 24 ساعة، تنبيه 5 مساءً، مزامنة مخزون Shopify/WooCommerce (جاهزة بس مش مفعّلة لحد ما تضيف مفاتيح المتجر في `store_integrations`) |
 
 ---
 
@@ -162,3 +164,11 @@ select cron.schedule('gift-tech-reminders', '0 8 * * *', $$
 - **الدوال اللي تعيد رفعها:** `recommend-gifts` و`create-payment` و`payment-webhook`.
 - **بيانات الدعم:** في أول `<script>` في `index.html` حط `SUPPORT_WHATSAPP` (مثال `201001234567`) أو `SUPPORT_EMAIL` عشان يظهر رابط "الدعم" في الفوتر.
 - **الصفحات القانونية** (`#privacy` و`#terms` و`#refund`) نص مبدئي جاهز: راجعه مع محامي وعدّل سياسة الاسترجاع حسب شغلك قبل الإطلاق.
+
+
+## الـ Workflow الأوتوماتيك (v7)
+1. شغّل `migration_v6_to_v7.sql` في SQL Editor (مرة واحدة).
+2. اعمل حساب لفريق الـ Hub (تسجيل عادي) وبعدين شغّل: `select public.admin_set_hub('hub@example.com', true);` (وانت مسجّل كأدمن، أو من SQL Editor اعمل insert في `hub_users`).
+3. Edge Functions (اختياري): انشر `review-requests` (كل ساعة)، `sla-alert` (الساعة 15:00 UTC) بأسرار `RESEND_API_KEY`, `FROM_EMAIL`, `SITE_URL`, `ADMIN_EMAIL`.
+4. الربط مع Shopify/WooCommerce/بوسطة: **مش مفعّل**. لازم حسابات ومفاتيح من كل متجر. لما تجهزها حط `integration` و`base_url` و`api_key` في جدول `store_integrations`، وحط `external_id` للمنتجات، وبعدين انشر `sync-stock`.
+5. الاستخدام: الدفع يتأكد ← الطلب يتقسم لأجزاء بكود لكل متجر ← المتجر يضغط "جاهز للاستلام" ← الـ Hub يكتب/يمسح كود الجزء ← لما كله يوصل الطلب يبقى "جاهز للتغليف" ← "تم التغليف" ← المانيفست للمندوب ← تسليم ← تقييم. العميل يتابع من لينك التتبع في "طلباتي".
