@@ -117,6 +117,7 @@ footer a{color:var(--gold2);margin:0 6px;text-decoration:underline}
 #pLegal p{line-height:1.9;max-width:760px}
 
 /* ===== TADAA: black & gold + motion ===== */
+.step .back{margin-top:18px;padding:8px 18px;font-size:.9rem}
 #vendors[hidden]{display:none}
 .hero{grid-template-columns:1fr;gap:36px}.hero>div:first-child{text-align:center}.hero>div:first-child .mts{justify-content:center}.hero>div:first-child .rule{margin-inline:auto;transform-origin:center!important}.hero>div:first-child p{margin-inline:auto}html[lang=ar] .hero h2.s .s2,html[lang=ar] h1.tadaa,h1.tadaa{text-align:center!important}h1.tadaa{margin-inline:auto}.hero h2.s .s2{text-align:center!important}.hero{padding-top:36px}.arch.banner{border-radius:6px;aspect-ratio:auto;padding:8px}.arch.banner img{border-radius:2px;height:auto;aspect-ratio:16/8;max-height:560px;object-fit:cover;object-position:center 40%}@media(max-width:820px){.arch.banner img{aspect-ratio:4/3}}
 .logo{background:var(--goldgrad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 6s linear infinite}
@@ -346,6 +347,7 @@ function step(i){si=i;document.querySelectorAll('.step').forEach((s,j)=>s.classL
 function wiz(){prefRender();document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k;if(!W[k])return;const o=st.querySelector('.opts');o.innerHTML='';
 W[k].forEach(([v,a,e])=>{const b=document.createElement('button');b.className='opt'+(A[k]===v?' sel':'');b.textContent=L==='ar'?a:e;
 b.onclick=()=>{A[k]=v;A[k+'L']=[a,e];o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
+document.querySelectorAll('.step').forEach((st,j)=>{if(j===0)return;const b=document.createElement('button');b.type='button';b.className='btn alt back';b.innerHTML='<span class="ar">← رجوع</span><span class="en">← Back</span>';b.onclick=()=>step(j-1);st.appendChild(b)});
 function card(x,why){const d=document.createElement('div');d.className='p';
 d.innerHTML=`<div class="im"><img src="${imgOf(x)}" alt="${g(x.n)}"></div><b>${g(x.n)}</b><small>${L==='ar'?x.c:C[x.c]}</small>${why?`<span class="why">${why}</span>`:''}<span class="price">${fmt(x.p)}</span><button>${L==='ar'?'أضف للسلة':'Add to cart'}</button>`;
 d.querySelector('button').onclick=()=>{cart.push(x);draw()};return d}
