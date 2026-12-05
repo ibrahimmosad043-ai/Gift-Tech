@@ -354,12 +354,19 @@ const CG={clothes:'f',bags:'f',shoes:'f',jewelry:'f',watches:'m'};
 function whoOpts(rg){const u=gendU(),P=[['gf','خطيبتي أو مراتي','Fiancée or wife','f'],['gf','خطيبي أو جوزي','Fiancé or husband','m']].filter(x=>!u||(u==='m'?x[3]==='f':x[3]==='m')),
  l=[...P,['mom','ماما','Mom','f'],['dad','بابا','Dad','m'],['kid','ابني','Son','m'],['kid','بنتي','Daughter','f'],['gp','جدي','Grandfather','m'],['gp','جدتي','Grandmother','f'],['gk','حفيدي','Grandson','m'],['gk','حفيدتي','Granddaughter','f'],['sib','أخ','Brother','m'],['sib','أخت','Sister','f'],['fr','صديق','Male friend','m'],['fr','صاحبة','Female friend','f'],['boss','مديري في الشغل','My boss','m'],['boss','مديرتي في الشغل','My boss','f'],['col','زميل شغل','Male colleague','m'],['col','زميلة شغل','Female colleague','f']];
  return rg?l.filter(x=>x[3]===rg):l}
+function occOpts(){const w=A.who,l=[['bd','عيد ميلاد','Birthday']];
+ if(w==='gf')l.push(['val','فالنتاين','Valentine\'s Day'],['an','ذكرى خطوبة أو جواز','Engagement or wedding anniversary']);
+ else if(['mom','dad','gp'].includes(w))l.push(['an','ذكرى زواجهم','Their wedding anniversary']);
+ else l.push(['an','تهنئة بخطوبة أو جواز','Engagement or wedding congratulations']);
+ if(w==='mom')l.push(['mom','عيد الأم','Mother\'s Day']);
+ if(w==='dad')l.push(['dad','عيد الأب','Father\'s Day']);
+ l.push(['succ','نجاح أو ترقية','Success or promotion'],['eid','عيد أو مناسبة دينية','Holiday or religious occasion'],['none','مفاجأة','Just a surprise']);return l}
 const baseRel=()=>({kid:'sib',gk:'sib',boss:'col',gp:A.rg==='f'?'mom':'dad'}[A.who]||A.who);
 const relKey=o=>o[0]+':'+o[3];
 function relFind(rel){const[k,gx]=String(rel||'').split(':'),l=whoOpts();return gx?l.find(x=>x[0]===k&&x[3]===gx):l.find(x=>x[0]===k&&(['gf','mom','dad'].includes(k)))}
-function wiz(){if(A.who&&!whoOpts(A.rg).some(x=>x[0]===A.who)){delete A.who;delete A.whoL}prefRender();document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k,list=k==='who'?whoOpts(A.rg):W[k];if(!list)return;const o=st.querySelector('.opts');o.innerHTML='';
+function wiz(){if(A.who&&!whoOpts(A.rg).some(x=>x[0]===A.who)){delete A.who;delete A.whoL}if(A.occ&&!occOpts().some(x=>x[0]===A.occ)){delete A.occ;delete A.occL}prefRender();document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k,list=k==='who'?whoOpts(A.rg):k==='occ'?occOpts():W[k];if(!list)return;const o=st.querySelector('.opts');o.innerHTML='';
 list.forEach(([v,a,e,rg])=>{const b=document.createElement('button');b.className='opt'+(A[k]===v?' sel':'');b.textContent=L==='ar'?a:e;
-b.onclick=()=>{const prev=A[k];A[k]=v;A[k+'L']=[a,e];if(k==='rg'&&prev!==v&&A.who){delete A.who;delete A.whoL}o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(k==='rg')wiz();setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
+b.onclick=()=>{const prev=A[k];A[k]=v;A[k+'L']=[a,e];if(k==='rg'&&prev!==v&&A.who){delete A.who;delete A.whoL}o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(k==='rg'||k==='who')wiz();setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
 document.querySelectorAll('.step').forEach((st,j)=>{if(j===0)return;const b=document.createElement('button');b.type='button';b.className='btn alt back';b.innerHTML='<span class="ar">← رجوع</span><span class="en">← Back</span>';b.onclick=()=>step(j-1);st.appendChild(b)});
 function card(x,why){const d=document.createElement('div');d.className='p';
 d.innerHTML=`<div class="im"><img src="${imgOf(x)}" alt="${g(x.n)}"></div><b>${g(x.n)}</b><small>${L==='ar'?x.c:C[x.c]}</small>${why?`<span class="why">${why}</span>`:''}<span class="price">${fmt(x.p)}</span><button>${L==='ar'?'أضف للسلة':'Add to cart'}</button>`;
@@ -371,7 +378,7 @@ function results(scroll){const max=+A.bud||99999,t=$('#free').value.trim().toLow
   if(PREF.size&&!PREF.has(p.cat)&&!hit)return null;let s=ca?0:1,w=[];
   if(ca){if(ca.w.includes(baseRel()))s+=3;else if(!hit&&!PREF.has(p.cat))return null;
    {const cg=CG[p.cat];if(cg&&A.rg&&cg!==A.rg)s-=4}
-   if(ca.o.includes(A.occ)){s+=2;w.push(g(['مناسب للمناسبة','Fits the occasion']))}if(ca.s.includes(A.sty)){s+=2;w.push(g(['على ستايلك','Your style']))}}
+   if(ca.o.includes(({mom:'bd',dad:'bd',eid:'bd'})[A.occ]||A.occ)){s+=2;w.push(g(['مناسب للمناسبة','Fits the occasion']))}if(ca.s.includes(A.sty)){s+=2;w.push(g(['على ستايلك','Your style']))}}
   if(hit){s+=4;w.push(g(['مطابق لاهتماماته','Matches their interests']))}if(PREF.has(p.cat))s+=3;
   if(A.sty==='pers'&&/باسم|name|مطبوع/i.test(p.n)){s+=2;w.push(g(['مخصص بالاسم','Personalized']))}
   if(max<99999&&p.p>=max*.4)s+=1;return{p,s,w,st:stores.find(x=>x.id===p.store)}}).filter(Boolean).sort((a,b)=>b.s-a.s);
@@ -530,7 +537,7 @@ const T0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.
 function nxt(o){const[y,m,d]=o.d.split('-').map(Number),t=T0();let x=new Date(y,m-1,d);if(o.rep){x=new Date(t.getFullYear(),m-1,d);if(x<t)x=new Date(t.getFullYear()+1,m-1,d)}return{x,n:Math.round((x-t)/864e5)}}
 const ocName=o=>o.auto?g(['شريك حياتك','Your partner']):o.p;
 const left=n=>n<0?g(['عدّت','Passed']):n===0?g(['النهارده','Today']):n===1?g(['بكره','Tomorrow']):L==='ar'?`بعد ${n} يوم`:`In ${n} days`;
-function pick(o){const t=OT.find(x=>x[0]===o.t),r=relFind(o.r);A.occ=t[3];A.occL=[t[1],t[2]];if(r){A.who=r[0];A.rg=r[3];A.whoL=[r[1],r[2]]}else{delete A.who;delete A.rg;delete A.whoL}wiz();step(r?3:0);$('#finder').scrollIntoView({behavior:'smooth'})}
+function pick(o){const t=OT.find(x=>x[0]===o.t),r=relFind(o.r);A.occ=t[3];A.occL=[t[1],t[2]];if(r){A.who=r[0];A.rg=r[3];A.whoL=[r[1],r[2]]}else{delete A.who;delete A.rg;delete A.whoL}wiz();step(r?(A.occ?3:2):0);$('#finder').scrollIntoView({behavior:'smooth'})}
 function myOrders(){const b=$('#myo');if(!b)return;const os=role()==='client'?gs('gt_orders'):[];
  if(!os.length){b.innerHTML=`<p class="note">${g(['لسه معندكش طلبات.','No orders yet.'])}</p>`;return}
  b.innerHTML='';const idx=OS.filter(x=>x[0]!=='cancelled').map(x=>x[0]);
@@ -570,6 +577,7 @@ function acct(){const u=cur(),s=$('#account'),st=$('#strip');if(!u||(u.role||'cl
   d.innerHTML=`<div><b>${esc(ocName(o))}</b> <small>${esc(g([t[1],t[2]]))} · ${r.x.toLocaleDateString(loc,{day:'numeric',month:'long',year:o.rep?undefined:'numeric'})}${o.n?' · '+esc(o.n):''}</small><span class="d">${left(r.n)}</span></div><div class="a">${r.n>=0?`<button data-a="p">${g(['اختار هدية','Pick a gift'])}</button>`:''}<button data-a="x">${g(['حذف','Remove'])}</button></div>`;
   d.querySelector('[data-a=x]').onclick=async()=>{await api.delOc(o);await load();acct()};
   const pb=d.querySelector('[data-a=p]');if(pb)pb.onclick=()=>pick(o);box.appendChild(d)});
+ {const orl=$('#orl'),ot=$('#ot'),fill=()=>{const k=orl.value.split(':')[0];ot.innerHTML=OT.filter(x=>x[0]!=='val'||k==='gf').map(x=>`<option value="${x[0]}">${g([x[1],x[2]])}</option>`).join('')};orl.onchange=fill;fill()}
  bindMs('p');$('#pemail').readOnly=true;myOrders();if(SB&&!acct.f){acct.f=1;loadAll().then(()=>{acct.f=0;myOrders()})}
  $('#ocf').onsubmit=async e=>{e.preventDefault();const w=cur(),o={id:String(Date.now()),p:$('#op').value.trim(),r:$('#orl').value,t:$('#ot').value,d:$('#od').value,rep:$('#orp').checked?1:0,n:$('#on').value.trim(),lead:+$('#ol').value};
   if(!o.p||!o.d){$('#oerr').textContent=g(['اكتب اسم الشخص والتاريخ.','Enter the person\'s name and the date.']);return}
