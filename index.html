@@ -348,9 +348,15 @@ const mem={};
 const ST={g(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]||null)}catch(e){return mem[k]||null}},s(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const A={};let si=0,cart=[],cat='*',tone=0;
 function step(i){si=i;document.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j===i));$('#bar').style.width=(i/4*100)+'%'}
-function wiz(){prefRender();document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k;if(!W[k])return;const o=st.querySelector('.opts');o.innerHTML='';
-W[k].forEach(([v,a,e])=>{const b=document.createElement('button');b.className='opt'+(A[k]===v?' sel':'');b.textContent=L==='ar'?a:e;
-b.onclick=()=>{A[k]=v;A[k+'L']=[a,e];o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
+const gendU=()=>{try{return(S&&S.p&&S.p.gender)||''}catch(e){return''}};
+const CG={clothes:'f',bags:'f',shoes:'f',jewelry:'f',watches:'m'};
+function whoOpts(){const u=gendU(),P=u==='f'?[['gf','خطيبي أو جوزي','Fiancé or husband','m']]:u==='m'?[['gf','خطيبتي أو مراتي','Fiancée or wife','f']]:[['gf','خطيبتي أو مراتي','Fiancée or wife','f'],['gf','خطيبي أو جوزي','Fiancé or husband','m']];
+ return[...P,['mom','ماما','Mom','f'],['dad','بابا','Dad','m'],['fr','صديق','Male friend','m'],['fr','صاحبة','Female friend','f'],['sib','أخ','Brother','m'],['sib','أخت','Sister','f'],['col','زميل شغل','Male colleague','m'],['col','زميلة شغل','Female colleague','f']]}
+const relKey=o=>o[0]+':'+o[3];
+function relFind(rel){const[k,gx]=String(rel||'').split(':'),l=whoOpts();return gx?l.find(x=>x[0]===k&&x[3]===gx):l.find(x=>x[0]===k&&(['gf','mom','dad'].includes(k)))}
+function wiz(){if(A.who==='gf'&&gendU()){const o=whoOpts()[0];A.rg=o[3];A.whoL=[o[1],o[2]]}prefRender();document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k,list=k==='who'?whoOpts():W[k];if(!list)return;const o=st.querySelector('.opts');o.innerHTML='';
+list.forEach(([v,a,e,rg])=>{const b=document.createElement('button');b.className='opt'+(A[k]===v&&(k!=='who'||A.rg===rg)?' sel':'');b.textContent=L==='ar'?a:e;
+b.onclick=()=>{A[k]=v;A[k+'L']=[a,e];if(k==='who')A.rg=rg;o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
 document.querySelectorAll('.step').forEach((st,j)=>{if(j===0)return;const b=document.createElement('button');b.type='button';b.className='btn alt back';b.innerHTML='<span class="ar">← رجوع</span><span class="en">← Back</span>';b.onclick=()=>step(j-1);st.appendChild(b)});
 function card(x,why){const d=document.createElement('div');d.className='p';
 d.innerHTML=`<div class="im"><img src="${imgOf(x)}" alt="${g(x.n)}"></div><b>${g(x.n)}</b><small>${L==='ar'?x.c:C[x.c]}</small>${why?`<span class="why">${why}</span>`:''}<span class="price">${fmt(x.p)}</span><button>${L==='ar'?'أضف للسلة':'Add to cart'}</button>`;
@@ -361,6 +367,7 @@ function results(scroll){const max=+A.bud||99999,t=$('#free').value.trim().toLow
  const sc=prods.map(p=>{const ca=CA[p.cat],c=cats.find(z=>z.id===p.cat),cl=((c?c.ar+' '+c.en:'')+' '+p.n).toLowerCase(),hit=t.some(z=>z.length>1&&cl.includes(z));
   if(PREF.size&&!PREF.has(p.cat)&&!hit)return null;let s=ca?0:1,w=[];
   if(ca){if(ca.w.includes(A.who))s+=3;else if(!hit&&!PREF.has(p.cat))return null;
+   {const cg=CG[p.cat];if(cg&&A.rg&&cg!==A.rg)s-=4}
    if(ca.o.includes(A.occ)){s+=2;w.push(g(['مناسب للمناسبة','Fits the occasion']))}if(ca.s.includes(A.sty)){s+=2;w.push(g(['على ستايلك','Your style']))}}
   if(hit){s+=4;w.push(g(['مطابق لاهتماماته','Matches their interests']))}if(PREF.has(p.cat))s+=3;
   if(A.sty==='pers'&&/باسم|name|مطبوع/i.test(p.n)){s+=2;w.push(g(['مخصص بالاسم','Personalized']))}
@@ -376,7 +383,7 @@ $('#go').onclick=async()=>{await loadAll();results(true)};
 b.onclick=async()=>{const lb=x=>x?g(x):'',box=$('#rgrid'),sub=$('#rsub');
  $('#results').hidden=false;box.innerHTML='';sub.textContent=g(['Claude بيختارلك...','Claude is choosing...']);
  try{if(!SB||!cur())throw{code:'login'};await loadAll();
-  const{data,error}=await SB.functions.invoke('recommend-gifts',{body:{who:lb(A.whoL),occasion:lb(A.occL),budget:+A.bud||0,style:A.sty,likes:$('#free').value,types:[...PREF]}});
+  const{data,error}=await SB.functions.invoke('recommend-gifts',{body:{who:lb(A.whoL),to_gender:A.rg||'',occasion:lb(A.occL),budget:+A.bud||0,style:A.sty,likes:$('#free').value,types:[...PREF]}});
   if(error)throw error;const stores=gs('gt_stores').filter(x=>x.status==='on'),
   rows=(data.picks||[]).map(k=>{const pr=gs('gt_products').find(x=>x.id===k.id);return pr&&{pr,st:stores.find(s=>s.id===pr.store),why:String(k.why||'')}}).filter(x=>x&&x.st);if(!rows.length)throw{code:'empty'};
   const gr=document.createElement('div');gr.className='grid';rows.forEach(x=>gr.appendChild(pcard(x.pr,x.st,true,'✨ '+esc(x.why))));
@@ -520,7 +527,7 @@ const T0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.
 function nxt(o){const[y,m,d]=o.d.split('-').map(Number),t=T0();let x=new Date(y,m-1,d);if(o.rep){x=new Date(t.getFullYear(),m-1,d);if(x<t)x=new Date(t.getFullYear()+1,m-1,d)}return{x,n:Math.round((x-t)/864e5)}}
 const ocName=o=>o.auto?g(['شريك حياتك','Your partner']):o.p;
 const left=n=>n<0?g(['عدّت','Passed']):n===0?g(['النهارده','Today']):n===1?g(['بكره','Tomorrow']):L==='ar'?`بعد ${n} يوم`:`In ${n} days`;
-function pick(o){const t=OT.find(x=>x[0]===o.t),r=W.who.find(x=>x[0]===o.r);A.occ=t[3];A.occL=[t[1],t[2]];if(r){A.who=r[0];A.whoL=[r[1],r[2]]}wiz();step(2);$('#finder').scrollIntoView({behavior:'smooth'})}
+function pick(o){const t=OT.find(x=>x[0]===o.t),r=relFind(o.r);A.occ=t[3];A.occL=[t[1],t[2]];if(r){A.who=r[0];A.rg=r[3];A.whoL=[r[1],r[2]]}else{delete A.who;delete A.rg;delete A.whoL}wiz();step(r?2:0);$('#finder').scrollIntoView({behavior:'smooth'})}
 function myOrders(){const b=$('#myo');if(!b)return;const os=role()==='client'?gs('gt_orders'):[];
  if(!os.length){b.innerHTML=`<p class="note">${g(['لسه معندكش طلبات.','No orders yet.'])}</p>`;return}
  b.innerHTML='';const idx=OS.filter(x=>x[0]!=='cancelled').map(x=>x[0]);
@@ -546,7 +553,7 @@ function acct(){const u=cur(),s=$('#account'),st=$('#strip');if(!u||(u.role||'cl
  <div class="acc"><div><h3>${g(['مناسباتك','Your occasions'])}</h3><div id="ocl">${list.length?'':`<p class="note">${g(['لسه مضفتش مناسبات. ضيف أول واحدة من تحت.','No occasions yet. Add your first one below.'])}</p>`}</div>
  <h3 style="margin-top:26px">${g(['ضيف مناسبة','Add an occasion'])}</h3>
  <form id="ocf"><div class="two"><div><label for="op">${g(['اسم الشخص','Person\'s name'])}</label><input id="op" required></div>
- <div><label for="orl">${g(['هو مين بالنسبة ليك؟','Relationship'])}</label><select id="orl">${W.who.map(x=>`<option value="${x[0]}">${g([x[1],x[2]])}</option>`).join('')}</select></div>
+ <div><label for="orl">${g(['هو مين بالنسبة ليك؟','Relationship'])}</label><select id="orl">${whoOpts().map(x=>`<option value="${relKey(x)}">${g([x[1],x[2]])}</option>`).join('')}</select></div>
  <div><label for="ot">${g(['نوع المناسبة','Occasion'])}</label><select id="ot">${OT.map(x=>`<option value="${x[0]}">${g([x[1],x[2]])}</option>`).join('')}</select></div>
  <div><label for="od">${g(['التاريخ','Date'])}</label><input id="od" type="date" required></div></div>
  <div class="two"><div><label for="ol">${g(['فكرني قبلها بـ','Remind me'])}</label><select id="ol">${[1,3,7,14].map(n=>`<option value="${n}"${n===7?' selected':''}>${L==='ar'?n+' يوم':n+(n===1?' day':' days')+' before'}</option>`).join('')}</select></div>
