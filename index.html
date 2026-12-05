@@ -229,7 +229,7 @@ html[lang=ar] .mts{justify-content:flex-end}
 <div class="step" data-k="sty"><h3><span class="ar">أنهي ستايل بيشبهه؟</span><span class="en">Which style feels like them?</span></h3><div class="opts"></div></div>
 <div class="step" data-k="txt"><h3><span class="ar">إيه اللي بيحبه؟</span><span class="en">What do they love?</span></h3>
 <label for="free"><span class="ar">اكتبلنا حاجة أو اتنين عنه، زي: قهوة، قراءة، عناية بالبشرة (اختياري)</span><span class="en">Tell us a thing or two about them, such as coffee, reading or skincare (optional)</span></label>
-<input id="free"><label style="display:block;margin-top:6px"><span class="ar">تفضل أنواع معينة؟ (اختياري)</span><span class="en">Prefer certain types? (optional)</span></label><div class="chips" id="pref"></div><button class="btn" id="go"><span class="ar">رشحلي الهدية</span><span class="en">Recommend a gift</span></button></div>
+<input id="free"><label style="display:block;margin-top:6px"><span class="ar">تفضل أنواع معينة؟ (اختياري)</span><span class="en">Prefer certain types? (optional)</span></label><div class="chips" id="pref"></div><div id="prefOw" hidden style="margin-top:10px"><input id="prefO" maxlength="80" autocomplete="off"><p class="note" id="prefOn" style="margin-top:6px"><span class="ar">اكتب نوع المنتج اللي بتحبه. هنرشحلك اللي عندنا، وهنحاول نجيب براندات بتبيعه.</span><span class="en">Write the kind of product you like. We will recommend what we have, and try to bring brands that sell it.</span></p></div><button class="btn" id="go"><span class="ar">رشحلي الهدية</span><span class="en">Recommend a gift</span></button></div>
 </div>
 </section>
 
@@ -371,7 +371,7 @@ document.querySelectorAll('.step').forEach((st,j)=>{if(j===0)return;const b=docu
 function card(x,why){const d=document.createElement('div');d.className='p';
 d.innerHTML=`<div class="im"><img src="${imgOf(x)}" alt="${g(x.n)}"></div><b>${g(x.n)}</b><small>${L==='ar'?x.c:C[x.c]}</small>${why?`<span class="why">${why}</span>`:''}<span class="price">${fmt(x.p)}</span><button>${L==='ar'?'أضف للسلة':'Add to cart'}</button>`;
 d.querySelector('button').onclick=()=>{cart.push(x);draw()};return d}
-function results(scroll){const max=+A.bud||99999,t=$('#free').value.trim().toLowerCase().split(/[\s,،]+/).filter(Boolean),
+function results(scroll){logReq();const max=+A.bud||99999,t=($('#free').value+' '+prefOther()).trim().toLowerCase().split(/[\s,،]+/).filter(Boolean),
  stores=gs('gt_stores').filter(x=>x.status==='on'),ids=new Set(stores.map(x=>x.id)),cats=gs('gt_cats'),
  prods=gs('gt_products').filter(p=>ids.has(p.store)&&p.avail!==false&&p.p<=max);
  const sc=prods.map(p=>{const ca=CA[p.cat],c=cats.find(z=>z.id===p.cat),cl=((c?c.ar+' '+c.en:'')+' '+p.n).toLowerCase(),hit=t.some(z=>z.length>1&&cl.includes(z));
@@ -393,7 +393,7 @@ $('#go').onclick=async()=>{await loadAll();results(true)};
 b.onclick=async()=>{const lb=x=>x?g(x):'',box=$('#rgrid'),sub=$('#rsub');
  $('#results').hidden=false;box.innerHTML='';sub.textContent=g(['Claude بيختارلك...','Claude is choosing...']);
  try{if(!SB||!cur())throw{code:'login'};await loadAll();
-  const{data,error}=await SB.functions.invoke('recommend-gifts',{body:{who:lb(A.whoL),to_gender:A.rg||'',occasion:lb(A.occL),occasion_custom:A.occ==='other'?(A.occText||''):'',occasion_near:A.occ==='other'?(A.occMap||'none'):'',budget:+A.bud||0,style:A.sty,likes:$('#free').value,types:[...PREF]}});
+  const{data,error}=await SB.functions.invoke('recommend-gifts',{body:{who:lb(A.whoL),to_gender:A.rg||'',occasion:lb(A.occL),occasion_custom:A.occ==='other'?(A.occText||''):'',occasion_near:A.occ==='other'?(A.occMap||'none'):'',budget:+A.bud||0,style:A.sty,likes:$('#free').value,types:[...PREF],pref_other:prefOther()}});
   if(error)throw error;const stores=gs('gt_stores').filter(x=>x.status==='on'),
   rows=(data.picks||[]).map(k=>{const pr=gs('gt_products').find(x=>x.id===k.id);return pr&&{pr,st:stores.find(s=>s.id===pr.store),why:String(k.why||'')}}).filter(x=>x&&x.st);if(!rows.length)throw{code:'empty'};
   const gr=document.createElement('div');gr.className='grid';rows.forEach(x=>gr.appendChild(pcard(x.pr,x.st,true,'✨ '+esc(x.why))));
@@ -480,6 +480,7 @@ async function loadAll(){if(!SB)return;
   DB.gt_orders=(o.data||[]).map(mapO);const m={};(t.data||[]).forEach(x=>{m[x.store_id]=(m[x.store_id]||0)+ +x.amount});DB.gt_settle=m}
  else if(role()==='client'){const o=await SB.from('orders').select('*,order_items(*),order_events(*)').eq('user_id',S.id).order('created_at',{ascending:false});DB.gt_orders=(o.data||[]).map(mapO);DB.gt_settle={}}
  else{DB.gt_orders=[];DB.gt_settle={}}
+ DB.gt_reqs=[];if(SB&&role()==='admin'){const q=await SB.from('product_requests').select('text,created_at').order('created_at',{ascending:false}).limit(500);DB.gt_reqs=q.data||[]}
  DB.hub=false;if(S&&role()!=='admin'){const h=await SB.rpc('is_hub');DB.hub=h.data===true}else if(role()==='admin')DB.hub=true;
  if(role()==='store'){const r=await SB.rpc('store_orders');DB.gt_sorders=r.data||[]}else DB.gt_sorders=[];
  selects();draw();if(typeof updateNav==='function')updateNav()}
@@ -648,8 +649,12 @@ const askIn=id=>{const b=$('#'+id);if(b)b.onclick=()=>{am='in';authUI();$('#auth
 const OS=[['new','جديد','New'],['collect','جاري التجميع من المتاجر','Collecting from stores'],['pack','جاري التغليف','Packing'],['ship','في الطريق','Out for delivery'],['delivered','تم التسليم','Delivered'],['cancelled','ملغي','Cancelled']];
 const SL=[['am','صباحًا (9–12)','Morning (9–12)'],['noon','ظهرًا (12–4)','Afternoon (12–4)'],['pm','مساءً (4–9)','Evening (4–9)']];
 const CA={makeup:{w:['gf','mom','sib','fr','col'],o:['bd','val','an','none'],s:['chic','pers']},candles:{w:['gf','mom','dad','fr','col','sib'],o:['bd','an','succ','val','none'],s:['rom','prac','chic']},bags:{w:['gf','mom','sib'],o:['bd','val','an'],s:['chic','prac']},skincare:{w:['gf','mom','sib','fr'],o:['bd','val','none'],s:['prac','rom']},watches:{w:['dad','gf','fr','col'],o:['an','succ','bd'],s:['chic','prac']},jewelry:{w:['gf','mom','sib'],o:['bd','an','val'],s:['chic','pers','rom']},perfume:{w:['gf','mom','dad','fr'],o:['bd','an','val'],s:['chic','rom']},choco:{w:['gf','mom','fr','col','sib'],o:['bd','val','none','succ'],s:['rom','prac']},flowers:{w:['gf','mom','sib','fr'],o:['bd','val','an','succ'],s:['rom']},combo:{w:['gf','mom','dad','fr','col'],o:['bd','an','succ','val'],s:['pers','surp','chic']},val:{w:['gf'],o:['val','an'],s:['rom','surp']},gtbox:{w:['gf','mom','dad','fr','col','sib'],o:['bd','an','val','succ','none'],s:['rom','pers','surp','chic','prac']}};
-const PREF=new Set();
-function prefRender(){const e=$('#pref');if(!e)return;e.innerHTML='';gs('gt_cats').filter(c=>!HC.has(c.id)).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip'+(PREF.has(c.id)?' sel':'');b.textContent=g([c.ar,c.en]);b.onclick=()=>{PREF.has(c.id)?PREF.delete(c.id):PREF.add(c.id);b.classList.toggle('sel')};e.appendChild(b)})}
+const PREF=new Set(),PREFO={on:false,t:'',logged:''};
+async function logReq(){const t=prefOther();if(t.length<2||t.toLowerCase()===PREFO.logged)return;PREFO.logged=t.toLowerCase();try{if(SB)await SB.from('product_requests').insert({text:t.slice(0,80)})}catch(e){}}
+const prefOther=()=>PREFO.on?PREFO.t.trim():'';
+function prefRender(){const e=$('#pref');if(!e)return;e.innerHTML='';gs('gt_cats').filter(c=>!HC.has(c.id)).forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip'+(PREF.has(c.id)?' sel':'');b.textContent=g([c.ar,c.en]);b.onclick=()=>{PREF.has(c.id)?PREF.delete(c.id):PREF.add(c.id);b.classList.toggle('sel')};e.appendChild(b)});
+ const o=document.createElement('button');o.type='button';o.className='chip'+(PREFO.on?' sel':'');o.textContent=g(['أخرى','Other']);const w=$('#prefOw'),i=$('#prefO');if(i){i.placeholder=g(['مثلًا: قهوة مختصة، كتب، ألعاب','e.g. specialty coffee, books, games']);i.value=PREFO.t;i.oninput=()=>{PREFO.t=i.value}}if(w)w.hidden=!PREFO.on;
+ o.onclick=()=>{PREFO.on=!PREFO.on;o.classList.toggle('sel',PREFO.on);if(w)w.hidden=!PREFO.on;if(PREFO.on&&i)i.focus()};e.appendChild(o)}
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function dlvInit(){const d=$('#cd'),s=$('#cs');if(!d)return;const t=new Date();d.min=ymd(t);if(!d.value){t.setDate(t.getDate()+1);d.value=ymd(t)}const v=s.value||'am';s.innerHTML=SL.map(x=>`<option value="${x[0]}"${x[0]===v?' selected':''}>${g([x[1],x[2]])}</option>`).join('')}
 let ap='ov',per='d7',ofil='*';
@@ -688,6 +693,8 @@ function supOv(){const b=$('#sb'),stores=gs('gt_stores'),all=gs('gt_orders'),os=
  <h3 style="font-size:1.4rem;margin:22px 0 4px">${g(['مبيعات آخر 14 يوم','Sales, last 14 days'])}</h3><div class="chart">${days.map(k=>`<div class="bar" title="${k}: ${fmt(ag.day[k]||0)}"><i style="height:${Math.round((ag.day[k]||0)/mx*100)}%"></i><span>${k.slice(8)}</span></div>`).join('')}</div>
  <div class="acc"><div><h3>${g(['أعلى الموردين مبيعًا','Top suppliers'])}</h3>${top.length?top.map(x=>`<div class="ocr"><div><b>${esc(x.name)}</b><small>${x.n} ${g(['قطعة','items'])}</small></div><span class="d">${fmt(Math.round(x.sales))}</span></div>`).join(''):`<p class="note">${g(['لسه مفيش مبيعات في الفترة دي.','No sales in this period yet.'])}</p>`}</div>
  <div><h3>${g(['أعلى الأقسام مبيعًا','Top categories'])}</h3>${tc.length?tc.map(([c,v])=>`<div class="ocr"><b>${esc(c==='—'?'—':catLbl(c))}</b><span class="d">${fmt(Math.round(v))}</span></div>`).join(''):`<p class="note">—</p>`}</div></div>`;
+ {const m={};gs('gt_reqs').forEach(x=>{const k=String(x.text||'').trim().toLowerCase();if(k)(m[k]=m[k]||{t:String(x.text).trim(),n:0}).n++});const rq=Object.values(m).sort((x,y)=>y.n-x.n).slice(0,10);
+ b.insertAdjacentHTML('beforeend',`<h3 style="font-size:1.4rem;margin:22px 0 4px">${g(['منتجات العملاء بيدوروا عليها (نجيب براندات تبيعها)','Products customers ask for (find brands that sell them)'])}</h3>${rq.length?rq.map(x=>`<div class="ocr"><b>${esc(x.t)}</b><span class="d">${x.n}</span></div>`).join(''):`<p class="note">${g(['لسه مفيش طلبات.','No requests yet.'])}</p>`}`)}
  chipRow('#pr',[['d1',g(['النهارده','Today'])],['d7',g(['7 أيام','7 days'])],['d30',g(['30 يوم','30 days'])],['all',g(['الكل','All time'])]],per,id=>{per=id;supOv()})}
 function supOrders(){const b=$('#sb'),all=gs('gt_orders').slice(),stores=gs('gt_stores');
  b.innerHTML=`<div class="chips" id="of"></div><div id="ordl"></div>`;

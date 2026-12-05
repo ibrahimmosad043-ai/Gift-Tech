@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
       `أنت مستشار هدايا في مصر. اختار 6 منتجات من الكتالوج ده بس (استخدم id بالظبط)، متنوعة بين المتاجر والأقسام وفي حدود الميزانية. ` +
       `اكتب لكل منتج سبب قصير بالعامية المصرية، وخاطب العميل بصيغة المذكر أو المؤنث حسب نوعه (gender)، وراعي نوع المستلم (recipient_gender)، ولو فيه occasion_custom يبقى دي مناسبة كتبها العميل بنفسه: اربطها بأقرب مناسبة معروفة (nearest_registered_occasion: bd ميلاد، an خطوبة/جواز، val فالنتاين، grad تخرج، promo ترقية، job وظيفة جديدة، succ نجاح، eid عيد، none مفاجأة) واختار الهدايا على أساس معنى المناسبة اللي كتبها في اختيار المنتجات، واختار هدايا غير نمطية (مش ورد وشوكولاتة بس). رد بـ JSON بس بالشكل {"picks":[{"id":"...","why":"..."}]} من غير أي كلام تاني.\n` +
       `العميل: ${JSON.stringify({ gender: prof?.gender, age, status: prof?.marital_status, city: prof?.city })}\n` +
-      `الهدية: ${JSON.stringify({ who: a.who, recipient_gender: a.to_gender === "m" ? "ذكر" : a.to_gender === "f" ? "أنثى" : "غير محدد", occasion: a.occasion, occasion_custom: String(a.occasion_custom ?? "").slice(0, 80), nearest_registered_occasion: a.occasion_near, budget: a.budget, style: a.style, likes: a.likes, types: a.types })}\n` +
+      `الهدية: ${JSON.stringify({ who: a.who, recipient_gender: a.to_gender === "m" ? "ذكر" : a.to_gender === "f" ? "أنثى" : "غير محدد", occasion: a.occasion, occasion_custom: String(a.occasion_custom ?? "").slice(0, 80), wanted_other_type: String(a.pref_other ?? "").slice(0, 80), nearest_registered_occasion: a.occasion_near, budget: a.budget, style: a.style, likes: a.likes, types: a.types })}\n` +
       `الكتالوج: ${JSON.stringify(catalog)}`;
 
     const res = await fetch("https://api.anthropic.com/v1/messages", {
