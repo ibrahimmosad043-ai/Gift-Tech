@@ -313,7 +313,11 @@ const IMG={
 "bags": "images/bags.jpg",
 "val": "images/val.jpg"
 };
-const $=s=>document.querySelector(s);let L='ar';const g=a=>a[L==='ar'?0:1];
+const $=s=>document.querySelector(s);let L='ar';const FEMW=[['اختار','اختاري'],['ادفع','ادفعي'],['ادخل','ادخلي'],['افتح','افتحي'],['اكتب','اكتبي'],['اكتبلنا','اكتبيلنا'],['ضيف','ضيفي'],['سجّل','سجّلي'],['شوف','شوفي'],['ابدأ','ابدأي'],['تصفح','تصفحي'],['أضف','أضيفي'],['أنشئ','أنشئي'],['اتأكد','اتأكدي'],['راجعهم','راجعيهم'],['جرب','جربي'],['جرّب','جرّبي'],['كمّل','كمّلي'],['قيّم','قيّمي'],['اضغط','اضغطي'],['احفظ','احفظي'],['امسح','امسحي'],['تواصل','تواصلي'],['عدّل','عدّلي'],['تقدر','تقدري'],['تحب','تحبي'],['تفضل','تفضلي'],['بيك','بيكي'],['ليك','ليكي'],['معاك','معاكي'],['عليك','عليكي'],['عايز','عايزة'],['تفرحه','تفرحيه'],['إنت','إنتي'],['مسؤول','مسؤولة'],['تختاره','تختاريه'],['بتختاره','بتختاريه'],['اطلب','اطلبي'],['تابع','تابعي'],['استنى','استني'],['حددتها','حددتيها']];
+const FEMR=new RegExp('(?<![\u0621-\u064A])('+FEMW.map(x=>x[0]).join('|')+')(?![\u0621-\u064A])','g'),FEMM=Object.fromEntries(FEMW);
+const isF=()=>{try{return S&&S.role==='client'&&S.p&&S.p.gender==='f'}catch(e){return false}};
+const fem=t=>typeof t==='string'?t.replace(/سجل (دخول|الدخول)/g,'سجلي $1').replace(FEMR,m=>FEMM[m]):t;
+const g=a=>L==='ar'?(isF()?fem(a[0]):a[0]):a[1];
 const fmt=n=>L==='ar'?n.toLocaleString('ar-EG')+' جنيه':n.toLocaleString('en-US')+' EGP';
 const C={'بوكسات':'Gift boxes','ورد':'Flowers','شوكولاتة':'Chocolates','عناية':'Skincare & beauty','إكسسوارات':'Accessories','شنط ومحافظ':'Bags & wallets','أحذية':'Shoes'};
 const P=[
@@ -423,7 +427,7 @@ const FD=[['name','الاسم الكامل','Full name','text'],['dob','تاري
 ['rem','تحب نفكرك إزاي؟','How should we remind you?','sel',[['email','إيميل','Email'],['sms','رسالة SMS','SMS'],['wa','واتساب','WhatsApp']]]];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fh(pre,f,v,extra){const [k,a,e,t,o]=f,id=pre+k,lab=`<label for="${id}">${g([a,e])}</label>`;
- if(t==='sel')return lab+`<select id="${id}">${o.map(x=>`<option value="${x[0]}"${v===x[0]?' selected':''}>${g([x[1],x[2]])}</option>`).join('')}</select>`;
+ if(t==='sel')return lab+`<select id="${id}"${k==='gender'?' required':''}>${k==='gender'&&!v?`<option value="" selected disabled>${g(['اختار','Select'])}</option>`:''}${o.map(x=>`<option value="${x[0]}"${v===x[0]?' selected':''}>${g([x[1],x[2]])}</option>`).join('')}</select>`;
  return lab+`<input id="${id}" type="${t}" value="${esc(v)}" ${t==='tel'||t==='email'?'dir="ltr"':''} ${extra||''}>`}
 function pform(pre,p,pw){const s=k=>FD.find(x=>x[0]===k),v=k=>p[k];
  const show=['engaged','married'].includes(p.ms);
@@ -489,7 +493,8 @@ async function payReturn(){const code=lsg('gt_pay');if(!code||!SB)return;const b
 const rzb=file=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>r(b),'image/jpeg',.78)};i.onerror=()=>r(null);i.src=fr.result};fr.onerror=()=>r(null);fr.readAsDataURL(file)});
 function autoOc(u){u.oc=(u.oc||[]).filter(o=>!o.auto);if(u.p.mdate)u.oc.push({id:'auto',auto:1,p:'',r:'gf',t:'an',d:u.p.mdate,rep:1,n:'',lead:7})}
 let am='in';
-function authUI(){const u=cur();const rr=role();$('#authBtn').textContent=!rr?g(['دخول','Sign in']):rr==='store'?g(['متجري','My store']):rr==='admin'?g(['الإدارة','Admin']):g(['حسابي','My account']);updateNav();
+function femStatic(){const f=isF();document.querySelectorAll('span.ar').forEach(e=>{if(e.children.length)return;if(e.dataset.m===undefined)e.dataset.m=e.textContent;const m=e.dataset.m,n=f?fem(m):m;if(e.textContent!==n)e.textContent=n})}
+function authUI(){femStatic();const u=cur();const rr=role();$('#authBtn').textContent=!rr?g(['دخول','Sign in']):rr==='store'?g(['متجري','My store']):rr==='admin'?g(['الإدارة','Admin']):g(['حسابي','My account']);updateNav();
  $('#atitle').textContent=am==='in'?g(['أهلًا بيك من تاني','Welcome back']):g(['أنشئ حسابك','Create your account']);
  $('#asub').textContent=am==='in'?g(['ادخل عشان تلاقي مناسباتك وتذكيراتك.','Sign in to see your occasions and reminders.']):g(['احفظ بياناتك ومواعيد مناسباتك، ونفكرك قبلها بوقت كافي.','Save your details and special dates, and we will remind you in good time.']);
  document.querySelectorAll('#amode .chip').forEach(c=>{c.classList.toggle('sel',c.dataset.m===am);c.textContent=c.dataset.m==='in'?g(['تسجيل الدخول','Sign in']):g(['حساب جديد','Create account'])});
@@ -500,8 +505,8 @@ function authUI(){const u=cur();const rr=role();$('#authBtn').textContent=!rr?g(
   $('#fin').onsubmit=async e=>{e.preventDefault();if(!SB){$('#ierr').textContent=noDb();return}const{error}=await SB.auth.signInWithPassword({email:$('#ie').value.trim(),password:$('#ip').value});
    if(error){$('#ierr').textContent=g(['الإيميل أو كلمة المرور مش مظبوطين.','Email or password is incorrect.']);return}
    await load();await loadAll();done()}}
- else{b.innerHTML=`<form id="fup">${pform('u',{ms:'single',gender:'m',rem:'email'},1)}<p class="err" id="uerr" role="alert"></p><button class="btn" style="width:100%">${g(['إنشاء الحساب','Create account'])}</button></form>`;bindMs('u');
-  $('#fup').onsubmit=async e=>{e.preventDefault();if(!SB){$('#uerr').textContent=noDb();return}const p=rd('u');
+ else{b.innerHTML=`<form id="fup">${pform('u',{ms:'single',gender:'',rem:'email'},1)}<p class="err" id="uerr" role="alert"></p><button class="btn" style="width:100%">${g(['إنشاء الحساب','Create account'])}</button></form>`;bindMs('u');
+  $('#fup').onsubmit=async e=>{e.preventDefault();if(!SB){$('#uerr').textContent=noDb();return}const p=rd('u');if(!['m','f'].includes(p.gender)){$('#uerr').textContent=g(['اختار النوع (ذكر أو أنثى).','Select your gender.']);return}
    const{data,error}=await SB.auth.signUp({email:p.email,password:$('#upw').value,options:{data:{...p,acct:'client'}}});
    if(error){$('#uerr').textContent=g(['تعذر إنشاء الحساب: '+error.message,'Could not create the account: '+error.message]);return}
    if(!data.session){$('#uerr').textContent=g(['بعتنالك إيميل تأكيد. افتح اللينك اللي فيه وبعدين سجل دخول.','We sent you a confirmation email. Open the link, then sign in.']);return}
