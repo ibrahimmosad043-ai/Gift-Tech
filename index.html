@@ -219,10 +219,11 @@ html[lang=ar] .mts{justify-content:flex-end}
 
 <section id="finder">
 <h2><span class="ar">اختار معانا الهدية</span><span class="en">Choose the gift with us</span></h2>
-<p class="sub"><span class="ar">أربع لمسات بسيطة، ونرشحلك الأنسب.</span><span class="en">Four quick touches and we recommend the best fit.</span></p>
+<p class="sub"><span class="ar">خمس لمسات بسيطة، ونرشحلك الأنسب.</span><span class="en">Five quick touches and we recommend the best fit.</span></p>
 <div class="wiz" id="wiz">
 <div class="prog"><i id="bar"></i></div>
-<div class="step on" data-k="who"><h3><span class="ar">مين الشخص اللي عايز تفرحه؟</span><span class="en">Who do you want to delight?</span></h3><div class="opts"></div></div>
+<div class="step on" data-k="rg"><h3><span class="ar">عايز تفرح راجل ولا ست؟</span><span class="en">Who are you gifting: a man or a woman?</span></h3><div class="opts"></div></div>
+<div class="step" data-k="who"><h3><span class="ar">هو مين بالنسبة ليك؟</span><span class="en">Who are they to you?</span></h3><div class="opts"></div></div>
 <div class="step" data-k="occ"><h3><span class="ar">بمناسبة إيه؟</span><span class="en">What are you celebrating?</span></h3><div class="opts"></div></div>
 <div class="step" data-k="bud"><h3><span class="ar">ميزانيتك تقريبًا كام؟</span><span class="en">Roughly what is your budget?</span></h3><div class="opts"></div></div>
 <div class="step" data-k="sty"><h3><span class="ar">أنهي ستايل بيشبهه؟</span><span class="en">Which style feels like them?</span></h3><div class="opts"></div></div>
@@ -313,7 +314,7 @@ const IMG={
 "bags": "images/bags.jpg",
 "val": "images/val.jpg"
 };
-const $=s=>document.querySelector(s);let L='ar';const FEMW=[['اختار','اختاري'],['ادفع','ادفعي'],['ادخل','ادخلي'],['افتح','افتحي'],['اكتب','اكتبي'],['اكتبلنا','اكتبيلنا'],['ضيف','ضيفي'],['سجّل','سجّلي'],['شوف','شوفي'],['ابدأ','ابدأي'],['تصفح','تصفحي'],['أضف','أضيفي'],['أنشئ','أنشئي'],['اتأكد','اتأكدي'],['راجعهم','راجعيهم'],['جرب','جربي'],['جرّب','جرّبي'],['كمّل','كمّلي'],['قيّم','قيّمي'],['اضغط','اضغطي'],['احفظ','احفظي'],['امسح','امسحي'],['تواصل','تواصلي'],['عدّل','عدّلي'],['تقدر','تقدري'],['تحب','تحبي'],['تفضل','تفضلي'],['بيك','بيكي'],['ليك','ليكي'],['معاك','معاكي'],['عليك','عليكي'],['عايز','عايزة'],['تفرحه','تفرحيه'],['إنت','إنتي'],['مسؤول','مسؤولة'],['تختاره','تختاريه'],['بتختاره','بتختاريه'],['اطلب','اطلبي'],['تابع','تابعي'],['استنى','استني'],['حددتها','حددتيها']];
+const $=s=>document.querySelector(s);let L='ar';const FEMW=[['اختار','اختاري'],['ادفع','ادفعي'],['ادخل','ادخلي'],['افتح','افتحي'],['اكتب','اكتبي'],['اكتبلنا','اكتبيلنا'],['ضيف','ضيفي'],['سجّل','سجّلي'],['شوف','شوفي'],['ابدأ','ابدأي'],['تصفح','تصفحي'],['أضف','أضيفي'],['أنشئ','أنشئي'],['اتأكد','اتأكدي'],['راجعهم','راجعيهم'],['جرب','جربي'],['جرّب','جرّبي'],['كمّل','كمّلي'],['قيّم','قيّمي'],['اضغط','اضغطي'],['احفظ','احفظي'],['امسح','امسحي'],['تواصل','تواصلي'],['عدّل','عدّلي'],['تقدر','تقدري'],['تحب','تحبي'],['تفضل','تفضلي'],['بيك','بيكي'],['ليك','ليكي'],['معاك','معاكي'],['عليك','عليكي'],['عايز','عايزة'],['تفرح','تفرحي'],['تفرحه','تفرحيه'],['إنت','إنتي'],['مسؤول','مسؤولة'],['تختاره','تختاريه'],['بتختاره','بتختاريه'],['اطلب','اطلبي'],['تابع','تابعي'],['استنى','استني'],['حددتها','حددتيها']];
 const FEMR=new RegExp('(?<![\u0621-\u064A])('+FEMW.map(x=>x[0]).join('|')+')(?![\u0621-\u064A])','g'),FEMM=Object.fromEntries(FEMW);
 const isF=()=>{try{return S&&S.role==='client'&&S.p&&S.p.gender==='f'}catch(e){return false}};
 const fem=t=>typeof t==='string'?t.replace(/سجل (دخول|الدخول)/g,'سجلي $1').replace(FEMR,m=>FEMM[m]):t;
@@ -334,7 +335,7 @@ const P=[
 {n:['شنطة ميني جلد','Mini leather handbag'],c:'شنط ومحافظ',p:1500,i:'bags',f:['gf','sib','mom'],o:['bd','val','an'],s:['chic'],k:['شنطة','فاشون','bag','handbag','fashion']},
 {n:['محفظة جلد كروت','Leather card wallet'],c:'شنط ومحافظ',p:900,i:'wallet',f:['gf','dad','fr','col','sib'],o:['bd','succ','none'],s:['prac','chic'],k:['محفظة','جلد','wallet','leather']},
 {n:['أحذية كعب وكوتشي','Heels and sneakers'],c:'أحذية',p:2400,i:'shoes',f:['gf','sib'],o:['bd','an','none'],s:['chic','surp'],k:['حذاء','كوتشي','فاشون','shoes','sneakers','heels','fashion']}];
-const W={who:[['gf','خطيبتي أو مراتي','Fiancée or wife'],['mom','ماما','Mom'],['dad','بابا','Dad'],['fr','صديق أو صاحبة','A friend'],['sib','أخ أو أخت','Sibling'],['col','زميل شغل','Colleague']],
+const W={rg:[['m','راجل','A man'],['f','ست','A woman']],who:[['gf','خطيبتي أو مراتي','Fiancée or wife'],['mom','ماما','Mom'],['dad','بابا','Dad'],['fr','صديق أو صاحبة','A friend'],['sib','أخ أو أخت','Sibling'],['col','زميل شغل','Colleague']],
 occ:[['bd','عيد ميلاد','Birthday'],['an','خطوبة أو جواز','Engagement or wedding'],['val','فالنتاين','Valentine\'s Day'],['succ','نجاح أو ترقية','Success or promotion'],['none','مفاجأة','Just a surprise']],
 bud:[['500','أقل من 500','Under 500'],['1000','حتى 1000','Up to 1,000'],['2000','حتى 2000','Up to 2,000'],['5000','حتى 5000','Up to 5,000'],['99999','مفتوحة','No limit']],
 sty:[['rom','رومانسي','Romantic'],['prac','عملي','Practical'],['chic','شيك وفخم','Chic and luxurious'],['pers','مخصص بالاسم','Personalized'],['surp','غير تقليدي','Unconventional']]};
@@ -347,16 +348,17 @@ const V=[['ورد','Flowers'],['عناية وبيوتي','Skincare and beauty'],
 const mem={};
 const ST={g(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]||null)}catch(e){return mem[k]||null}},s(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const A={};let si=0,cart=[],cat='*',tone=0;
-function step(i){si=i;document.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j===i));$('#bar').style.width=(i/4*100)+'%'}
+function step(i){si=i;document.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j===i));$('#bar').style.width=(i/5*100)+'%'}
 const gendU=()=>{try{return(S&&S.p&&S.p.gender)||''}catch(e){return''}};
 const CG={clothes:'f',bags:'f',shoes:'f',jewelry:'f',watches:'m'};
-function whoOpts(){const u=gendU(),P=u==='f'?[['gf','خطيبي أو جوزي','Fiancé or husband','m']]:u==='m'?[['gf','خطيبتي أو مراتي','Fiancée or wife','f']]:[['gf','خطيبتي أو مراتي','Fiancée or wife','f'],['gf','خطيبي أو جوزي','Fiancé or husband','m']];
- return[...P,['mom','ماما','Mom','f'],['dad','بابا','Dad','m'],['fr','صديق','Male friend','m'],['fr','صاحبة','Female friend','f'],['sib','أخ','Brother','m'],['sib','أخت','Sister','f'],['col','زميل شغل','Male colleague','m'],['col','زميلة شغل','Female colleague','f']]}
+function whoOpts(rg){const u=gendU(),P=[['gf','خطيبتي أو مراتي','Fiancée or wife','f'],['gf','خطيبي أو جوزي','Fiancé or husband','m']].filter(x=>!u||(u==='m'?x[3]==='f':x[3]==='m')),
+ l=[...P,['mom','ماما','Mom','f'],['dad','بابا','Dad','m'],['fr','صديق','Male friend','m'],['fr','صاحبة','Female friend','f'],['sib','أخ','Brother','m'],['sib','أخت','Sister','f'],['col','زميل شغل','Male colleague','m'],['col','زميلة شغل','Female colleague','f']];
+ return rg?l.filter(x=>x[3]===rg):l}
 const relKey=o=>o[0]+':'+o[3];
 function relFind(rel){const[k,gx]=String(rel||'').split(':'),l=whoOpts();return gx?l.find(x=>x[0]===k&&x[3]===gx):l.find(x=>x[0]===k&&(['gf','mom','dad'].includes(k)))}
-function wiz(){if(A.who==='gf'&&gendU()){const o=whoOpts()[0];A.rg=o[3];A.whoL=[o[1],o[2]]}prefRender();document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k,list=k==='who'?whoOpts():W[k];if(!list)return;const o=st.querySelector('.opts');o.innerHTML='';
-list.forEach(([v,a,e,rg])=>{const b=document.createElement('button');b.className='opt'+(A[k]===v&&(k!=='who'||A.rg===rg)?' sel':'');b.textContent=L==='ar'?a:e;
-b.onclick=()=>{A[k]=v;A[k+'L']=[a,e];if(k==='who')A.rg=rg;o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
+function wiz(){if(A.who&&!whoOpts(A.rg).some(x=>x[0]===A.who)){delete A.who;delete A.whoL}prefRender();document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k,list=k==='who'?whoOpts(A.rg):W[k];if(!list)return;const o=st.querySelector('.opts');o.innerHTML='';
+list.forEach(([v,a,e,rg])=>{const b=document.createElement('button');b.className='opt'+(A[k]===v?' sel':'');b.textContent=L==='ar'?a:e;
+b.onclick=()=>{const prev=A[k];A[k]=v;A[k+'L']=[a,e];if(k==='rg'&&prev!==v&&A.who){delete A.who;delete A.whoL}o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(k==='rg')wiz();setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
 document.querySelectorAll('.step').forEach((st,j)=>{if(j===0)return;const b=document.createElement('button');b.type='button';b.className='btn alt back';b.innerHTML='<span class="ar">← رجوع</span><span class="en">← Back</span>';b.onclick=()=>step(j-1);st.appendChild(b)});
 function card(x,why){const d=document.createElement('div');d.className='p';
 d.innerHTML=`<div class="im"><img src="${imgOf(x)}" alt="${g(x.n)}"></div><b>${g(x.n)}</b><small>${L==='ar'?x.c:C[x.c]}</small>${why?`<span class="why">${why}</span>`:''}<span class="price">${fmt(x.p)}</span><button>${L==='ar'?'أضف للسلة':'Add to cart'}</button>`;
@@ -527,7 +529,7 @@ const T0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.
 function nxt(o){const[y,m,d]=o.d.split('-').map(Number),t=T0();let x=new Date(y,m-1,d);if(o.rep){x=new Date(t.getFullYear(),m-1,d);if(x<t)x=new Date(t.getFullYear()+1,m-1,d)}return{x,n:Math.round((x-t)/864e5)}}
 const ocName=o=>o.auto?g(['شريك حياتك','Your partner']):o.p;
 const left=n=>n<0?g(['عدّت','Passed']):n===0?g(['النهارده','Today']):n===1?g(['بكره','Tomorrow']):L==='ar'?`بعد ${n} يوم`:`In ${n} days`;
-function pick(o){const t=OT.find(x=>x[0]===o.t),r=relFind(o.r);A.occ=t[3];A.occL=[t[1],t[2]];if(r){A.who=r[0];A.rg=r[3];A.whoL=[r[1],r[2]]}else{delete A.who;delete A.rg;delete A.whoL}wiz();step(r?2:0);$('#finder').scrollIntoView({behavior:'smooth'})}
+function pick(o){const t=OT.find(x=>x[0]===o.t),r=relFind(o.r);A.occ=t[3];A.occL=[t[1],t[2]];if(r){A.who=r[0];A.rg=r[3];A.whoL=[r[1],r[2]]}else{delete A.who;delete A.rg;delete A.whoL}wiz();step(r?3:0);$('#finder').scrollIntoView({behavior:'smooth'})}
 function myOrders(){const b=$('#myo');if(!b)return;const os=role()==='client'?gs('gt_orders'):[];
  if(!os.length){b.innerHTML=`<p class="note">${g(['لسه معندكش طلبات.','No orders yet.'])}</p>`;return}
  b.innerHTML='';const idx=OS.filter(x=>x[0]!=='cancelled').map(x=>x[0]);
