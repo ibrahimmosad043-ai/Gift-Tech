@@ -117,6 +117,7 @@ footer a{color:var(--gold2);margin:0 6px;text-decoration:underline}
 #pLegal p{line-height:1.9;max-width:760px}
 
 /* ===== TADAA: black & gold + motion ===== */
+#vendors[hidden]{display:none}
 .hero{grid-template-columns:1fr;gap:36px}.hero>div:first-child{text-align:center}.hero>div:first-child .mts{justify-content:center}.hero>div:first-child .rule{margin-inline:auto;transform-origin:center!important}.hero>div:first-child p{margin-inline:auto}html[lang=ar] .hero h2.s .s2,html[lang=ar] h1.tadaa,h1.tadaa{text-align:center!important}h1.tadaa{margin-inline:auto}.hero h2.s .s2{text-align:center!important}.hero{padding-top:36px}.arch.banner{border-radius:6px;aspect-ratio:auto;padding:8px}.arch.banner img{border-radius:2px;height:auto;aspect-ratio:16/8;max-height:560px;object-fit:cover;object-position:center 40%}@media(max-width:820px){.arch.banner img{aspect-ratio:4/3}}
 .logo{background:var(--goldgrad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 6s linear infinite}
 .logo i{font-style:normal;-webkit-text-fill-color:var(--gold2)}
@@ -188,7 +189,6 @@ html[lang=ar] .mts{justify-content:flex-end}
 <a href="#stores"><span class="ar">المتاجر</span><span class="en">Stores</span></a>
 <a href="#box"><span class="ar">TADAA Box</span><span class="en">TADAA Box</span></a>
 <a href="#wrap"><span class="ar">التغليف</span><span class="en">Wrapping</span></a>
-<a href="#join"><span class="ar">سجّل متجرك</span><span class="en">Register your store</span></a>
 <a href="#portal" class="nv-store off"><span class="ar">متجري</span><span class="en">My store</span></a>
 <a href="#hub" class="nv-hub off"><span class="ar">مركز التجميع</span><span class="en">Hub</span></a>
 <a href="#suppliers" class="nv-admin off"><span class="ar">لوحة الإدارة</span><span class="en">Management</span></a>
@@ -254,7 +254,7 @@ html[lang=ar] .mts{justify-content:flex-end}
 <button class="btn alt" onclick="location.hash='box'"><span class="ar">شوف الأحذية والشنط</span><span class="en">See shoes and bags</span></button></div>
 <img data-i="fash" data-alt="تصميم موقع أزياء وشنط وإكسسوارات|Fashion, bags and accessories website design"></div></section>
 
-<section id="vendors">
+<section id="vendors" hidden>
 <h2><span class="ar">عندك محل أو براند؟</span><span class="en">Have a shop or brand?</span></h2>
 <p class="sub"><span class="ar">سجّل متجرك، وضيف منتجاتك وأسعارها، وإحنا نجيبلك العملاء ونتولى التغليف والتوصيل.</span><span class="en">Register your store, add your products and prices, and we bring you customers and handle wrapping and delivery.</span></p>
 <a class="btn" href="#join"><span class="ar">سجّل متجرك</span><span class="en">Register your store</span></a>
@@ -605,7 +605,7 @@ function pgStores(){const s=$('#pStores'),stores=gs('gt_stores').filter(x=>x.sta
    if(!l.length)gr.innerHTML=`<p class="note">${g(['مفيش منتجات مطابقة.','No matching products.'])}</p>`;l.forEach(p=>gr.appendChild(pcard(p,st,false)))};
   const ch=()=>{const e=$('#scol');e.hidden=!cols.length;chipRow('#scol',[['*',g(['كل المنتجات','All products'])],...cols.map(c=>[c,c])],scol,id=>{scol=id;ch();dr()})};
   ch();dr();$('#ssq').oninput=dr;return}
- s.innerHTML=`<h2>${g(['المتاجر','Stores'])}</h2><p class="sub">${g(['متاجر في القاهرة والجيزة. اختار متجر، شوف منتجاته وأسعاره، وضيف اللي يعجبك لبوكس TADAA.','Stores in Cairo and Giza. Pick a store, see its products and prices, and add what you like to your TADAA Box.'])}</p><div class="chips" id="sch"></div><div class="sg" id="sg"></div>${stores.some(x=>x.sample)?`<p class="note" style="margin-top:18px">${g(['بعض المتاجر والمنتجات الظاهرة هنا بيانات تجريبية.','Some stores and products shown here are sample data.'])}</p>`:''}<p><a class="btn alt" href="#join">${g(['عندك متجر؟ سجّله','Own a store? Register it'])}</a></p>`;
+ s.innerHTML=`<h2>${g(['المتاجر','Stores'])}</h2><p class="sub">${g(['متاجر في القاهرة والجيزة. اختار متجر، شوف منتجاته وأسعاره، وضيف اللي يعجبك لبوكس TADAA.','Stores in Cairo and Giza. Pick a store, see its products and prices, and add what you like to your TADAA Box.'])}</p><div class="chips" id="sch"></div><div class="sg" id="sg"></div>${stores.some(x=>x.sample)?`<p class="note" style="margin-top:18px">${g(['بعض المتاجر والمنتجات الظاهرة هنا بيانات تجريبية.','Some stores and products shown here are sample data.'])}</p>`:''}<p></p>`;
  const cs=[...new Set(stores.map(x=>x.cat))];
  chipRow('#sch',[['*',g(['الكل','All'])],...cs.map(c=>[c,catLbl(c)])],scat,id=>{scat=id;pgStores()});
  const sg=$('#sg');stores.filter(x=>scat==='*'||x.cat===scat).forEach(x=>{const pr=prods.filter(p=>p.store===x.id),pi=pr.find(p=>imgOf(p)),d=document.createElement('div');d.className='sc';
@@ -708,7 +708,7 @@ function editProd(d,p){const old=d.querySelector('.ef');if(old){old.remove();ret
   const file=fm.i.files[0];if(file){const blob=await rzb(file);if(blob){const path=S.id+'/'+Date.now()+'.jpg',up=await SB.storage.from('product-images').upload(path,blob,{contentType:'image/jpeg'});if(!up.error)patch.image_url=SB.storage.from('product-images').getPublicUrl(path).data.publicUrl}}
   const{error}=await SB.from('products').update(patch).eq('id',p.id);if(error){f.querySelector('.err').textContent=error.message;return}await loadAll();pgPortal()}}
 function pgPortal(){const s=$('#pPortal');
- if(role()!=='store'&&role()!=='admin'){s.innerHTML=`<div class="lock"><h2>${g(['لوحة المتجر','Store dashboard'])}</h2><p>${g(['سجّل دخولك بحساب المتجر، أو سجّل متجرك لأول مرة.','Sign in with your store account, or register your store for the first time.'])}</p><button class="btn" id="si">${g(['تسجيل الدخول','Sign in'])}</button> <a class="btn alt" href="#join">${g(['سجّل متجرك','Register your store'])}</a></div>`;askIn('si');return}
+ if(role()!=='store'&&role()!=='admin'){s.innerHTML=`<div class="lock"><h2>${g(['لوحة المتجر','Store dashboard'])}</h2><p>${g(['سجّل دخولك بحساب المتجر، أو سجّل متجرك لأول مرة.','Sign in with your store account, or register your store for the first time.'])}</p><button class="btn" id="si">${g(['تسجيل الدخول','Sign in'])}</button></div>`;askIn('si');return}
  const stt=myStore();if(!stt){s.innerHTML='';return}const prods=gs('gt_products').filter(p=>p.store===stt.id);
  s.innerHTML=`<h2>${esc(stt.name)}</h2><p class="sub">${stt.status==='pending'?g(['متجرك تحت المراجعة. هيظهر للعملاء بعد موافقة TADAA، وتقدر تجهّز منتجاتك من دلوقتي.','Your store is under review. It will appear to clients once TADAA approves it; you can prepare your products now.']):(stt.status==='off'&&role()==='store')?g(['متجرك موقوف حاليًا. تواصل معانا لتفعيله.','Your store is currently suspended. Contact us to reactivate it.']):g(['لوحة متجرك: عدّل بياناتك وضيف منتجاتك وأسعارها. اللي تضيفه بيظهر للعملاء فورًا.','Your store dashboard: edit your details and add products and prices. What you add appears to clients right away.'])}</p><div id="sord"></div>
  <div class="acc"><div><h3>${g(['منتجاتك','Your products'])}</h3><div id="pl"></div><h3 style="margin-top:26px">${g(['إضافة منتج','Add a product'])}</h3>
