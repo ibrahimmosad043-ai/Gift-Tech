@@ -55,6 +55,7 @@ insert into public.categories (id, name_ar, name_en) values
   ('clothes','ملابس','Clothing'),('bags','شنط','Bags'),('shoes','أحذية','Shoes'),
   ('skincare','عناية بالبشرة','Skincare'),('watches','ساعات','Watches'),
   ('jewelry','إكسسوارات ومجوهرات','Jewelry and accessories'),('perfume','برفانات','Perfumes'),
+  ('makeup','ميك أب','Makeup'),('candles','شموع','Candles'),
   ('gtbox','TADAA Box','TADAA Box')
 on conflict (id) do nothing;
 
