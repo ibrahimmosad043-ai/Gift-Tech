@@ -283,12 +283,12 @@ html[lang=ar] .mts{justify-content:flex-end}
 <label for="cz"><span class="ar">منطقة التوصيل</span><span class="en">Delivery area</span></label><select id="cz"></select>
 <label for="cd"><span class="ar">تاريخ التسليم</span><span class="en">Delivery date</span></label><input id="cd" type="date">
 <label for="cs"><span class="ar">ميعاد التسليم</span><span class="en">Delivery time</span></label><select id="cs"></select>
-<label for="cw"><span class="ar">التغليف</span><span class="en">Wrapping</span></label><select id="cw"></select>
-<fieldset id="adw" class="adw"><legend><span class="ar">تحسين البوكس (اختياري)</span><span class="en">Box enhancement (optional)</span></legend><div id="adl"></div></fieldset>
+<p class="note"><span id="bxs"></span> <a href="#box" id="bxe" style="color:var(--gold)"><span class="ar">تعديل</span><span class="en">Edit</span></a></p>
 <label for="cc"><span class="ar">رسالة الكارت</span><span class="en">Card message</span></label><textarea id="cc" rows="3"></textarea>
 <button class="btn" id="order" style="width:100%"><span class="ar">تأكيد الطلب والدفع الإلكتروني</span><span class="en">Place order and pay online</span></button><p class="note"><span class="ar">الدفع إلكتروني بالكامل (كارت أو محفظة إلكترونية).</span><span class="en">Payment is fully online (card or e-wallet).</span></p>
 <p class="note" id="ook" role="status"></p></div></div></div>
 
+<div id="bxh" hidden><fieldset id="adw" class="adw"><legend>Box enhancement</legend><label for="cw"><span class="ar">التغليف</span><span class="en">Wrapping</span></label><select id="cw"></select><p class="note" style="margin:12px 0 2px"><span class="ar">إضافات للبوكس (اختياري)</span><span class="en">Box extras (optional)</span></p><div id="adl"></div></fieldset></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const IMG={
@@ -413,7 +413,7 @@ function selects(){const w=$('#cw'),v=$('#cw').value||'0';w.innerHTML=WR.map(r=>
 const t=$('#vt'),tv=t.selectedIndex<0?0:t.selectedIndex;t.innerHTML=V.map(r=>`<option>${L==='ar'?r[0]:r[1]}</option>`).join('');t.selectedIndex=tv;adRender();zsel()}
 function draw(){$('#cnt').textContent=cart.length;const bo=$('#bo');if(bo)bo.textContent=g(['افتح بوكسي','Open my box'])+' ('+cart.length+')';const it=$('#items');it.innerHTML=cart.length?'':`<p>${L==='ar'?'السلة فاضية.':'Your cart is empty.'}</p>`;
 cart.forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<img src="${imgOf(x)}" alt=""><span style="flex:1">${g(x.n)}<br><small>${x.sn?esc(x.sn)+' · ':''}${x.opt?esc(x.opt)+' · ':''}${fmt(x.p)}</small></span><button>${L==='ar'?'حذف':'Remove'}</button>`;r.querySelector('button').onclick=()=>{cart.splice(i,1);draw()};it.appendChild(r)});
-const sub=cart.reduce((s,x)=>s+x.p,0),wf=cart.length?+$('#cw').value:0,df=cart.length?zfee():0,af=cart.length?adFee():0;$('#tot').textContent=fmt(sub+wf+af+df);const bk=$('#brk');if(bk)bk.textContent=cart.length?g(['المنتجات '+fmt(sub)+' + التغليف '+fmt(wf)+(af?' + الإضافات '+fmt(af):'')+' + التوصيل '+(df?fmt(df):'(اختار المنطقة)'),'Items '+fmt(sub)+' + wrapping '+fmt(wf)+(af?' + extras '+fmt(af):'')+' + delivery '+(df?fmt(df):'(choose your area)')]):''}
+const sub=cart.reduce((s,x)=>s+x.p,0),wf=cart.length?+$('#cw').value:0,df=cart.length?zfee():0,af=cart.length?adFee():0;$('#tot').textContent=fmt(sub+wf+af+df);const bs=$('#bxs');if(bs)bs.textContent=cart.length?g(['التغليف والإضافات: '+(wf+af?fmt(wf+af):'بدون'),'Box enhancement: '+(wf+af?fmt(wf+af):'none')]):'';const bk=$('#brk');if(bk)bk.textContent=cart.length?g(['المنتجات '+fmt(sub)+' + التغليف '+fmt(wf)+(af?' + الإضافات '+fmt(af):'')+' + التوصيل '+(df?fmt(df):'(اختار المنطقة)'),'Items '+fmt(sub)+' + wrapping '+fmt(wf)+(af?' + extras '+fmt(af):'')+' + delivery '+(df?fmt(df):'(choose your area)')]):''}
 function zsel(){const z=$('#cz');if(!z)return;const v=z.value;z.innerHTML=`<option value="">${g(['اختار منطقتك','Choose your area'])}</option>`+gs('gt_zones').map(x=>`<option value="${esc(x.id)}">${esc(g([x.ar,x.en]))} — ${fmt(x.fee)}</option>`).join('');z.value=v}
 const zfee=()=>{const x=gs('gt_zones').find(z=>z.id===$('#cz').value);return x?x.fee:0};
 const zname=id=>{const z=gs('gt_zones').find(x=>x.id===id);return z?g([z.ar,z.en]):id};
@@ -424,6 +424,7 @@ wiz();tones();selects();dlvInit();draw();authUI();acct();route(true);if(!$('#res
 document.querySelectorAll('img[data-i]').forEach(i=>i.src=IMG[i.dataset.i]);
 $('#lang').onclick=()=>setL(L==='ar'?'en':'ar');
 $('#cw').onchange=draw;$('#cz').onchange=draw;$('#openCart').onclick=()=>{$('#drawer').classList.add('on');draw();const u=cur();if(u&&u.p){if(!$('#cn').value)$('#cn').value=u.p.name||'';if(!$('#ca').value)$('#ca').value=[u.p.addr,u.p.city].filter(Boolean).join('، ')}};
+$('#bxe').onclick=e=>{e.preventDefault();$('#drawer').classList.remove('on');location.hash='#box';route();scrollTo(0,0)};
 $('#closeCart').onclick=()=>$('#drawer').classList.remove('on');$('#drawer').onclick=e=>{if(e.target.id==='drawer')e.currentTarget.classList.remove('on')};
 let pendCode=null;
 $('#order').onclick=async()=>{const o=$('#ook'),ar=L==='ar';
@@ -645,11 +646,11 @@ function pgStores(){const s=$('#pStores'),stores=gs('gt_stores').filter(x=>x.sta
   d.innerHTML=`<div class="im">${pi?`<img src="${imgOf(pi)}" alt="">`:`<div class="ph">${esc(x.name[0])}</div>`}</div><div class="b"><b style="font-family:Amiri,serif;font-size:1.25rem;font-weight:400">${esc(x.name)}</b><span class="tag" style="align-self:flex-start">${esc(catLbl(x.cat))}</span><small>${adr(x)}</small><small>${pr.length} ${g(['منتج','products'])}</small><button class="btn alt" style="margin-top:auto">${g(['شوف المنتجات','View products'])}</button></div>`;
   d.querySelector('button').onclick=()=>{vs=x.id;pgStores();scrollTo(0,0)};sg.appendChild(d)})}
 function pgBox(){const s=$('#pBox'),stores=gs('gt_stores').filter(x=>x.status==='on'),ids=new Set(stores.map(x=>x.id)),prods=gs('gt_products').filter(p=>ids.has(p.store)&&p.avail!==false);
- s.innerHTML=`<h2>TADAA Box</h2><p class="sub">${g(['اختار من كل المتاجر في مكان واحد. أي منتج تختاره بييجي لـ TADAA، وإحنا اللي بنجمعه ونغلفه كهدية واحدة ونوصله.','Choose from every store in one place. Whatever you pick comes to TADAA: we collect it, wrap it as one gift and deliver it.'])}</p><div class="chips" id="bch"></div><div class="grid" id="bg"></div><p style="margin-top:22px"><button class="btn" id="bo">${g(['افتح بوكسي','Open my box'])} (${cart.length})</button></p>`;
+ $('#bxh').appendChild($('#adw'));s.innerHTML=`<h2>TADAA Box</h2><p class="sub">${g(['اختار من كل المتاجر في مكان واحد. أي منتج تختاره بييجي لـ TADAA، وإحنا اللي بنجمعه ونغلفه كهدية واحدة ونوصله.','Choose from every store in one place. Whatever you pick comes to TADAA: we collect it, wrap it as one gift and deliver it.'])}</p><div class="chips" id="bch"></div><div class="grid" id="bg"></div><div id="bxm" style="margin-top:22px"></div><p style="margin-top:22px"><button class="btn" id="bo">${g(['افتح بوكسي','Open my box'])} (${cart.length})</button></p>`;
  const cs=gs('gt_cats').filter(c=>prods.some(p=>p.cat===c.id));
  chipRow('#bch',[['*',g(['الكل','All'])],...cs.map(c=>[c.id,g([c.ar,c.en])])],bcat,id=>{bcat=id;pgBox()});
  const gr=$('#bg');prods.filter(p=>bcat==='*'||p.cat===bcat).forEach(p=>gr.appendChild(pcard(p,stores.find(x=>x.id===p.store),true)));
- $('#bo').onclick=()=>$('#openCart').click()}
+ $('#bxm').appendChild($('#adw'));$('#bo').onclick=()=>$('#openCart').click()}
 async function signOut(){if(SB)await SB.auth.signOut();S=null;DB.gt_orders=[];DB.gt_settle={};authUI();acct();location.hash='';route();scrollTo(0,0)}
 const askIn=id=>{const b=$('#'+id);if(b)b.onclick=()=>{am='in';authUI();$('#auth').classList.add('on')}};
 const OS=[['new','جديد','New'],['collect','جاري التجميع من المتاجر','Collecting from stores'],['pack','جاري التغليف','Packing'],['ship','في الطريق','Out for delivery'],['delivered','تم التسليم','Delivered'],['cancelled','ملغي','Cancelled']];
