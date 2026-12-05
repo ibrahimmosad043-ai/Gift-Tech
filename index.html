@@ -360,8 +360,8 @@ function occOpts(){const w=A.who,l=[['bd','عيد ميلاد','Birthday']];
  else l.push(['an','تهنئة بخطوبة أو جواز','Engagement or wedding congratulations']);
  if(w==='mom')l.push(['mom','عيد الأم','Mother\'s Day']);
  if(w==='dad')l.push(['dad','عيد الأب','Father\'s Day']);
- l.push(['succ','نجاح أو ترقية','Success or promotion'],['eid','عيد أو مناسبة دينية','Holiday or religious occasion'],['none','مفاجأة','Just a surprise'],['other','مناسبة تانية','Something else']);return l}
-function matchOcc(t){t=String(t||'').toLowerCase();const m=[['succ',/نجاح|تخرج|ترقي|وظيف|شغل جديد|graduat|promot|success|new job|congrat/],['bd',/ميلاد|birthday/],['an',/خطوب|جواز|زواج|فرح|كتب كتاب|زفاف|ذكرى|engage|wedding|anniversar|marri/],['val',/فالنتاين|حب|valentine|love/],['eid',/عيد|رمضان|اضحى|أضحى|فطر|مولد|eid|ramadan|holiday/]];
+ l.push(['grad','تخرج','Graduation'],['promo','ترقية','Promotion'],['job','وظيفة جديدة','New job'],['succ','نجاح','Success'],['eid','عيد أو مناسبة دينية','Holiday or religious occasion'],['none','مفاجأة','Just a surprise'],['other','مناسبة تانية','Something else']);return l}
+function matchOcc(t){t=String(t||'').toLowerCase();const m=[['grad',/تخرج|graduat/],['promo',/ترقي|منصب|promot/],['job',/وظيف|شغل جديد|new job|job/],['succ',/نجاح|إنجاز|انجاز|success|achiev|congrat/],['bd',/ميلاد|birthday/],['an',/خطوب|جواز|زواج|فرح|كتب كتاب|زفاف|ذكرى|engage|wedding|anniversar|marri/],['val',/فالنتاين|حب|valentine|love/],['eid',/عيد|رمضان|اضحى|أضحى|فطر|مولد|eid|ramadan|holiday/]];
  const f=m.find(x=>x[1].test(t));let k=f?f[0]:'none';if(k==='val'&&A.who!=='gf')k='none';return k}
 const baseRel=()=>({kid:'sib',gk:'sib',boss:'col',gp:A.rg==='f'?'mom':'dad'}[A.who]||A.who);
 const relKey=o=>o[0]+':'+o[3];
@@ -384,7 +384,7 @@ function results(scroll){const max=+A.bud||99999,t=$('#free').value.trim().toLow
   if(PREF.size&&!PREF.has(p.cat)&&!hit)return null;let s=ca?0:1,w=[];
   if(ca){if(ca.w.includes(baseRel()))s+=3;else if(!hit&&!PREF.has(p.cat))return null;
    {const cg=CG[p.cat];if(cg&&A.rg&&cg!==A.rg)s-=4}
-   if(ca.o.includes(({mom:'bd',dad:'bd',eid:'bd'})[A.occ==='other'?(A.occMap||'none'):A.occ]||(A.occ==='other'?(A.occMap||'none'):A.occ))){s+=2;w.push(g(['مناسب للمناسبة','Fits the occasion']))}if(ca.s.includes(A.sty)){s+=2;w.push(g(['على ستايلك','Your style']))}}
+   if(ca.o.includes(({mom:'bd',dad:'bd',eid:'bd',grad:'succ',promo:'succ',job:'succ'})[A.occ==='other'?(A.occMap||'none'):A.occ]||(A.occ==='other'?(A.occMap||'none'):A.occ))){s+=2;w.push(g(['مناسب للمناسبة','Fits the occasion']))}if(ca.s.includes(A.sty)){s+=2;w.push(g(['على ستايلك','Your style']))}}
   if(hit){s+=4;w.push(g(['مطابق لاهتماماته','Matches their interests']))}if(PREF.has(p.cat))s+=3;
   if(A.sty==='pers'&&/باسم|name|مطبوع/i.test(p.n)){s+=2;w.push(g(['مخصص بالاسم','Personalized']))}
   if(max<99999&&p.p>=max*.4)s+=1;return{p,s,w,st:stores.find(x=>x.id===p.store)}}).filter(Boolean).sort((a,b)=>b.s-a.s);
@@ -440,7 +440,7 @@ pendCode=data;cart=[];draw();o.textContent=g(['جاري تحويلك لصفحة 
 if(!await payFor(data)){lss('gt_pay',data);o.textContent=g(['تم تسجيل طلبك رقم '+data+' لكن تعذر فتح صفحة الدفع. اضغط تأكيد الطلب للمحاولة تاني.','Order '+data+' was saved but the payment page could not open. Press Place order to try again.'])}};
 $('#vform').onsubmit=e=>{e.preventDefault();$('#vok').textContent=L==='ar'?'وصلنا طلبك. هنتواصل معاك على الواتساب.':'Request received. We will contact you on WhatsApp.';e.target.reset()};
 
-const OT=[['bd','عيد ميلاد','Birthday','bd'],['an','ذكرى خطوبة أو زواج','Engagement or wedding anniversary','an'],['val','فالنتاين','Valentine\'s Day','val'],['grad','تخرج أو نجاح','Graduation or success','succ'],['hol','عيد أو مناسبة دينية','Holiday or religious occasion','none'],['other','مناسبة أخرى','Another occasion','none']];
+const OT=[['bd','عيد ميلاد','Birthday','bd'],['an','ذكرى خطوبة أو زواج','Engagement or wedding anniversary','an'],['val','فالنتاين','Valentine\'s Day','val'],['grad','تخرج أو نجاح','Graduation or success','grad'],['hol','عيد أو مناسبة دينية','Holiday or religious occasion','none'],['other','مناسبة أخرى','Another occasion','none']];
 const FD=[['name','الاسم الكامل','Full name','text'],['dob','تاريخ الميلاد','Date of birth','date'],
 ['gender','النوع','Gender','sel',[['m','ذكر','Male'],['f','أنثى','Female']]],
 ['ms','الحالة الاجتماعية','Marital status','sel',[['single','أعزب أو عزباء','Single'],['engaged','مخطوب أو مخطوبة','Engaged'],['married','متزوج أو متزوجة','Married'],['na','أفضّل عدم الذكر','Prefer not to say']]],
