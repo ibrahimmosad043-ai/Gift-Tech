@@ -21,7 +21,8 @@ html[lang=en] .ar,html[lang=ar] .en{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 h1,h2,h3,.logo{font-family:'Amiri',serif;font-weight:400}
-#adw{border:1px solid var(--gold);border-radius:12px;padding:8px 12px 10px;margin:12px 0}#adw legend{padding:0 8px;color:var(--gold)}#adw label.ad{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}#adw label.ad input{width:auto;margin:0}#adw label.ad b{margin-inline-start:auto}
+#adw{border:1px solid var(--gold);border-radius:12px;padding:8px 12px 10px;margin:12px 0}#adw legend{padding:0 8px;color:var(--gold)}#adp{max-width:520px;margin:6px auto 14px}#adp svg{width:100%;height:auto;display:block}.adg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.adc{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:var(--panel);transition:.2s}.adc svg{width:84px;height:84px}.adc b{display:block}.adc small{color:var(--gold)}.adc.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.adc input{position:absolute;opacity:0;pointer-events:none}.adc{position:relative}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(10,10,9,.92);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:20px;height:64px}
@@ -283,12 +284,15 @@ html[lang=ar] .mts{justify-content:flex-end}
 <label for="cz"><span class="ar">منطقة التوصيل</span><span class="en">Delivery area</span></label><select id="cz"></select>
 <label for="cd"><span class="ar">تاريخ التسليم</span><span class="en">Delivery date</span></label><input id="cd" type="date">
 <label for="cs"><span class="ar">ميعاد التسليم</span><span class="en">Delivery time</span></label><select id="cs"></select>
+<label for="cw"><span class="ar">التغليف</span><span class="en">Wrapping</span></label><select id="cw"></select>
 <p class="note"><span id="bxs"></span> <a href="#box" id="bxe" style="color:var(--gold)"><span class="ar">تعديل</span><span class="en">Edit</span></a></p>
 <label for="cc"><span class="ar">رسالة الكارت</span><span class="en">Card message</span></label><textarea id="cc" rows="3"></textarea>
 <button class="btn" id="order" style="width:100%"><span class="ar">تأكيد الطلب والدفع الإلكتروني</span><span class="en">Place order and pay online</span></button><p class="note"><span class="ar">الدفع إلكتروني بالكامل (كارت أو محفظة إلكترونية).</span><span class="en">Payment is fully online (card or e-wallet).</span></p>
 <p class="note" id="ook" role="status"></p></div></div></div>
 
-<div id="bxh" hidden><fieldset id="adw" class="adw"><legend>Box enhancement</legend><label for="cw"><span class="ar">التغليف</span><span class="en">Wrapping</span></label><select id="cw"></select><p class="note" style="margin:12px 0 2px"><span class="ar">إضافات للبوكس (اختياري)</span><span class="en">Box extras (optional)</span></p><div id="adl"></div></fieldset></div>
+<div id="bxh" hidden><fieldset id="adw" class="adw"><legend>Box Enhancement</legend>
+<p class="note" style="margin:0 0 10px"><span class="ar">اختياري. هديتك هتتغلف عادي، وده بنحطه جوه البوكس معاها. اختار اللي يعجبك وشوفه في البوكس.</span><span class="en">Optional. Your gift is wrapped as usual; this goes inside the box with it. Pick what you like and see it in the box.</span></p>
+<div id="adp"></div><div id="adl" class="adg"></div></fieldset></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const IMG={
@@ -340,7 +344,18 @@ const T=[['رومانسية','Romantic','إنتي أحلى حاجة في حيا�
 ['ضحك','Funny','قلت أجيبلك هدية قبل ما تزعل مني. دي مش رشوة، دي بس بتحسن الأجواء!','Got you a gift before you get mad at me. It is not a bribe, it just improves the mood!']];
 const ADD0=[{id:'flowers',ar:'ورد',en:'Flowers',p:150},{id:'chocolate',ar:'شوكولاتة',en:'Chocolate',p:90},{id:'cards',ar:'ألعاب كروت',en:'Card games',p:120},{id:'planner',ar:'بلانر',en:'Planner',p:100}];
 const ADS=new Set(),adList=()=>(DB.gt_addons&&DB.gt_addons.length?DB.gt_addons:ADD0),adFee=()=>adList().filter(x=>ADS.has(x.id)).reduce((s,x)=>s+x.p,0);
-function adRender(){const e=$('#adl');if(!e)return;e.innerHTML='';adList().forEach(x=>{const l=document.createElement('label');l.className='ad';const c=document.createElement('input');c.type='checkbox';c.checked=ADS.has(x.id);c.onchange=()=>{c.checked?ADS.add(x.id):ADS.delete(x.id);draw()};const n=document.createElement('span');n.textContent=g([x.ar,x.en]);const p=document.createElement('b');p.textContent='+'+fmt(x.p);l.append(c,n,p);e.appendChild(l)})}
+const BLM=(x,y,c)=>`<g transform="translate(${x} ${y})">`+[0,72,144,216,288].map(a=>`<circle cx="0" cy="-7" r="6.5" fill="${c}" transform="rotate(${a})"/>`).join('')+`<circle r="4" fill="#e8c76a"/></g>`;
+const ICON={
+flowers:`<path d="M30 52 L48 92 M50 38 L50 92 M70 52 L52 92" stroke="#5f9a5a" stroke-width="3" fill="none"/>${BLM(30,44,'#e58aa0')}${BLM(50,30,'#f0b3c0')}${BLM(70,44,'#e58aa0')}`,
+chocolate:`<rect x="14" y="30" width="72" height="50" rx="5" fill="#5a3322"/><path d="M38 30V80M62 30V80M14 55H86" stroke="#3b2015" stroke-width="2"/><rect x="14" y="48" width="72" height="9" fill="#c9a96a" opacity=".9"/><path d="M50 48 38 38M50 48 62 38" stroke="#c9a96a" stroke-width="3" fill="none"/>`,
+cards:`<g transform="rotate(-14 40 60)"><rect x="20" y="22" width="40" height="58" rx="4" fill="#f6efe3" stroke="#bbb"/><text x="40" y="58" font-size="26" text-anchor="middle" fill="#b3263a">♥</text></g><g transform="rotate(12 62 60)"><rect x="42" y="22" width="40" height="58" rx="4" fill="#fffaf0" stroke="#bbb"/><text x="62" y="58" font-size="26" text-anchor="middle" fill="#222">♠</text></g>`,
+planner:`<rect x="24" y="14" width="52" height="74" rx="4" fill="#7a2e3b"/><rect x="24" y="14" width="8" height="74" fill="#5e2230"/><rect x="38" y="26" width="30" height="8" rx="2" fill="#c9a96a"/><path d="M38 46H68M38 54H68M38 62H68" stroke="#e8d7a8" stroke-width="1.6"/><rect x="66" y="14" width="5" height="74" fill="#c9a96a" opacity=".85"/>`};
+const ico=id=>ICON[id]||'<circle cx="50" cy="50" r="22" fill="#c9a96a"/>';
+function boxPrev(){const pos={planner:[100,18,.95],flowers:[10,10,1.1],chocolate:[104,62,.8],cards:[34,64,.85]};const on=adList().filter(x=>ADS.has(x.id));
+ return `<svg viewBox="0 0 300 190" role="img" aria-label="${g(['البوكس','The box'])}"><ellipse cx="150" cy="176" rx="120" ry="9" fill="#000" opacity=".25"/><path d="M40 70 L150 40 L260 70 L150 100Z" fill="#3a2f27" stroke="#c9a96a"/><path d="M40 70V150L150 182V100Z" fill="#2a221c" stroke="#c9a96a"/><path d="M260 70V150L150 182V100Z" fill="#332920" stroke="#c9a96a"/>`
+ +(on.length?on.map(x=>{const p=pos[x.id]||[100,40,1];return `<g transform="translate(${p[0]+40} ${p[1]+4}) scale(${p[2]*1.05})">${ico(x.id)}</g>`}).join(''):`<text x="150" y="86" text-anchor="middle" fill="#c9a96a" font-size="12" opacity=".8">${g(['اختار إضافة وشوفها هنا','Pick an extra to preview it here'])}</text>`)
+ +`<path d="M40 70 L150 100 L260 70" fill="none" stroke="#c9a96a" stroke-width="2"/></svg>`}
+function adRender(){const e=$('#adl');if(!e)return;e.innerHTML='';const pv=$('#adp');if(pv)pv.innerHTML=boxPrev();adList().forEach(x=>{const l=document.createElement('label');l.className='adc'+(ADS.has(x.id)?' sel':'');const c=document.createElement('input');c.type='checkbox';c.checked=ADS.has(x.id);c.onchange=()=>{c.checked?ADS.add(x.id):ADS.delete(x.id);adRender();draw()};l.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${ico(x.id)}</svg><b>${esc(g([x.ar,x.en]))}</b><small>+${fmt(x.p)}</small>`;l.prepend(c);e.appendChild(l)})}
 const WR=[['0','تغليف عادي','Standard wrap'],['60','شريط ذهبي (+60)','Gold ribbon (+60)'],['90','بوكس مغناطيسي باسمه (+90)','Magnetic named box (+90)']];
 const V=[['ورد','Flowers'],['عناية وبيوتي','Skincare and beauty'],['شوكولاتة','Chocolates'],['إكسسوارات','Accessories'],['بوكسات وهدايا مخصصة','Gift boxes and personalized gifts']];
 const mem={};
@@ -413,7 +428,7 @@ function selects(){const w=$('#cw'),v=$('#cw').value||'0';w.innerHTML=WR.map(r=>
 const t=$('#vt'),tv=t.selectedIndex<0?0:t.selectedIndex;t.innerHTML=V.map(r=>`<option>${L==='ar'?r[0]:r[1]}</option>`).join('');t.selectedIndex=tv;adRender();zsel()}
 function draw(){$('#cnt').textContent=cart.length;const bo=$('#bo');if(bo)bo.textContent=g(['افتح بوكسي','Open my box'])+' ('+cart.length+')';const it=$('#items');it.innerHTML=cart.length?'':`<p>${L==='ar'?'السلة فاضية.':'Your cart is empty.'}</p>`;
 cart.forEach((x,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<img src="${imgOf(x)}" alt=""><span style="flex:1">${g(x.n)}<br><small>${x.sn?esc(x.sn)+' · ':''}${x.opt?esc(x.opt)+' · ':''}${fmt(x.p)}</small></span><button>${L==='ar'?'حذف':'Remove'}</button>`;r.querySelector('button').onclick=()=>{cart.splice(i,1);draw()};it.appendChild(r)});
-const sub=cart.reduce((s,x)=>s+x.p,0),wf=cart.length?+$('#cw').value:0,df=cart.length?zfee():0,af=cart.length?adFee():0;$('#tot').textContent=fmt(sub+wf+af+df);const bs=$('#bxs');if(bs)bs.textContent=cart.length?g(['التغليف والإضافات: '+(wf+af?fmt(wf+af):'بدون'),'Box enhancement: '+(wf+af?fmt(wf+af):'none')]):'';const bk=$('#brk');if(bk)bk.textContent=cart.length?g(['المنتجات '+fmt(sub)+' + التغليف '+fmt(wf)+(af?' + الإضافات '+fmt(af):'')+' + التوصيل '+(df?fmt(df):'(اختار المنطقة)'),'Items '+fmt(sub)+' + wrapping '+fmt(wf)+(af?' + extras '+fmt(af):'')+' + delivery '+(df?fmt(df):'(choose your area)')]):''}
+const sub=cart.reduce((s,x)=>s+x.p,0),wf=cart.length?+$('#cw').value:0,df=cart.length?zfee():0,af=cart.length?adFee():0;$('#tot').textContent=fmt(sub+wf+af+df);const bs=$('#bxs');if(bs)bs.textContent=cart.length?g(['Box Enhancement: '+(af?fmt(af):'بدون'),'Box Enhancement: '+(af?fmt(af):'none')]):'';const bk=$('#brk');if(bk)bk.textContent=cart.length?g(['المنتجات '+fmt(sub)+' + التغليف '+fmt(wf)+(af?' + الإضافات '+fmt(af):'')+' + التوصيل '+(df?fmt(df):'(اختار المنطقة)'),'Items '+fmt(sub)+' + wrapping '+fmt(wf)+(af?' + extras '+fmt(af):'')+' + delivery '+(df?fmt(df):'(choose your area)')]):''}
 function zsel(){const z=$('#cz');if(!z)return;const v=z.value;z.innerHTML=`<option value="">${g(['اختار منطقتك','Choose your area'])}</option>`+gs('gt_zones').map(x=>`<option value="${esc(x.id)}">${esc(g([x.ar,x.en]))} — ${fmt(x.fee)}</option>`).join('');z.value=v}
 const zfee=()=>{const x=gs('gt_zones').find(z=>z.id===$('#cz').value);return x?x.fee:0};
 const zname=id=>{const z=gs('gt_zones').find(x=>x.id===id);return z?g([z.ar,z.en]):id};
