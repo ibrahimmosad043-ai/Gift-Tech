@@ -360,13 +360,19 @@ function occOpts(){const w=A.who,l=[['bd','عيد ميلاد','Birthday']];
  else l.push(['an','تهنئة بخطوبة أو جواز','Engagement or wedding congratulations']);
  if(w==='mom')l.push(['mom','عيد الأم','Mother\'s Day']);
  if(w==='dad')l.push(['dad','عيد الأب','Father\'s Day']);
- l.push(['succ','نجاح أو ترقية','Success or promotion'],['eid','عيد أو مناسبة دينية','Holiday or religious occasion'],['none','مفاجأة','Just a surprise']);return l}
+ l.push(['succ','نجاح أو ترقية','Success or promotion'],['eid','عيد أو مناسبة دينية','Holiday or religious occasion'],['none','مفاجأة','Just a surprise'],['other','مناسبة تانية','Something else']);return l}
+function matchOcc(t){t=String(t||'').toLowerCase();const m=[['succ',/نجاح|تخرج|ترقي|وظيف|شغل جديد|graduat|promot|success|new job|congrat/],['bd',/ميلاد|birthday/],['an',/خطوب|جواز|زواج|فرح|كتب كتاب|زفاف|ذكرى|engage|wedding|anniversar|marri/],['val',/فالنتاين|حب|valentine|love/],['eid',/عيد|رمضان|اضحى|أضحى|فطر|مولد|eid|ramadan|holiday/]];
+ const f=m.find(x=>x[1].test(t));let k=f?f[0]:'none';if(k==='val'&&A.who!=='gf')k='none';return k}
 const baseRel=()=>({kid:'sib',gk:'sib',boss:'col',gp:A.rg==='f'?'mom':'dad'}[A.who]||A.who);
 const relKey=o=>o[0]+':'+o[3];
 function relFind(rel){const[k,gx]=String(rel||'').split(':'),l=whoOpts();return gx?l.find(x=>x[0]===k&&x[3]===gx):l.find(x=>x[0]===k&&(['gf','mom','dad'].includes(k)))}
-function wiz(){if(A.who&&!whoOpts(A.rg).some(x=>x[0]===A.who)){delete A.who;delete A.whoL}if(A.occ&&!occOpts().some(x=>x[0]===A.occ)){delete A.occ;delete A.occL}prefRender();document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k,list=k==='who'?whoOpts(A.rg):k==='occ'?occOpts():W[k];if(!list)return;const o=st.querySelector('.opts');o.innerHTML='';
+function wiz(){if(A.who&&!whoOpts(A.rg).some(x=>x[0]===A.who)){delete A.who;delete A.whoL}if(A.occ&&!occOpts().some(x=>x[0]===A.occ)){delete A.occ;delete A.occL}prefRender();{const w=document.querySelector('.step[data-k=occ] .oth');if(w){w.hidden=A.occ!=='other';w.querySelector('input').value=A.occText||''}}document.querySelectorAll('.step').forEach(st=>{const k=st.dataset.k,list=k==='who'?whoOpts(A.rg):k==='occ'?occOpts():W[k];if(!list)return;const o=st.querySelector('.opts');o.innerHTML='';
 list.forEach(([v,a,e,rg])=>{const b=document.createElement('button');b.className='opt'+(A[k]===v?' sel':'');b.textContent=L==='ar'?a:e;
-b.onclick=()=>{const prev=A[k];A[k]=v;A[k+'L']=[a,e];if(k==='rg'&&prev!==v&&A.who){delete A.who;delete A.whoL}o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(k==='rg'||k==='who')wiz();setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
+b.onclick=()=>{if(k==='occ'&&v==='other'){A.occ='other';A.occL=[a,e];o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const w=st.querySelector('.oth');w.hidden=false;w.querySelector('input').focus();return}const prev=A[k];A[k]=v;A[k+'L']=[a,e];if(k==='rg'&&prev!==v&&A.who){delete A.who;delete A.whoL}o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(k==='rg'||k==='who')wiz();setTimeout(()=>step(si+1),160)};o.appendChild(b)})})}
+{const st=document.querySelector('.step[data-k=occ]'),w=document.createElement('div');w.className='oth';w.hidden=true;w.style.marginTop='14px';
+ w.innerHTML='<label for="occT"><span class="ar">اكتب المناسبة</span><span class="en">Write the occasion</span></label><div class="lk"><input id="occT" maxlength="60" placeholder="" autocomplete="off"><button type="button" class="btn"><span class="ar">تمام</span><span class="en">Done</span></button></div><p class="note"><span class="ar">هنربطها بأقرب مناسبة عندنا ونرشحلك على أساسها.</span><span class="en">We will link it to the closest occasion we have and recommend based on it.</span></p><p class="err" role="alert"></p>';
+ const go=()=>{const t=w.querySelector('input').value.trim(),er=w.querySelector('.err');if(t.length<2){er.textContent=g(['اكتب المناسبة الأول.','Write the occasion first.']);return}er.textContent='';A.occ='other';A.occText=t;A.occL=[t,t];A.occMap=matchOcc(t);step(si+1)};
+ w.querySelector('button').onclick=go;w.querySelector('input').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};st.appendChild(w)}
 document.querySelectorAll('.step').forEach((st,j)=>{if(j===0)return;const b=document.createElement('button');b.type='button';b.className='btn alt back';b.innerHTML='<span class="ar">← رجوع</span><span class="en">← Back</span>';b.onclick=()=>step(j-1);st.appendChild(b)});
 function card(x,why){const d=document.createElement('div');d.className='p';
 d.innerHTML=`<div class="im"><img src="${imgOf(x)}" alt="${g(x.n)}"></div><b>${g(x.n)}</b><small>${L==='ar'?x.c:C[x.c]}</small>${why?`<span class="why">${why}</span>`:''}<span class="price">${fmt(x.p)}</span><button>${L==='ar'?'أضف للسلة':'Add to cart'}</button>`;
@@ -378,7 +384,7 @@ function results(scroll){const max=+A.bud||99999,t=$('#free').value.trim().toLow
   if(PREF.size&&!PREF.has(p.cat)&&!hit)return null;let s=ca?0:1,w=[];
   if(ca){if(ca.w.includes(baseRel()))s+=3;else if(!hit&&!PREF.has(p.cat))return null;
    {const cg=CG[p.cat];if(cg&&A.rg&&cg!==A.rg)s-=4}
-   if(ca.o.includes(({mom:'bd',dad:'bd',eid:'bd'})[A.occ]||A.occ)){s+=2;w.push(g(['مناسب للمناسبة','Fits the occasion']))}if(ca.s.includes(A.sty)){s+=2;w.push(g(['على ستايلك','Your style']))}}
+   if(ca.o.includes(({mom:'bd',dad:'bd',eid:'bd'})[A.occ==='other'?(A.occMap||'none'):A.occ]||(A.occ==='other'?(A.occMap||'none'):A.occ))){s+=2;w.push(g(['مناسب للمناسبة','Fits the occasion']))}if(ca.s.includes(A.sty)){s+=2;w.push(g(['على ستايلك','Your style']))}}
   if(hit){s+=4;w.push(g(['مطابق لاهتماماته','Matches their interests']))}if(PREF.has(p.cat))s+=3;
   if(A.sty==='pers'&&/باسم|name|مطبوع/i.test(p.n)){s+=2;w.push(g(['مخصص بالاسم','Personalized']))}
   if(max<99999&&p.p>=max*.4)s+=1;return{p,s,w,st:stores.find(x=>x.id===p.store)}}).filter(Boolean).sort((a,b)=>b.s-a.s);
@@ -393,7 +399,7 @@ $('#go').onclick=async()=>{await loadAll();results(true)};
 b.onclick=async()=>{const lb=x=>x?g(x):'',box=$('#rgrid'),sub=$('#rsub');
  $('#results').hidden=false;box.innerHTML='';sub.textContent=g(['Claude بيختارلك...','Claude is choosing...']);
  try{if(!SB||!cur())throw{code:'login'};await loadAll();
-  const{data,error}=await SB.functions.invoke('recommend-gifts',{body:{who:lb(A.whoL),to_gender:A.rg||'',occasion:lb(A.occL),budget:+A.bud||0,style:A.sty,likes:$('#free').value,types:[...PREF]}});
+  const{data,error}=await SB.functions.invoke('recommend-gifts',{body:{who:lb(A.whoL),to_gender:A.rg||'',occasion:lb(A.occL),occasion_custom:A.occ==='other'?(A.occText||''):'',occasion_near:A.occ==='other'?(A.occMap||'none'):'',budget:+A.bud||0,style:A.sty,likes:$('#free').value,types:[...PREF]}});
   if(error)throw error;const stores=gs('gt_stores').filter(x=>x.status==='on'),
   rows=(data.picks||[]).map(k=>{const pr=gs('gt_products').find(x=>x.id===k.id);return pr&&{pr,st:stores.find(s=>s.id===pr.store),why:String(k.why||'')}}).filter(x=>x&&x.st);if(!rows.length)throw{code:'empty'};
   const gr=document.createElement('div');gr.className='grid';rows.forEach(x=>gr.appendChild(pcard(x.pr,x.st,true,'✨ '+esc(x.why))));
@@ -537,7 +543,7 @@ const T0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.
 function nxt(o){const[y,m,d]=o.d.split('-').map(Number),t=T0();let x=new Date(y,m-1,d);if(o.rep){x=new Date(t.getFullYear(),m-1,d);if(x<t)x=new Date(t.getFullYear()+1,m-1,d)}return{x,n:Math.round((x-t)/864e5)}}
 const ocName=o=>o.auto?g(['شريك حياتك','Your partner']):o.p;
 const left=n=>n<0?g(['عدّت','Passed']):n===0?g(['النهارده','Today']):n===1?g(['بكره','Tomorrow']):L==='ar'?`بعد ${n} يوم`:`In ${n} days`;
-function pick(o){const t=OT.find(x=>x[0]===o.t),r=relFind(o.r);A.occ=t[3];A.occL=[t[1],t[2]];if(r){A.who=r[0];A.rg=r[3];A.whoL=[r[1],r[2]]}else{delete A.who;delete A.rg;delete A.whoL}wiz();step(r?(A.occ?3:2):0);$('#finder').scrollIntoView({behavior:'smooth'})}
+function pick(o){const t=OT.find(x=>x[0]===o.t),r=relFind(o.r);delete A.occText;delete A.occMap;A.occ=t[3];A.occL=[t[1],t[2]];if(o.t==='other'){A.occ='other';A.occText=o.n||'';A.occMap=matchOcc(o.n||'');if(A.occText)A.occL=[A.occText,A.occText]}if(r){A.who=r[0];A.rg=r[3];A.whoL=[r[1],r[2]]}else{delete A.who;delete A.rg;delete A.whoL}wiz();step(r?(A.occ?3:2):0);$('#finder').scrollIntoView({behavior:'smooth'})}
 function myOrders(){const b=$('#myo');if(!b)return;const os=role()==='client'?gs('gt_orders'):[];
  if(!os.length){b.innerHTML=`<p class="note">${g(['لسه معندكش طلبات.','No orders yet.'])}</p>`;return}
  b.innerHTML='';const idx=OS.filter(x=>x[0]!=='cancelled').map(x=>x[0]);
